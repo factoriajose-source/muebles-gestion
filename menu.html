@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- v4.3 — 01/12/2026 — PEDIR: los checks de las fabricas ya se ven y se marcan al elegir proveedor; la Referencia de Pedido lleva el nombre completo del cliente. -->
 <!-- v4.2 — 14/11/2026 — NUEVO: cierre automatico de salidas olvidadas (1 vez al dia, al entrar Jose Angel/Marisa; no domingos). -->
 <!-- v4.1 — 14/11/2026 — SEGURIDAD: las claves de acceso ya no estan escritas en el codigo (se comparan por huella SHA-256). Misma funcionalidad. -->
 <!-- v4.0 — 14/11/2026 — AHORRO DE LECTURAS FIREBASE: presupuestos (ultimos 60 dias + cache 5 min + recuento para numerar), fichajes por rango de fechas, visitas/repartos/fiestas filtrados, cache de repartos, incidencias, vacaciones y vendedores -->
@@ -311,7 +312,7 @@ tr:last-child td{border-bottom:none}
     </div>
 
   </div>
-  <div style="position:fixed;bottom:10px;left:12px;font-size:11px;color:#888;font-family:monospace;pointer-events:none;font-weight:700">v4.0 — 14/11/2026</div>
+  <div style="position:fixed;bottom:10px;left:12px;font-size:11px;color:#888;font-family:monospace;pointer-events:none;font-weight:700">v4.3 — 01/12/2026</div>
   <!-- BOTÓN FLOTANTE FICHAJE en pantalla de selección -->
   <button onclick="window._abrirFichajeRapido&&window._abrirFichajeRapido()" style="position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:#1a6b2a;color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 16px rgba(26,107,42,.4);z-index:500;display:flex;align-items:center;justify-content:center;touch-action:manipulation" title="Fichar">⏱️</button>
 </div>
@@ -2633,7 +2634,9 @@ async function abrirDialogoPedir(p) {
   box.appendChild(lblRef);
   const inpRef = document.createElement("input");
   inpRef.type = "text";
-  inpRef.value = "#" + (p.num || "");
+  const pedNomCli = String((p.cliente && p.cliente.nombre) || "").trim();
+  const pedRefDefecto = "#" + (p.num || "") + (pedNomCli ? " - " + pedNomCli : "");
+  inpRef.value = pedRefDefecto;
   inpRef.style.cssText = "width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;font-size:15px;font-weight:600;margin-bottom:12px;font-family:inherit";
   box.appendChild(inpRef);
 
@@ -2667,14 +2670,16 @@ async function abrirDialogoPedir(p) {
   resumen.style.cssText = "font-size:12px;font-weight:700;color:#1a6b2a;background:#f0f6f0;border:1px solid #cfe3cf;border-radius:8px;padding:8px 10px;margin-bottom:10px";
   box.appendChild(resumen);
 
+  const pedFilas = [];
+
   function pedResumen() {
     const claves = [];
     let marcados = 0;
     grupos.forEach(function(g, i) {
-      const cb = document.getElementById("ped-cb-" + i);
+      const cb = pedFilas[i] ? pedFilas[i].cb : null;
       if (!cb || !cb.checked) return;
       marcados++;
-      const s = document.getElementById("ped-sel-" + i);
+      const s = pedFilas[i].sel;
       const idx = s ? parseInt(s.value, 10) : -1;
       const k = idx >= 0 ? ("P:" + provs[idx].cod + "|" + provs[idx].nom) : ("X:" + i);
       if (claves.indexOf(k) < 0) claves.push(k);
@@ -2693,7 +2698,9 @@ async function abrirDialogoPedir(p) {
     top.style.cssText = "display:flex;align-items:center;gap:8px;margin-bottom:8px";
     const cb = document.createElement("input");
     cb.type = "checkbox"; cb.checked = true;
-    cb.style.cssText = "width:18px;height:18px;flex-shrink:0";
+    cb.style.cssText = "width:20px;height:20px;min-width:20px;padding:0;margin:0;flex-shrink:0;cursor:pointer;accent-color:#1a6b2a";
+    cb.style.webkitAppearance = "checkbox";
+    cb.style.appearance = "auto";
     cb.id = "ped-cb-" + i;
     const nm = document.createElement("div");
     nm.style.cssText = "font-weight:700;font-size:14px;flex:1";
@@ -2748,7 +2755,11 @@ async function abrirDialogoPedir(p) {
         info.appendChild(bmail);
       }
     }
-    sel.addEventListener("change", function() { pintaInfo(); pedResumen(); });
+    pedFilas[i] = { cb: cb, sel: sel };
+    sel.addEventListener("change", function() {
+      if (parseInt(sel.value, 10) >= 0) cb.checked = true;
+      pintaInfo(); pedResumen();
+    });
     cb.addEventListener("change", pedResumen);
     pintaInfo();
 
@@ -2771,10 +2782,10 @@ async function abrirDialogoPedir(p) {
     const sel = [];
     let marcados = 0;
     grupos.forEach(function(g, i) {
-      const cb = document.getElementById("ped-cb-" + i);
+      const cb = pedFilas[i] ? pedFilas[i].cb : null;
       if (!cb || !cb.checked) return;
       marcados++;
-      const s = document.getElementById("ped-sel-" + i);
+      const s = pedFilas[i].sel;
       const idx = s ? parseInt(s.value, 10) : -1;
       const prv = (idx >= 0 ? provs[idx] : null);
 
@@ -2791,7 +2802,7 @@ async function abrirDialogoPedir(p) {
     if (marcados > sel.length) {
       showToast(marcados + " grupos → " + sel.length + " hoja" + (sel.length > 1 ? "s" : "") + " (mismo proveedor)");
     }
-    const ref = inpRef.value.trim() || ("#" + (p.num || ""));
+    const ref = inpRef.value.trim() || pedRefDefecto;
     pedCerrarDialogo();
     pedGenerarPDF(p, sel, ref, inpFec.value, inpObs.value.trim());
   });
