@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- v4.4 — 01/12/2026 — PEDIR: el boton "PDF + Escribir" abre la hoja de ESE proveedor para guardarla como PDF y a continuacion abre el correo (el PDF se arrastra al correo). -->
 <!-- v4.3 — 01/12/2026 — PEDIR: los checks de las fabricas ya se ven y se marcan al elegir proveedor; la Referencia de Pedido lleva el nombre completo del cliente. -->
 <!-- v4.2 — 14/11/2026 — NUEVO: cierre automatico de salidas olvidadas (1 vez al dia, al entrar Jose Angel/Marisa; no domingos). -->
 <!-- v4.1 — 14/11/2026 — SEGURIDAD: las claves de acceso ya no estan escritas en el codigo (se comparan por huella SHA-256). Misma funcionalidad. -->
@@ -312,7 +313,7 @@ tr:last-child td{border-bottom:none}
     </div>
 
   </div>
-  <div style="position:fixed;bottom:10px;left:12px;font-size:11px;color:#888;font-family:monospace;pointer-events:none;font-weight:700">v4.3 — 01/12/2026</div>
+  <div style="position:fixed;bottom:10px;left:12px;font-size:11px;color:#888;font-family:monospace;pointer-events:none;font-weight:700">v4.4 — 01/12/2026</div>
   <!-- BOTÓN FLOTANTE FICHAJE en pantalla de selección -->
   <button onclick="window._abrirFichajeRapido&&window._abrirFichajeRapido()" style="position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:#1a6b2a;color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 16px rgba(26,107,42,.4);z-index:500;display:flex;align-items:center;justify-content:center;touch-action:manipulation" title="Fichar">⏱️</button>
 </div>
@@ -2672,6 +2673,20 @@ async function abrirDialogoPedir(p) {
 
   const pedFilas = [];
 
+  // Lineas marcadas que van a un mismo proveedor (para su hoja individual)
+  function pedLineasDeProveedor(pr) {
+    let out = [];
+    grupos.forEach(function(g, j) {
+      const f = pedFilas[j];
+      if (!f || !f.cb.checked) return;
+      const idx = parseInt(f.sel.value, 10);
+      if (idx < 0) return;
+      const q = provs[idx];
+      if (q.cod === pr.cod && q.nom === pr.nom) out = out.concat(g.lines);
+    });
+    return out;
+  }
+
   function pedResumen() {
     const claves = [];
     let marcados = 0;
@@ -2746,11 +2761,19 @@ async function abrirDialogoPedir(p) {
         const bmail = document.createElement("button");
         bmail.type = "button";
         bmail.style.cssText = "padding:3px 8px;font-size:11px;border:1px solid #ccc;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit";
-        bmail.textContent = "📧 Escribir";
+        bmail.textContent = "📧 PDF + Escribir";
         bmail.addEventListener("click", function() {
+          const lineasPrv = pedLineasDeProveedor(pr);
+          if (!lineasPrv.length) { showToast("Marca la casilla de este proveedor primero"); return; }
+          // 1) Abre la hoja de este proveedor: en la ventana de impresion elegir "Guardar como PDF"
+          pedGenerarPDF(p, [{ etiqueta: pr.nom, lines: lineasPrv, prv: pr }], inpRef.value.trim() || pedRefDefecto, inpFec.value, inpObs.value.trim());
+          showToast("Guarda la hoja como PDF y arrastrala al correo");
+          // 2) Despues abre el correo
           const asunto = "Pedido " + inpRef.value.trim() + " - Meres Central de Compras S.L. (" + p.tienda + ")";
           const cuerpo = "Buenos dias,\n\nAdjuntamos hoja de pedido con referencia " + inpRef.value.trim() + ".\n\nEntrega en: " + PED_DIR_ENTREGA + "\nTelefono: " + PED_TEL_ENTREGA + "\n\nGracias.\n" + p.vendedor + "\nMeres Central de Compras S.L.";
-          window.location.href = "mailto:" + pr.email + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+          setTimeout(function() {
+            window.location.href = "mailto:" + pr.email + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo);
+          }, 1500);
         });
         info.appendChild(bmail);
       }
