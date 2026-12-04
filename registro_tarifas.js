@@ -186,6 +186,16 @@ const REGISTRO_TARIFAS = {
       {cod:"VENTO", nombre:"REFERENZZA-VENTO", script:"tarifas_4028/catalogo_4028_vento.js", variable:"CATALOGO_4028_VENTO", carpeta:"tarifas_4028/img", color:"#c2185b"}
     ]
   },
+  "419": {
+    nombre: "419-RAMIS",
+    precioPunto: 0, dtoMax: 0,
+    desplegable: true,
+    modelos: [
+      {cod:"DUNA", nombre:"DUNA (salones y dormitorios)", script:"tarifas_419/catalogo_419_duna.js", variable:"CATALOGO_419_DUNA", carpeta:"tarifas_419/img", color:"#6d4c41"},
+      {cod:"KRONOS-SALONES", nombre:"KRONOS 5 · SALONES", script:"tarifas_419/catalogo_419_kronos_salones.js", variable:"CATALOGO_419_KRONOS_SALONES", carpeta:"tarifas_419/img", color:"#6d4c41"},
+      {cod:"KRONOS-DORMITORIOS", nombre:"KRONOS 5 · DORMITORIOS", script:"tarifas_419/catalogo_419_kronos_dormitorios.js", variable:"CATALOGO_419_KRONOS_DORMITORIOS", carpeta:"tarifas_419/img", color:"#6d4c41"}
+    ]
+  },
   "678": {
     nombre: "678-JUNIOR",
     precioPunto: 0.81, dtoMax: 20,
