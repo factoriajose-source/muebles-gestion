@@ -353,6 +353,17 @@
   #zoomCont.con-zoom{overflow:auto;max-height:calc(100vh - 150px);cursor:grab;}
   #zoomCont.arrastrando{cursor:grabbing;user-select:none;}
   #zoomCont.con-zoom .hotspot{cursor:pointer;}
+  .guia-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;display:none;align-items:center;justify-content:center}
+  .guia-ov.on{display:flex}
+  .guia-caja{background:#fff;border-radius:10px;width:min(920px,96vw);height:94vh;display:flex;flex-direction:column;overflow:hidden}
+  .guia-cab{display:flex;gap:6px;align-items:center;padding:8px;background:#f2efe8;border-bottom:1px solid #d9d3c7;flex-wrap:wrap}
+  .guia-cab button{border:1px solid #bbb;background:#fff;border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer}
+  .guia-cab button.act{background:#5d7a3a;color:#fff;border-color:#5d7a3a}
+  .guia-cab .cerrar{margin-left:auto;background:#b3392f;color:#fff;border-color:#b3392f}
+  .guia-cuerpo{overflow:auto;flex:1;text-align:center;background:#eee}
+  .guia-cuerpo img{width:100%;max-width:900px;display:block;margin:0 auto}
+  .btn-guia{margin-left:8px;border:1px solid #fff;background:#8a5a2b;color:#fff;border-radius:6px;padding:5px 10px;font-size:13px;cursor:pointer}
+  .guia-lnk{display:inline-block;margin-top:3px;font-size:11px;color:#8a5a2b;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -653,6 +664,10 @@ function pintarBotonesModelo(){
     });
     s.onchange = function(){ cambiarModelo(s.value); };
     cont.appendChild(s);
+    if(REGISTRO_TARIFAS[PROV_ACTUAL].guia){
+      const bg = document.createElement("button"); bg.className = "btn-guia"; bg.textContent = "🎨 Ver colores y tiradores";
+      bg.onclick = function(){ abrirGuia(0); }; cont.appendChild(bg);
+    }
     return;
   }
   vis.forEach(function(m){
@@ -1030,6 +1045,19 @@ function aplicarOpcATodos(uid){
   });
   pintarCarrito();
 }
+function abrirGuia(k){
+  const g = (REGISTRO_TARIFAS[PROV_ACTUAL] || {}).guia; if(!g) return;
+  let ov = document.getElementById("guiaOv");
+  if(!ov){ ov = document.createElement("div"); ov.id = "guiaOv"; ov.className = "guia-ov";
+    ov.onclick = function(e){ if(e.target === ov) cerrarGuia(); }; document.body.appendChild(ov); }
+  let h = '<div class="guia-caja"><div class="guia-cab">';
+  g.forEach(function(x, i){ h += '<button class="' + (i === k ? "act" : "") + '" onclick="abrirGuia(' + i + ')">' + esc(x.t) + '</button>'; });
+  h += '<button class="cerrar" onclick="cerrarGuia()">✕ Cerrar</button></div><div class="guia-cuerpo"><img src="' + g[k].img + '" alt="' + esc(g[k].t) + '"></div></div>';
+  ov.innerHTML = h; ov.classList.add("on");
+}
+function cerrarGuia(){ const ov = document.getElementById("guiaOv"); if(ov) ov.classList.remove("on"); }
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") cerrarGuia(); });
+
 function opcHtml(en, uid){
   const o = opcDe(en.prov); if(!o || en.caract || en.modelo === "MANUAL") return "";
   function sel(campo, lista, vacio, extraPrimero){
@@ -1055,7 +1083,8 @@ function opcHtml(en, uid){
       + (t.adi ? '<label>Tiradores adicionales (+' + t.adi + ' c/u)<input type="number" min="0" value="' + (en.tirA || 0) + '" onchange="cambiarOpc(\'' + uid + '\',\'tirA\',this.value)"></label>' : '')
       + '</div>';
   }
-  h += '</div><span class="opc-todos" onclick="aplicarOpcATodos(\'' + uid + '\')">Usar estas opciones en todas las líneas de este proveedor</span>';
+  h += '</div><span class="opc-todos" onclick="aplicarOpcATodos(\'' + uid + '\')">Usar estas opciones en todas las líneas de este proveedor</span>'
+    + ((REGISTRO_TARIFAS[en.prov] || {}).guia ? '<br><span class="guia-lnk" onclick="abrirGuia(2)">🎨 Ver colores, tiradores y tapizados</span>' : '');
   return h;
 }
 
