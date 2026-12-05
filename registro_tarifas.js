@@ -210,7 +210,8 @@ const REGISTRO_TARIFAS = {
       {cod:"COMPOSICIONES", nombre:"COMPOSICIONES", script:"tarifas_678/catalogo_678_composiciones.js", variable:"CATALOGO_678_COMPOSICIONES", carpeta:"tarifas_678/img", color:"#e65100"},
       {cod:"GENESIS", nombre:"GÉNESIS LINE", script:"tarifas_678/catalogo_678_genesis.js", variable:"CATALOGO_678_GENESIS", carpeta:"tarifas_678/img", color:"#e65100"},
       {cod:"CRETA", nombre:"CRETA BASIC V7", script:"tarifas_678/catalogo_678_creta.js", variable:"CATALOGO_678_CRETA", carpeta:"tarifas_678/img", color:"#e65100"},
-      {cod:"CUBIKA", nombre:"CUBIKA BOLD V.7", script:"tarifas_678/catalogo_678_cubika.js", variable:"CATALOGO_678_CUBIKA", carpeta:"tarifas_678/img", color:"#e65100"}
+      {cod:"CUBIKA", nombre:"CUBIKA BOLD V.7", script:"tarifas_678/catalogo_678_cubika.js", variable:"CATALOGO_678_CUBIKA", carpeta:"tarifas_678/img", color:"#e65100"},
+      {cod:"NODUS", nombre:"NODUS (mesas)", script:"tarifas_678/catalogo_678_nodus.js", variable:"CATALOGO_678_NODUS", carpeta:"tarifas_678/img", color:"#e65100"}
     ]
   },
   "5010": {
