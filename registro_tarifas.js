@@ -214,6 +214,34 @@ const REGISTRO_TARIFAS = {
       {cod:"NODUS", nombre:"NODUS (mesas)", script:"tarifas_678/catalogo_678_nodus.js", variable:"CATALOGO_678_NODUS", carpeta:"tarifas_678/img", color:"#e65100"}
     ]
   },
+  "1010": {
+    nombre: "1010-Formas-Juvenil",
+    precioPunto: 1.67, dtoMax: 20,
+    desplegable: true,
+    /* Opciones por línea del pedido (tirador, color tirador, color base, color combinación, tapizado). Las lee tarifa8194.html */
+    opciones: {"tiradores": [{"n": "Vizor", "adi": 10}, {"n": "Most", "adi": 10}, {"n": "Punt", "adi": 10}, {"n": "Mega-Clip", "sup": 12, "adi": 22}, {"n": "Nova"}, {"n": "Circus", "adi": 10}, {"n": "Clip", "adi": 10}, {"n": "Look", "look": true}, {"n": "Seta", "adi": 10}, {"n": "Seta P", "adi": 10}, {"n": "Seta Madera", "sup": 7, "adi": 15}, {"n": "Seta P Madera", "sup": 7, "adi": 15}, {"n": "Round"}], "colTirador": [{"grupo": "Unicolores", "items": ["Blanco", "Gris", "Pizarra", "Seda", "Piedra", "Cacao", "Ocean", "Ciprés", "Alpino", "Lean", "Avio", "Arcilla", "Caramelo", "Iseo", "Camel", "Pink", "Lavanda", "Rosado", "Lila"]}, "Aluminio", "Natural (madera)"], "base": [{"grupo": "Colores base", "items": ["Blanco", "Tiza", "Quarzo", "Ámbar", "Nomad", "Habana", "Terra"]}, {"grupo": "Colores listados", "items": ["Ámbar listado", "Terra listado"]}], "comb": [{"grupo": "Colores combinación", "items": ["Brisa", "Essence", "Onyx"]}, {"grupo": "Combinación unicolores", "items": ["Blanco", "Gris", "Pizarra", "Seda", "Piedra", "Cacao", "Ocean", "Ciprés", "Alpino", "Lean", "Avio", "Arcilla", "Caramelo", "Iseo", "Camel", "Pink", "Lavanda", "Rosado", "Lila"]}, {"grupo": "Colores base", "items": ["Blanco", "Tiza", "Quarzo", "Ámbar", "Nomad", "Habana", "Terra"]}, {"grupo": "Colores listados", "items": ["Ámbar listado", "Terra listado"]}], "tapizados": ["Babel Sand", "Atlas 27", "Babel Light Grey", "Atlas 5", "Atlas 2", "Ascott Taupé", "Atlas 22", "Ascott Pearl"]},
+    modelos: [
+      {cod:"INDICE", nombre:"Índice (pulsa para ir a la página)", script:"tarifas_1010/catalogo_1010_indice.js", variable:"CATALOGO_1010_INDICE", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"ARM220", nombre:"Armarios y módulos 220 alto", script:"tarifas_1010/catalogo_1010_arm220.js", variable:"CATALOGO_1010_ARM220", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"ARM240", nombre:"Armarios y módulos 240 alto", script:"tarifas_1010/catalogo_1010_arm240.js", variable:"CATALOGO_1010_ARM240", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"ARM248", nombre:"Armarios y módulos 248 alto", script:"tarifas_1010/catalogo_1010_arm248.js", variable:"CATALOGO_1010_ARM248", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"COMPARM", nombre:"Complementos de armario, lunas y altillos", script:"tarifas_1010/catalogo_1010_comparm.js", variable:"CATALOGO_1010_COMPARM", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"CORRED", nombre:"Armarios puertas correderas", script:"tarifas_1010/catalogo_1010_corred.js", variable:"CATALOGO_1010_CORRED", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"PUENTES", nombre:"Puentes y complementos", script:"tarifas_1010/catalogo_1010_puentes.js", variable:"CATALOGO_1010_PUENTES", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"ESTUDIO", nombre:"Arcones y zona estudio", script:"tarifas_1010/catalogo_1010_estudio.js", variable:"CATALOGO_1010_ESTUDIO", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"MESITAS", nombre:"Mesitas, comodines y módulos auxiliares", script:"tarifas_1010/catalogo_1010_mesitas.js", variable:"CATALOGO_1010_MESITAS", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"DIAFANOS", nombre:"Diáfanos, librerías y estanterías", script:"tarifas_1010/catalogo_1010_diafanos.js", variable:"CATALOGO_1010_DIAFANOS", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"COMPB20", nombre:"Compactos base 20", script:"tarifas_1010/catalogo_1010_compb20.js", variable:"CATALOGO_1010_COMPB20", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"COMPB30", nombre:"Compactos base 30 y Modular", script:"tarifas_1010/catalogo_1010_compb30.js", variable:"CATALOGO_1010_COMPB30", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"NIDOS", nombre:"Nidos", script:"tarifas_1010/catalogo_1010_nidos.js", variable:"CATALOGO_1010_NIDOS", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"CABEZ", nombre:"Cabezales, bañeras y cunas", script:"tarifas_1010/catalogo_1010_cabez.js", variable:"CATALOGO_1010_CABEZ", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"LITERAS", nombre:"Literas y camas block", script:"tarifas_1010/catalogo_1010_literas.js", variable:"CATALOGO_1010_LITERAS", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"ABATIB", nombre:"Camas abatibles", script:"tarifas_1010/catalogo_1010_abatib.js", variable:"CATALOGO_1010_ABATIB", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"TEXTIL", nombre:"Textiles (fundas, bajeras, cojines)", script:"tarifas_1010/catalogo_1010_textil.js", variable:"CATALOGO_1010_TEXTIL", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"COMPOS", nombre:"Composiciones", script:"tarifas_1010/catalogo_1010_compos.js", variable:"CATALOGO_1010_COMPOS", carpeta:"tarifas_1010/img", color:"#5d7a3a"},
+      {cod:"TABLEROS", nombre:"Tableros a medida y regletas", script:"tarifas_1010/catalogo_1010_tableros.js", variable:"CATALOGO_1010_TABLEROS", carpeta:"tarifas_1010/img", color:"#5d7a3a"}
+    ]
+  },
   "5010": {
     nombre: "5010-Divani Star",
     precioPunto: 0, dtoMax: 0,

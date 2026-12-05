@@ -160,6 +160,13 @@
     padding:0 4px;
   }
   .hotspot.added .badge{display:flex;}
+  .hotspot.goto{border-color:rgba(26,115,190,.35);background:rgba(26,115,190,.06);}
+  .hotspot.goto:hover{background:rgba(26,115,190,.18);border-color:#1a73be;}
+  .opc-linea{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px;margin:4px 0 2px}
+  .opc-linea label{font-size:9.5px;color:#777;display:flex;flex-direction:column;gap:1px}
+  .opc-linea select,.opc-linea input{font-size:11px;padding:2px 3px;border:1px solid #d9d3c7;border-radius:4px;background:#fff;max-width:100%}
+  .opc-linea .num{display:flex;gap:6px}.opc-linea .num input{width:46px}
+  .opc-todos{font-size:10px;color:#1a73be;cursor:pointer;text-decoration:underline;margin-top:1px;display:inline-block}
 
   .panel{
     flex:0 0 380px;
@@ -706,7 +713,7 @@ function limpiarVisor(msg){
   const bv = document.getElementById("btnVista"); if(bv) bv.style.display = "none";
 }
 
-function cambiarModelo(cod){
+function cambiarModelo(cod, pag0){
   const m = getModelo(PROV_ACTUAL, cod);
   if(!m) return;
   modeloActual = cod;
@@ -716,7 +723,7 @@ function cambiarModelo(cod){
   cargarCatalogo(PROV_ACTUAL, m).then(function(){
     if(provPedido !== PROV_ACTUAL || cod !== modeloActual) return; // el usuario ya cambió de modelo
     construirTabs();
-    cargarPagina(0);
+    cargarPagina(pag0 || 0);
   }).catch(function(e){
     limpiarVisor("⚠️ " + e.message);
   });
@@ -911,10 +918,11 @@ function cargarPagina(idx){
     div.style.top    = (item.y0 / ph * 100) + "%";
     div.style.width  = ((item.x1 - item.x0) / pw * 100) + "%";
     div.style.height = ((item.y1 - item.y0) / ph * 100) + "%";
-    div.title = descripcionItem(item, PROV_ACTUAL, modeloActual) + " — " + calcularPrecio(item.puntos, PROV_ACTUAL) + " €";
+    div.title = item.goto ? '' : (descripcionItem(item, PROV_ACTUAL, modeloActual) + " — " + calcularPrecio(item.puntos, PROV_ACTUAL) + " €");
     div.innerHTML = '<span class="badge"></span>';
     const provClic = PROV_ACTUAL, modClic = modeloActual;
-    div.onclick = function(){ anadirAlCarrito(item, modClic, provClic); };
+    if(item.goto){ div.classList.add('goto'); div.title = 'Ir a la página ' + item.goto.n; div.onclick = function(){ irAPaginaTarifa(item.goto); }; }
+    else div.onclick = function(){ anadirAlCarrito(item, modClic, provClic); };
     wrap.appendChild(div);
     if(carrito[uid]){
       div.classList.add("added");
@@ -965,6 +973,92 @@ function cargarDibujo(en, item, prov, modelo, uid){
   }catch(e){}
 }
 
+/* ---------- SALTO DE PÁGINA (índice interactivo de la tarifa) ----------
+   item.goto = {m:"ARM220", p:3, n:21}: modelo, índice de página y número de página impreso. */
+function irAPaginaTarifa(g){
+  if(!g) return;
+  if(g.m === modeloActual && catActual()){ cargarPagina(g.p); return; }
+  cambiarModelo(g.m, g.p);
+}
+
+/* ---------- OPCIONES POR LÍNEA (tirador, colores): proveedor con REGISTRO_TARIFAS[prov].opciones ----------
+   Cada línea guarda lo elegido y suma los puntos del tirador cuando la tarifa los indica.
+   Los datos van en el propio registro (cero lecturas de Firebase). */
+const OPC_ULT = {};   // última elección por proveedor: las líneas nuevas la heredan
+function opcDe(prov){ const r = REGISTRO_TARIFAS[prov]; return r && r.opciones ? r.opciones : null; }
+function tirDe(prov, n){ const o = opcDe(prov); return o && n ? (o.tiradores || []).find(function(t){ return t.n === n; }) : null; }
+function aplicarOpc(en){
+  const o = opcDe(en.prov); if(!o) return;
+  const t = tirDe(en.prov, en.tir);
+  let extra = 0, txt = [];
+  if(t){
+    let tt = "Tirador " + t.n;
+    if(t.look){
+      if(en.item.lk){ extra += en.item.lk[0]; tt += " (+" + en.item.lk[0] + " pts, código " + en.item.cod + en.item.lk[1].replace("+", "") + ")"; }
+      else tt += " (sin precio de tirador Look en la tarifa para este artículo: consultar)";
+    } else {
+      const u = Math.max(0, parseInt(en.tirN, 10) || 0), a = Math.max(0, parseInt(en.tirA, 10) || 0);
+      if(t.sup && u){ extra += t.sup * u; tt += " ×" + u + " (+" + (t.sup * u) + " pts suplemento)"; }
+      if(t.adi && a){ extra += t.adi * a; tt += " + " + a + " adicional(es) (+" + (t.adi * a) + " pts)"; }
+    }
+    txt.push(tt);
+    if(en.ct) txt.push("Color tirador: " + en.ct);
+  }
+  if(en.cb) txt.push("Color base: " + en.cb);
+  if(en.cc) txt.push("Color combinación: " + (en.cc === "=base" ? (en.cb ? "igual que el base (" + en.cb + ")" : "igual que el base") : en.cc));
+  if(en.tap) txt.push("Tapizado: " + en.tap);
+  en.extraPts = extra;
+  const suf = en.opcTxt ? " — " + en.opcTxt : "";
+  let base = en.descripcion || "";
+  if(suf && base.endsWith(suf)) base = base.slice(0, -suf.length);
+  en.opcTxt = txt.join(" · ");
+  en.descripcion = base + (en.opcTxt ? " — " + en.opcTxt : "");
+}
+function cambiarOpc(uid, campo, valor){
+  const en = carrito[uid]; if(!en) return;
+  en[campo] = valor;
+  (OPC_ULT[en.prov] = OPC_ULT[en.prov] || {})[campo] = valor;
+  aplicarOpc(en); pintarCarrito();
+}
+function aplicarOpcATodos(uid){
+  const en = carrito[uid]; if(!en) return;
+  Object.keys(carrito).forEach(function(k){
+    const x = carrito[k];
+    if(x === en || x.caract || x.prov !== en.prov || !opcDe(x.prov)) return;
+    ["tir","tirN","tirA","ct","cb","cc","tap"].forEach(function(c){ x[c] = en[c]; });
+    aplicarOpc(x);
+  });
+  pintarCarrito();
+}
+function opcHtml(en, uid){
+  const o = opcDe(en.prov); if(!o || en.caract || en.modelo === "MANUAL") return "";
+  function sel(campo, lista, vacio, extraPrimero){
+    let h = '<select onchange="cambiarOpc(\'' + uid + '\',\'' + campo + '\',this.value)"><option value="">' + vacio + '</option>';
+    (extraPrimero || []).forEach(function(x){ h += '<option value="' + esc(x.v) + '"' + (en[campo] === x.v ? " selected" : "") + '>' + esc(x.t) + '</option>'; });
+    lista.forEach(function(g){
+      if(g.grupo){ h += '<optgroup label="' + esc(g.grupo) + '">'; g.items.forEach(function(n){ h += '<option value="' + esc(n) + '"' + (en[campo] === n ? " selected" : "") + '>' + esc(n) + '</option>'; }); h += '</optgroup>'; }
+      else h += '<option value="' + esc(g) + '"' + (en[campo] === g ? " selected" : "") + '>' + esc(g) + '</option>';
+    });
+    return h + '</select>';
+  }
+  const t = tirDe(en.prov, en.tir);
+  const tiradorTxt = (o.tiradores || []).map(function(x){ return x.n; });
+  let h = '<div class="opc-linea">'
+    + '<label>Tirador' + sel("tir", tiradorTxt, "— sin elegir —") + '</label>'
+    + '<label>Color tirador' + sel("ct", o.colTirador || [], "— sin elegir —") + '</label>'
+    + '<label>Color base' + sel("cb", o.base || [], "— sin elegir —") + '</label>'
+    + '<label>Color combinación' + sel("cc", o.comb || [], "— sin elegir —", [{v:"=base", t:"Igual que el base"}]) + '</label>';
+  if(/tapiz/i.test((en.item && en.item.etiqueta) || "") && (o.tapizados || []).length) h += '<label>Tapizado' + sel("tap", o.tapizados, "— sin elegir —") + '</label>';
+  if(t && !t.look && (t.sup || t.adi)){
+    h += '<div class="num" style="grid-column:1/3">'
+      + (t.sup ? '<label>Uds. con suplemento (+' + t.sup + ')<input type="number" min="0" value="' + (en.tirN || 0) + '" onchange="cambiarOpc(\'' + uid + '\',\'tirN\',this.value)"></label>' : '')
+      + (t.adi ? '<label>Tiradores adicionales (+' + t.adi + ' c/u)<input type="number" min="0" value="' + (en.tirA || 0) + '" onchange="cambiarOpc(\'' + uid + '\',\'tirA\',this.value)"></label>' : '')
+      + '</div>';
+  }
+  h += '</div><span class="opc-todos" onclick="aplicarOpcATodos(\'' + uid + '\')">Usar estas opciones en todas las líneas de este proveedor</span>';
+  return h;
+}
+
 function anadirAlCarrito(item, modelo, prov){
   const uid = prov + "_" + modelo + "_" + item.id;
   if(!carrito[uid]){
@@ -976,6 +1070,7 @@ function anadirAlCarrito(item, modelo, prov){
       color: m ? m.color : "#555"
     };
     cargarDibujo(carrito[uid], item, prov, modelo, uid);
+    if(opcDe(prov) && OPC_ULT[prov]){ const u = OPC_ULT[prov]; ["tir","tirN","tirA","ct","cb","cc","tap"].forEach(function(c){ if(u[c] !== undefined) carrito[uid][c] = u[c]; }); aplicarOpc(carrito[uid]); }
     // Características técnicas del modelo: UNA sola línea por modelo (aunque se pulse otra vez el mismo modelo)
     const cat = CATALOGOS[prov + "|" + modelo];
     const cu = "CARACT_" + prov + "_" + modelo;
@@ -1065,7 +1160,7 @@ function vaciarCarrito(){
 
 function precioUnidad(en){
   if(en.caract) return 0;
-  return en.modelo === "MANUAL" ? (en.precioManual || 0) : calcularPrecio(en.item.puntos, en.prov);
+  return en.modelo === "MANUAL" ? (en.precioManual || 0) : calcularPrecio(en.item.puntos + (en.extraPts || 0), en.prov);
 }
 
 function pintarCarrito(){
@@ -1107,7 +1202,7 @@ function pintarCarrito(){
     const tagStyle = esManual ? "" : ' style="background:' + en.color + '"';
     const tagClass = esManual ? "tag-manual" : "";
     const tagTxt = esManual ? "MANUAL" : esc(en.prov + " · " + en.modelo);
-    const subInfo = esManual ? "" : '<span>' + en.item.puntos + ' pts' + (en.item.serie ? ' · ' + esc(txtSerie(en.item)) : '') + '</span>';
+    const subInfo = esManual ? "" : '<span>' + (en.item.puntos + (en.extraPts || 0)) + ' pts' + ((en.extraPts || 0) ? ' (incl. ' + en.extraPts + ' de tirador)' : '') + (en.item.serie ? ' · ' + esc(txtSerie(en.item)) : '') + '</span>';
     const precioCelda = esManual
       ? '<input type="number" class="desc-edit" style="width:56px;text-align:right;border:1px solid #ddd;" value="' + en.precioManual + '" step="1" oninput="editarPrecioManual(\'' + uid + '\', this.value)">€'
       : '<div class="precio" id="subtotal_' + uid + '">' + (precioUnidad(en) * en.cantidad) + ' €</div>';
@@ -1120,6 +1215,7 @@ function pintarCarrito(){
       + '<span class="modelo-tag ' + tagClass + '"' + tagStyle + '>' + tagTxt + '</span>'
       + '<input type="text" class="desc-edit" value="' + esc(en.descripcion) + '" oninput="editarDescripcion(\'' + uid + '\', this.value)">'
       + subInfo
+      + opcHtml(en, uid)
       + '</div>'
       + '<div class="qty-ctrl">'
       + '<button onclick="cambiarCantidad(\'' + uid + '\',-1)">−</button>'
@@ -1523,7 +1619,7 @@ function ejecutarImpresionFabrica(){
       const en = carrito[uid];
       if(en.caract) return "";
       const esManual = en.modelo === "MANUAL";
-      const pts = esManual ? null : en.item.puntos;
+      const pts = esManual ? null : (en.item.puntos + (en.extraPts || 0));
       const ptsTotal = esManual ? null : pts * en.cantidad;
       if(!esManual) totalPuntos += ptsTotal;
       const tagColor = esManual ? "#8a5a00" : (en.color || "#555");
@@ -1629,7 +1725,7 @@ async function guardarEImprimir(){
           ln = {
             id: lines.length + 1,
             desc: en.descripcion,
-            fabrica: esManual ? "" : ("PROV." + en.prov + " | " + en.modelo + (en.item.serie ? " | " + txtSerie(en.item) : "") + " | " + en.item.puntos + "pts"),
+            fabrica: esManual ? "" : ("PROV." + en.prov + " | " + en.modelo + (en.item.serie ? " | " + txtSerie(en.item) : "") + " | " + (en.item.puntos + (en.extraPts || 0)) + "pts"),
             medidas: "", color: "", qty: en.cantidad, price: precioUnidad(en), img: (en.dib || ""), cheslon: ""
           };
           if(!esManual && provsUsados.indexOf(en.prov) < 0) provsUsados.push(en.prov);
