@@ -48,7 +48,7 @@ const REGISTRO_TARIFAS = {
     ]
   },
   "7022_CAMAS": {
-    nombre: "7022-CAMAS MAYOR",
+    nombre: "7022-Camas Mayor",
     precioPunto: 2.91, dtoMax: 20,
     desplegable: true,
     modelos: [
@@ -69,7 +69,7 @@ const REGISTRO_TARIFAS = {
     ]
   },
   "7042": {
-    nombre: "7042-IBERCAM",
+    nombre: "7042-Ibercam",
     precioPunto: 4.90, dtoMax: 25,
     desplegable: true,
     modelos: [
@@ -161,7 +161,7 @@ const REGISTRO_TARIFAS = {
     ]
   },
   "1014": {
-    nombre: "1014-SORIANO MARTINEZ",
+    nombre: "1014-Soriano Martinez",
     precioPunto: 2.91, dtoMax: 25,
     desplegable: true,
     modelos: [
@@ -187,7 +187,7 @@ const REGISTRO_TARIFAS = {
     ]
   },
   "419": {
-    nombre: "419-RAMIS",
+    nombre: "419-Ramis",
     precioPunto: 0, dtoMax: 0,
     desplegable: true,
     modelos: [
@@ -202,7 +202,7 @@ const REGISTRO_TARIFAS = {
     ]
   },
   "678": {
-    nombre: "678-JUNIOR",
+    nombre: "678-Fabri-Kit",
     precioPunto: 0.81, dtoMax: 20,
     desplegable: true,
     modelos: [
@@ -213,8 +213,51 @@ const REGISTRO_TARIFAS = {
       {cod:"CUBIKA", nombre:"CUBIKA BOLD V.7", script:"tarifas_678/catalogo_678_cubika.js", variable:"CATALOGO_678_CUBIKA", carpeta:"tarifas_678/img", color:"#e65100"}
     ]
   },
+  "5010": {
+    nombre: "5010-Divani Star",
+    precioPunto: 0, dtoMax: 0,
+    desplegable: true,
+    modelos: [
+      {cod:"CHOCOLATE", nombre:"Chocolate", script:"tarifas_5010/catalogo_5010_chocolate.js", variable:"CATALOGO_5010_CHOCOLATE", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"CAYETANA", nombre:"Cayetana", script:"tarifas_5010/catalogo_5010_cayetana.js", variable:"CATALOGO_5010_CAYETANA", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"CHARLOT", nombre:"Charlot", script:"tarifas_5010/catalogo_5010_charlot.js", variable:"CATALOGO_5010_CHARLOT", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"BIMBA", nombre:"Bimba", script:"tarifas_5010/catalogo_5010_bimba.js", variable:"CATALOGO_5010_BIMBA", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"TOUS", nombre:"Tous", script:"tarifas_5010/catalogo_5010_tous.js", variable:"CATALOGO_5010_TOUS", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"FENDY", nombre:"Fendy", script:"tarifas_5010/catalogo_5010_fendy.js", variable:"CATALOGO_5010_FENDY", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"NORA", nombre:"Nora", script:"tarifas_5010/catalogo_5010_nora.js", variable:"CATALOGO_5010_NORA", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"DIOR", nombre:"Dior", script:"tarifas_5010/catalogo_5010_dior.js", variable:"CATALOGO_5010_DIOR", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"BED", nombre:"Bed", script:"tarifas_5010/catalogo_5010_bed.js", variable:"CATALOGO_5010_BED", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"CRETA", nombre:"Creta", script:"tarifas_5010/catalogo_5010_creta.js", variable:"CATALOGO_5010_CRETA", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"ANDREA", nombre:"Andrea", script:"tarifas_5010/catalogo_5010_andrea.js", variable:"CATALOGO_5010_ANDREA", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"SANDY", nombre:"Sandy", script:"tarifas_5010/catalogo_5010_sandy.js", variable:"CATALOGO_5010_SANDY", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"CALIFORNIA", nombre:"California", script:"tarifas_5010/catalogo_5010_california.js", variable:"CATALOGO_5010_CALIFORNIA", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"PRIMACY", nombre:"Primacy", script:"tarifas_5010/catalogo_5010_primacy.js", variable:"CATALOGO_5010_PRIMACY", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"BIG-CONFORT", nombre:"Big Confort", script:"tarifas_5010/catalogo_5010_big_confort.js", variable:"CATALOGO_5010_BIG_CONFORT", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"DAYTONA", nombre:"Daytona", script:"tarifas_5010/catalogo_5010_daytona.js", variable:"CATALOGO_5010_DAYTONA", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"DENVER", nombre:"Denver", script:"tarifas_5010/catalogo_5010_denver.js", variable:"CATALOGO_5010_DENVER", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"ROOM", nombre:"Room", script:"tarifas_5010/catalogo_5010_room.js", variable:"CATALOGO_5010_ROOM", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"EDEN", nombre:"Eden", script:"tarifas_5010/catalogo_5010_eden.js", variable:"CATALOGO_5010_EDEN", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"VECCHIO", nombre:"Vecchio", script:"tarifas_5010/catalogo_5010_vecchio.js", variable:"CATALOGO_5010_VECCHIO", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"PRADA", nombre:"Prada", script:"tarifas_5010/catalogo_5010_prada.js", variable:"CATALOGO_5010_PRADA", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"BON", nombre:"Bon", script:"tarifas_5010/catalogo_5010_bon.js", variable:"CATALOGO_5010_BON", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"SILVER", nombre:"Silver", script:"tarifas_5010/catalogo_5010_silver.js", variable:"CATALOGO_5010_SILVER", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"DS", nombre:"Ds", script:"tarifas_5010/catalogo_5010_ds.js", variable:"CATALOGO_5010_DS", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"EIFFEL", nombre:"Eiffel", script:"tarifas_5010/catalogo_5010_eiffel.js", variable:"CATALOGO_5010_EIFFEL", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"MAXIM", nombre:"Maxim", script:"tarifas_5010/catalogo_5010_maxim.js", variable:"CATALOGO_5010_MAXIM", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"ENARA", nombre:"Enara", script:"tarifas_5010/catalogo_5010_enara.js", variable:"CATALOGO_5010_ENARA", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"AMERICA", nombre:"América", script:"tarifas_5010/catalogo_5010_america.js", variable:"CATALOGO_5010_AMERICA", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"PRADA-BUTACA", nombre:"Prada butaca", script:"tarifas_5010/catalogo_5010_prada_butaca.js", variable:"CATALOGO_5010_PRADA_BUTACA", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"LAREN", nombre:"Laren", script:"tarifas_5010/catalogo_5010_laren.js", variable:"CATALOGO_5010_LAREN", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"LUIGI", nombre:"Luigi", script:"tarifas_5010/catalogo_5010_luigi.js", variable:"CATALOGO_5010_LUIGI", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"TAYCAN", nombre:"Taycan", script:"tarifas_5010/catalogo_5010_taycan.js", variable:"CATALOGO_5010_TAYCAN", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"ROSALIA", nombre:"Rosalía", script:"tarifas_5010/catalogo_5010_rosalia.js", variable:"CATALOGO_5010_ROSALIA", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"LEONOR", nombre:"Leonor", script:"tarifas_5010/catalogo_5010_leonor.js", variable:"CATALOGO_5010_LEONOR", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"NUBE", nombre:"Nube", script:"tarifas_5010/catalogo_5010_nube.js", variable:"CATALOGO_5010_NUBE", carpeta:"tarifas_5010/img", color:"#7b1fa2"},
+      {cod:"COMPLEMENTOS", nombre:"Complementos (pouffs, patas y suplementos)", script:"tarifas_5010/catalogo_5010_complementos.js", variable:"CATALOGO_5010_COMPLEMENTOS", carpeta:"tarifas_5010/img", color:"#7b1fa2"}
+    ]
+  },
   "5029": {
-    nombre: "5029-TAPIGRAMA",
+    nombre: "5029-Tapigrama",
     precioPunto: 3.25, dtoMax: 20,
     desplegable: true,
     modelos: [
