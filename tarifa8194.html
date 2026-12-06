@@ -687,7 +687,7 @@ function pintarBotonesModelo(){
     s.onchange = function(){ cambiarModelo(s.value); };
     cont.appendChild(s);
     if(REGISTRO_TARIFAS[PROV_ACTUAL].guia){
-      const bg = document.createElement("button"); bg.className = "btn-guia"; bg.textContent = "🎨 Ver colores y tiradores";
+      const bg = document.createElement("button"); bg.className = "btn-guia"; bg.textContent = (opcDe(PROV_ACTUAL) && opcDe(PROV_ACTUAL).sets && PROV_ACTUAL === "827") ? "🎨 Ver acabados y cristales" : "🎨 Ver colores y tiradores";
       bg.onclick = function(){ abrirGuia(guiaTabDe(PROV_ACTUAL, modeloActual)); }; cont.appendChild(bg);
     }
     return;
@@ -1117,7 +1117,7 @@ function opcHtml(en, uid){
     oc.forEach(function(c){ g += '<label>' + esc(c[1]) + sel(c[0], o.sets[c[2]] || [], "— sin elegir —") + '</label>'; });
     g += '</div>';
     if(oc.length) g += '<span class="opc-todos" onclick="aplicarOpcATodos(\'' + uid + '\')">Usar estas opciones en todas las líneas de este proveedor</span>';
-    if((REGISTRO_TARIFAS[en.prov] || {}).guia) g += '<br><span class="guia-lnk" onclick="abrirGuia(guiaTabDe(\'' + en.prov + '\',\'' + en.modelo + '\'))">🎨 Ver acabados, patas y tiradores</span>';
+    if((REGISTRO_TARIFAS[en.prov] || {}).guia) g += '<br><span class="guia-lnk" onclick="abrirGuia(guiaTabDe(\'' + en.prov + '\',\'' + en.modelo + '\'))">' + (en.prov === '827' ? '🎨 Ver acabados y cristales' : '🎨 Ver acabados, patas y tiradores') + '</span>';
     return (oc.length || fj.length) ? g : "";
   }
   const t = tirDe(en.prov, en.tir);
@@ -1288,7 +1288,7 @@ function pintarCarrito(){
     const tagStyle = esManual ? "" : ' style="background:' + en.color + '"';
     const tagClass = esManual ? "tag-manual" : "";
     const tagTxt = esManual ? "MANUAL" : esc(en.prov + " · " + en.modelo);
-    const subInfo = esManual ? "" : '<span>' + (en.item.puntos + (en.extraPts || 0)) + ' pts' + ((en.extraPts || 0) ? ' (incl. ' + en.extraPts + ' de tirador)' : '') + (en.item.serie ? ' · ' + esc(txtSerie(en.item)) : '') + '</span>';
+    const subInfo = esManual ? "" : '<span>' + (en.item.puntos + (en.extraPts || 0)) + ' pts' + ((en.extraPts || 0) ? ' (incl. ' + en.extraPts + (en.prov === '827' ? ' de opciones)' : ' de tirador)') : '') + (en.item.serie ? ' · ' + esc(txtSerie(en.item)) : '') + '</span>';
     const precioCelda = esManual
       ? '<input type="number" class="desc-edit" style="width:56px;text-align:right;border:1px solid #ddd;" value="' + en.precioManual + '" step="1" oninput="editarPrecioManual(\'' + uid + '\', this.value)">€'
       : '<div class="precio" id="subtotal_' + uid + '">' + (precioUnidad(en) * en.cantidad) + ' €</div>';
