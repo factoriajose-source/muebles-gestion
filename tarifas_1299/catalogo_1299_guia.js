@@ -1,0 +1,2 @@
+/* Guía rápida 1299 Azor: acabados, patas, plataformas y tiradores. */
+const CATALOGO_1299_GUIA = {"pageWidth":595,"pageHeight":842,"zoom":true,"pages":[{"num":3,"img":"m1299_004.jpg","titulo":"Acabados","tab":"Acabados","items":[]},{"num":4,"img":"m1299_005.jpg","titulo":"Patas","tab":"Patas","items":[]},{"num":5,"img":"m1299_006.jpg","titulo":"Plataformas","tab":"Plataformas","items":[]},{"num":6,"img":"m1299_007.jpg","titulo":"Tiradores","tab":"Tiradores","items":[]}]};
