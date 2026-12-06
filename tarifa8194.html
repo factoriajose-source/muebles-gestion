@@ -162,7 +162,8 @@
   .hotspot.added .badge{display:flex;}
   .hotspot.goto{border-color:rgba(26,115,190,.35);background:rgba(26,115,190,.06);}
   .hotspot.goto:hover{background:rgba(26,115,190,.18);border-color:#1a73be;}
-  .opc-linea{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px;margin:4px 0 2px}
+  .opc-fijo{font-size:.78rem;color:#5b3a29;background:#f3ece4;border-radius:5px;padding:2px 7px;margin:2px 0}
+.opc-linea{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px;margin:4px 0 2px}
   .opc-linea label{font-size:9.5px;color:#777;display:flex;flex-direction:column;gap:1px}
   .opc-linea select,.opc-linea input{font-size:11px;padding:2px 3px;border:1px solid #d9d3c7;border-radius:4px;background:#fff;max-width:100%}
   .opc-linea .num{display:flex;gap:6px}.opc-linea .num input{width:46px}
@@ -1033,6 +1034,7 @@ function aplicarOpc(en){
   const o = opcDe(en.prov); if(!o) return;
   if(o.sets){
     const tg = []; let ex = 0;
+    ((en.item && en.item.fj) || []).forEach(function(f){ tg.push(f[0] + ": " + f[1]); });   /* opciones FIJAS del modelo (no se pueden cambiar) */
     ((en.item && en.item.oc) || []).forEach(function(c){ if(en[c[0]]){ tg.push(c[1] + ": " + en[c[0]]); const mm = /\(\+(\d+) pts?\)/.exec(en[c[0]]); if(mm) ex += parseInt(mm[1], 10); } });
     en.extraPts = ex;
     const sf = en.opcTxt ? " — " + en.opcTxt : "";
@@ -1108,13 +1110,15 @@ function opcHtml(en, uid){
     return h + '</select>';
   }
   if(o.sets){
-    const oc = (en.item && en.item.oc) || [];
-    let g = '<div class="opc-linea">';
+    const oc = (en.item && en.item.oc) || [], fj = (en.item && en.item.fj) || [];
+    let g = '';
+    fj.forEach(function(f){ g += '<div class="opc-fijo">🔒 ' + esc(f[0]) + ': <b>' + esc(f[1]) + '</b></div>'; });
+    g += '<div class="opc-linea">';
     oc.forEach(function(c){ g += '<label>' + esc(c[1]) + sel(c[0], o.sets[c[2]] || [], "— sin elegir —") + '</label>'; });
     g += '</div>';
     if(oc.length) g += '<span class="opc-todos" onclick="aplicarOpcATodos(\'' + uid + '\')">Usar estas opciones en todas las líneas de este proveedor</span>';
     if((REGISTRO_TARIFAS[en.prov] || {}).guia) g += '<br><span class="guia-lnk" onclick="abrirGuia(guiaTabDe(\'' + en.prov + '\',\'' + en.modelo + '\'))">🎨 Ver acabados, patas y tiradores</span>';
-    return oc.length ? g : "";
+    return (oc.length || fj.length) ? g : "";
   }
   const t = tirDe(en.prov, en.tir);
   const tiradorTxt = (o.tiradores || []).map(function(x){ return x.n; });

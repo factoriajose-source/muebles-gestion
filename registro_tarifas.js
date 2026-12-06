@@ -219,6 +219,17 @@ const REGISTRO_TARIFAS = {
       {cod:"NODUS", nombre:"NODUS (mesas)", script:"tarifas_678/catalogo_678_nodus.js", variable:"CATALOGO_678_NODUS", carpeta:"tarifas_678/img", color:"#e65100"}
     ]
   },
+  "827": {
+    nombre: "827 · Salcedo (Eco2 Salones)",
+    precioPunto: 2.40, dtoMax: 25,
+    guia: [{"t": "Eco2 · Características generales y acabado", "img": "tarifas_827/img/eco2_04.jpg"}, {"t": "Eco2 · Puertas y cristales", "img": "tarifas_827/img/eco2_05.jpg"}, {"t": "Eco2 · Condiciones de uso y seguridad", "img": "tarifas_827/img/eco2_06.jpg"}, {"t": "Eco2 · Cortes especiales y tableros a medida", "img": "tarifas_827/img/eco2_07.jpg"}],
+    opciones: {"guiaTab": 0, "sets": {"CR": ["Transparente (por defecto)", "Mate"], "TAP": ["Preparada para tapizar (sin tela)", "Indigo 01", "Indigo 02", "Indigo 03", "Indigo 04", "Indigo 05", "Indigo 06", "Indigo 07", "Indigo 08", "Indigo 09", "Indigo 10", "Indigo 11", "Indigo 12", "Indigo 13", "Indigo 14", "Indigo 15", "Indigo 16", "Indigo 17", "Indigo 18", "Indigo 19", "Indigo 20", "Indigo 21", "Indigo 22", "Indigo 23"]}},
+    modelos: [
+      {cod:"ECO2IDX", nombre:"ECO2 SALONES · Índice (pulsa para ir a la página)", script:"tarifas_827/catalogo_827_eco2idx.js", variable:"CATALOGO_827_ECO2IDX", carpeta:"tarifas_827/img", color:"#5b3a29", dto:25, guiaTab:0},
+      {cod:"ECO2GUIA", nombre:"ECO2 SALONES · Guía y condiciones", script:"tarifas_827/catalogo_827_eco2guia.js", variable:"CATALOGO_827_ECO2GUIA", carpeta:"tarifas_827/img", color:"#5b3a29", dto:25, guiaTab:0},
+      {cod:"ECO2", nombre:"ECO2 SALONES", script:"tarifas_827/catalogo_827_eco2.js", variable:"CATALOGO_827_ECO2", carpeta:"tarifas_827/img", color:"#5b3a29", precioPunto:2.40, dto:25, guiaTab:0}
+    ]
+  },
   "1010": {
     nombre: "1010-Formas-Juvenil",
     precioPunto: 1.67, dtoMax: 20,
