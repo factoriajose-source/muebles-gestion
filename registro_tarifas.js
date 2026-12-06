@@ -464,5 +464,13 @@ const REGISTRO_TARIFAS = {
     modelos: [
       {cod:"NIGHT", nombre:"STYLE NIGHT", script:"tarifas_907/catalogo_907_night.js", variable:"CATALOGO_907_NIGHT", carpeta:"tarifas_907/img", color:"#2f4a3a", precioPunto:2.70, dto:15, guiaTab:0}
     ]
+  },
+  "8175": {
+    nombre: "8175-Moreno RepIso",
+    precioPunto: 1.00, dtoMax: 30,
+    opciones: {"sets": {"D8175_CAN_DLX": ["Blanco", "Cambrian", "Ártico"], "D8175_CAN_ECO": ["Blanco", "Cerezo", "Wengué", "Cambrian", "Ártico"], "D8175_CAN_ALTA": ["Blanco", "Cambrian"], "D8175_NIDO": ["Marengo", "Gris perla", "Beige"], "D8175_PWL": ["Gris", "Visón"]}},
+    modelos: [
+      {cod:"OFERTAS", nombre:"OFERTAS-DESCANSO", script:"tarifas_8175/catalogo_8175_ofertas.js", variable:"CATALOGO_8175_OFERTAS", carpeta:"tarifas_8175/img", color:"#1f3a6b", precioPunto:1.00, dto:30}
+    ]
   }
 };
