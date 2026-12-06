@@ -567,10 +567,18 @@ function cerrarOp(i){
   carrito = OPS[opActual].carrito; pintarCarrito();
 }
 
-function calcularPrecio(puntos, prov){
+/* Valor del punto: el del proveedor, salvo que el modelo tenga uno propio (p. ej. EVO-Dormitorios) */
+function vpModelo(prov, modelo){
   const c = CONFIG[prov] || CONFIG[PROV_ACTUAL];
-  return Math.round(puntos * c.vp * (1 - c.dto));
+  const m = modelo ? getModelo(prov, modelo) : null;
+  if(m && m.precioPunto > 0){ const o = (c.vpMod || {})[modelo]; return o > 0 ? o : m.precioPunto; }
+  return c.vp;
 }
+function calcularPrecio(puntos, prov, modelo){
+  const c = CONFIG[prov] || CONFIG[PROV_ACTUAL];
+  return Math.round(puntos * vpModelo(prov, modelo) * (1 - c.dto));
+}
+function guiaTabDe(prov, modelo){ const m = getModelo(prov, modelo); const o = opcDe(prov); return (m && m.guiaTab != null) ? m.guiaTab : ((o && o.guiaTab) || 0); }
 function normNom(s){ return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
 function mayus1(t){ return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
 /* El nombre del modelo NO debe salir en el presupuesto del cliente (la competencia podría pisarnos la venta).
@@ -666,7 +674,7 @@ function pintarBotonesModelo(){
     cont.appendChild(s);
     if(REGISTRO_TARIFAS[PROV_ACTUAL].guia){
       const bg = document.createElement("button"); bg.className = "btn-guia"; bg.textContent = "🎨 Ver colores y tiradores";
-      bg.onclick = function(){ abrirGuia(0); }; cont.appendChild(bg);
+      bg.onclick = function(){ abrirGuia(guiaTabDe(PROV_ACTUAL, modeloActual)); }; cont.appendChild(bg);
     }
     return;
   }
@@ -681,7 +689,7 @@ function pintarBotonesModelo(){
 
 function pintarConfigPanel(){
   const c = CONFIG[PROV_ACTUAL];
-  document.getElementById("inputValorPunto").value = c.vp.toFixed(2);
+  document.getElementById("inputValorPunto").value = vpModelo(PROV_ACTUAL, modeloActual).toFixed(2);
   document.getElementById("inputDescuento").value = (c.dto*100).toFixed(0);
   const est = document.getElementById("cfgEstado");
   est.textContent = "Proveedor " + REGISTRO_TARIFAS[PROV_ACTUAL].nombre + " — " + (c.editado
@@ -695,7 +703,8 @@ function cambiarConfigPrecio(){
   const c = CONFIG[PROV_ACTUAL];
   const vp = parseFloat(document.getElementById("inputValorPunto").value);
   const dto = parseFloat(document.getElementById("inputDescuento").value);
-  if(!isNaN(vp) && vp >= 0) c.vp = vp;
+  const mProp = modeloActual ? getModelo(PROV_ACTUAL, modeloActual) : null;
+  if(!isNaN(vp) && vp >= 0){ if(mProp && mProp.precioPunto > 0){ (c.vpMod = c.vpMod || {})[modeloActual] = vp; } else c.vp = vp; }
   if(!isNaN(dto) && dto >= 0 && dto <= 100) c.dto = dto / 100;
   c.editado = true;
   pintarConfigPanel2();
@@ -733,6 +742,7 @@ function cambiarModelo(cod, pag0){
   if(!m) return;
   modeloActual = cod;
   pintarBotonesModelo();
+  pintarConfigPanel();
   limpiarVisor("Cargando " + m.nombre + "…");
   const provPedido = PROV_ACTUAL;
   cargarCatalogo(PROV_ACTUAL, m).then(function(){
@@ -876,7 +886,7 @@ function pintarTabla(p, m, pw){
       if(!it){ tr.appendChild(c); return; }
       const uid = PROV_ACTUAL + "_" + modeloActual + "_" + it.id;
       c.className = "celda hotspot"; c.id = "hs_" + uid;
-      c.title = descripcionItem(it, PROV_ACTUAL, modeloActual) + " — " + calcularPrecio(it.puntos, PROV_ACTUAL) + " €";
+      c.title = descripcionItem(it, PROV_ACTUAL, modeloActual) + " — " + calcularPrecio(it.puntos, PROV_ACTUAL, modeloActual) + " €";
       c.innerHTML = "<span>" + it.puntos + "</span><span class='badge'></span>";
       const provClic = PROV_ACTUAL, modClic = modeloActual;
       c.onclick = function(){ anadirAlCarrito(it, modClic, provClic); };
@@ -933,7 +943,7 @@ function cargarPagina(idx){
     div.style.top    = (item.y0 / ph * 100) + "%";
     div.style.width  = ((item.x1 - item.x0) / pw * 100) + "%";
     div.style.height = ((item.y1 - item.y0) / ph * 100) + "%";
-    div.title = item.goto ? '' : (descripcionItem(item, PROV_ACTUAL, modeloActual) + " — " + calcularPrecio(item.puntos, PROV_ACTUAL) + " €");
+    div.title = item.goto ? '' : (descripcionItem(item, PROV_ACTUAL, modeloActual) + " — " + calcularPrecio(item.puntos, PROV_ACTUAL, modeloActual) + " €");
     div.innerHTML = '<span class="badge"></span>';
     const provClic = PROV_ACTUAL, modClic = modeloActual;
     if(item.goto){ div.classList.add('goto'); div.title = 'Ir a la página ' + item.goto.n; div.onclick = function(){ irAPaginaTarifa(item.goto); }; }
@@ -1090,7 +1100,7 @@ function opcHtml(en, uid){
     oc.forEach(function(c){ g += '<label>' + esc(c[1]) + sel(c[0], o.sets[c[2]] || [], "— sin elegir —") + '</label>'; });
     g += '</div>';
     if(oc.length) g += '<span class="opc-todos" onclick="aplicarOpcATodos(\'' + uid + '\')">Usar estas opciones en todas las líneas de este proveedor</span>';
-    if((REGISTRO_TARIFAS[en.prov] || {}).guia) g += '<br><span class="guia-lnk" onclick="abrirGuia(' + (o.guiaTab || 0) + ')">🎨 Ver acabados, patas y tiradores</span>';
+    if((REGISTRO_TARIFAS[en.prov] || {}).guia) g += '<br><span class="guia-lnk" onclick="abrirGuia(guiaTabDe(\'' + en.prov + '\',\'' + en.modelo + '\'))">🎨 Ver acabados, patas y tiradores</span>';
     return oc.length ? g : "";
   }
   const t = tirDe(en.prov, en.tir);
@@ -1213,7 +1223,7 @@ function vaciarCarrito(){
 
 function precioUnidad(en){
   if(en.caract) return 0;
-  return en.modelo === "MANUAL" ? (en.precioManual || 0) : calcularPrecio(en.item.puntos + (en.extraPts || 0), en.prov);
+  return en.modelo === "MANUAL" ? (en.precioManual || 0) : calcularPrecio(en.item.puntos + (en.extraPts || 0), en.prov, en.modelo);
 }
 
 function pintarCarrito(){
