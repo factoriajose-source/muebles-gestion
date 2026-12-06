@@ -6,9 +6,14 @@
    - precioPunto / dtoMax son solo valores POR DEFECTO: la página los
      sustituye por los de Proveedores (proveedores.html) cuando los lee.
    ============================================================ */
+/* PROVEEDORES DE MUEBLES: los que se ven en la primera casilla de la cabecera.
+   Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
+   Para pasar un proveedor a Muebles, añade su número a esta lista. */
+const GRUPO_MUEBLES = ["8194", "419", "678", "827", "907", "1010", "1299"];
+
 const REGISTRO_TARIFAS = {
   "8194": {
-    nombre: "8194",
+    nombre: "8194-Famunorte",
     precioPunto: 3.34, dtoMax: 20,
     modelos: [
       {cod:"NATI", nombre:"NATI", script:"catalogo_nati.js", variable:"CATALOGO_NATI", carpeta:"img8194", color:"#1a6b2a"},
