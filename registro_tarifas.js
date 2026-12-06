@@ -244,6 +244,18 @@ const REGISTRO_TARIFAS = {
       {cod:"TABLEROS", nombre:"Tableros a medida y regletas", script:"tarifas_1010/catalogo_1010_tableros.js", variable:"CATALOGO_1010_TABLEROS", carpeta:"tarifas_1010/img", color:"#5d7a3a"}
     ]
   },
+  "1299": {
+    nombre: "1299-Azor",
+    precioPunto: 2.25, dtoMax: 25,
+    desplegable: true,
+    /* Opciones por línea: cada artículo trae en el catálogo (campo oc) los desplegables que le tocan: colores, tirador y color de tirador. Las lee tarifa8194.html */
+    guia: [{"t": "Acabados", "img": "tarifas_1299/img/m1299_004.jpg"}, {"t": "Patas", "img": "tarifas_1299/img/m1299_005.jpg"}, {"t": "Plataformas", "img": "tarifas_1299/img/m1299_006.jpg"}, {"t": "Tiradores", "img": "tarifas_1299/img/m1299_007.jpg"}],
+    opciones: {"guiaTab": 0, "sets": {"B": ["Roble", "Artic", "Alpin", "Java", "Perla", "Soul blanco"], "BG": [{"grupo": "Colores base", "items": ["Roble", "Artic", "Alpin", "Java", "Perla", "Soul blanco"]}, {"grupo": "Grafito", "items": ["Grafito"]}], "BGL": [{"grupo": "Colores base", "items": ["Roble", "Artic", "Alpin", "Java", "Perla", "Soul blanco"]}, {"grupo": "Grafito", "items": ["Grafito"]}, {"grupo": "Lined", "items": ["Lined roble", "Lined artic", "Lined alpin", "Lined java", "Lined perla", "Lined blanco"]}], "TIR": ["Asa", "L", "Mini", "Noa"], "M": ["Perla", "Aluminio", "Blanco", "Negro"], "P": [{"grupo": "Colores base", "items": ["Roble", "Artic", "Alpin", "Java", "Perla", "Soul blanco"]}, {"grupo": "Otros", "items": ["Aluminio", "Blanco", "Negro"]}]}},
+    modelos: [
+      {cod:"MOONSAL", nombre:"Moon-Salones", script:"tarifas_1299/catalogo_1299_moonsal.js", variable:"CATALOGO_1299_MOONSAL", carpeta:"tarifas_1299/img", color:"#7a6a58"},
+      {cod:"GUIA", nombre:"Guía rápida: acabados, patas y tiradores", script:"tarifas_1299/catalogo_1299_guia.js", variable:"CATALOGO_1299_GUIA", carpeta:"tarifas_1299/img", color:"#8a5a2b"}
+    ]
+  },
   "5010": {
     nombre: "5010-Divani Star",
     precioPunto: 0, dtoMax: 0,

@@ -1002,8 +1002,23 @@ function irAPaginaTarifa(g){
 const OPC_ULT = {};   // última elección por proveedor: las líneas nuevas la heredan
 function opcDe(prov){ const r = REGISTRO_TARIFAS[prov]; return r && r.opciones ? r.opciones : null; }
 function tirDe(prov, n){ const o = opcDe(prov); return o && n ? (o.tiradores || []).find(function(t){ return t.n === n; }) : null; }
+function setLista(o, s){ let r = []; ((o.sets || {})[s] || []).forEach(function(g){ if(g.grupo) r = r.concat(g.items); else r.push(g); }); return r; }
+function heredaGen(en, u){
+  ((en.item && en.item.oc) || []).forEach(function(c){ const v = u[c[0]]; if(v !== undefined && (v === "" || setLista(opcDe(en.prov), c[2]).indexOf(v) >= 0)) en[c[0]] = v; });
+}
 function aplicarOpc(en){
   const o = opcDe(en.prov); if(!o) return;
+  if(o.sets){
+    const tg = [];
+    ((en.item && en.item.oc) || []).forEach(function(c){ if(en[c[0]]) tg.push(c[1] + ": " + en[c[0]]); });
+    en.extraPts = 0;
+    const sf = en.opcTxt ? " — " + en.opcTxt : "";
+    let bs = en.descripcion || "";
+    if(sf && bs.endsWith(sf)) bs = bs.slice(0, -sf.length);
+    en.opcTxt = tg.join(" · ");
+    en.descripcion = bs + (en.opcTxt ? " — " + en.opcTxt : "");
+    return;
+  }
   const t = tirDe(en.prov, en.tir);
   let extra = 0, txt = [];
   if(t){
@@ -1040,7 +1055,7 @@ function aplicarOpcATodos(uid){
   Object.keys(carrito).forEach(function(k){
     const x = carrito[k];
     if(x === en || x.caract || x.prov !== en.prov || !opcDe(x.prov)) return;
-    ["tir","tirN","tirA","ct","cb","cc","tap"].forEach(function(c){ x[c] = en[c]; });
+    if(opcDe(x.prov).sets) heredaGen(x, en); else ["tir","tirN","tirA","ct","cb","cc","tap"].forEach(function(c){ x[c] = en[c]; });
     aplicarOpc(x);
   });
   pintarCarrito();
@@ -1068,6 +1083,15 @@ function opcHtml(en, uid){
       else h += '<option value="' + esc(g) + '"' + (en[campo] === g ? " selected" : "") + '>' + esc(g) + '</option>';
     });
     return h + '</select>';
+  }
+  if(o.sets){
+    const oc = (en.item && en.item.oc) || [];
+    let g = '<div class="opc-linea">';
+    oc.forEach(function(c){ g += '<label>' + esc(c[1]) + sel(c[0], o.sets[c[2]] || [], "— sin elegir —") + '</label>'; });
+    g += '</div>';
+    if(oc.length) g += '<span class="opc-todos" onclick="aplicarOpcATodos(\'' + uid + '\')">Usar estas opciones en todas las líneas de este proveedor</span>';
+    if((REGISTRO_TARIFAS[en.prov] || {}).guia) g += '<br><span class="guia-lnk" onclick="abrirGuia(' + (o.guiaTab || 0) + ')">🎨 Ver acabados, patas y tiradores</span>';
+    return oc.length ? g : "";
   }
   const t = tirDe(en.prov, en.tir);
   const tiradorTxt = (o.tiradores || []).map(function(x){ return x.n; });
@@ -1099,7 +1123,7 @@ function anadirAlCarrito(item, modelo, prov){
       color: m ? m.color : "#555"
     };
     cargarDibujo(carrito[uid], item, prov, modelo, uid);
-    if(opcDe(prov) && OPC_ULT[prov]){ const u = OPC_ULT[prov]; ["tir","tirN","tirA","ct","cb","cc","tap"].forEach(function(c){ if(u[c] !== undefined) carrito[uid][c] = u[c]; }); aplicarOpc(carrito[uid]); }
+    if(opcDe(prov) && OPC_ULT[prov]){ const u = OPC_ULT[prov]; if(opcDe(prov).sets) heredaGen(carrito[uid], u); else ["tir","tirN","tirA","ct","cb","cc","tap"].forEach(function(c){ if(u[c] !== undefined) carrito[uid][c] = u[c]; }); aplicarOpc(carrito[uid]); }
     // Características técnicas del modelo: UNA sola línea por modelo (aunque se pulse otra vez el mismo modelo)
     const cat = CATALOGOS[prov + "|" + modelo];
     const cu = "CARACT_" + prov + "_" + modelo;
