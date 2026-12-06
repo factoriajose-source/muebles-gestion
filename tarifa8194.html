@@ -581,9 +581,15 @@ function vpModelo(prov, modelo){
   if(m && m.precioPunto > 0){ const o = (c.vpMod || {})[modelo]; return o > 0 ? o : m.precioPunto; }
   return c.vp;
 }
-function calcularPrecio(puntos, prov, modelo){
+/* Descuento: el del proveedor, salvo que el modelo tenga uno propio (p. ej. Lider.Go.Juvenil, 30 %) */
+function dtoModelo(prov, modelo){
   const c = CONFIG[prov] || CONFIG[PROV_ACTUAL];
-  return Math.round(puntos * vpModelo(prov, modelo) * (1 - c.dto));
+  const m = modelo ? getModelo(prov, modelo) : null;
+  if(m && m.dto > 0){ const o = (c.dtoMod || {})[modelo]; return o >= 0 && o != null ? o : m.dto / 100; }
+  return c.dto;
+}
+function calcularPrecio(puntos, prov, modelo){
+  return Math.round(puntos * vpModelo(prov, modelo) * (1 - dtoModelo(prov, modelo)));
 }
 function guiaTabDe(prov, modelo){ const m = getModelo(prov, modelo); const o = opcDe(prov); return (m && m.guiaTab != null) ? m.guiaTab : ((o && o.guiaTab) || 0); }
 function normNom(s){ return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
@@ -697,7 +703,7 @@ function pintarBotonesModelo(){
 function pintarConfigPanel(){
   const c = CONFIG[PROV_ACTUAL];
   document.getElementById("inputValorPunto").value = vpModelo(PROV_ACTUAL, modeloActual).toFixed(2);
-  document.getElementById("inputDescuento").value = (c.dto*100).toFixed(0);
+  document.getElementById("inputDescuento").value = (dtoModelo(PROV_ACTUAL, modeloActual)*100).toFixed(0);
   const est = document.getElementById("cfgEstado");
   est.textContent = "Proveedor " + REGISTRO_TARIFAS[PROV_ACTUAL].nombre + " — " + (c.editado
     ? "valores corregidos a mano (solo para esta sesión)."
@@ -712,7 +718,7 @@ function cambiarConfigPrecio(){
   const dto = parseFloat(document.getElementById("inputDescuento").value);
   const mProp = modeloActual ? getModelo(PROV_ACTUAL, modeloActual) : null;
   if(!isNaN(vp) && vp >= 0){ if(mProp && mProp.precioPunto > 0){ (c.vpMod = c.vpMod || {})[modeloActual] = vp; } else c.vp = vp; }
-  if(!isNaN(dto) && dto >= 0 && dto <= 100) c.dto = dto / 100;
+  if(!isNaN(dto) && dto >= 0 && dto <= 100){ if(mProp && mProp.dto > 0){ (c.dtoMod = c.dtoMod || {})[modeloActual] = dto / 100; } else c.dto = dto / 100; }
   c.editado = true;
   pintarConfigPanel2();
   if(catActual()) cargarPagina(paginaActual);
@@ -1026,9 +1032,9 @@ function heredaGen(en, u){
 function aplicarOpc(en){
   const o = opcDe(en.prov); if(!o) return;
   if(o.sets){
-    const tg = [];
-    ((en.item && en.item.oc) || []).forEach(function(c){ if(en[c[0]]) tg.push(c[1] + ": " + en[c[0]]); });
-    en.extraPts = 0;
+    const tg = []; let ex = 0;
+    ((en.item && en.item.oc) || []).forEach(function(c){ if(en[c[0]]){ tg.push(c[1] + ": " + en[c[0]]); const mm = /\(\+(\d+) pts?\)/.exec(en[c[0]]); if(mm) ex += parseInt(mm[1], 10); } });
+    en.extraPts = ex;
     const sf = en.opcTxt ? " — " + en.opcTxt : "";
     let bs = en.descripcion || "";
     if(sf && bs.endsWith(sf)) bs = bs.slice(0, -sf.length);
