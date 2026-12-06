@@ -1233,6 +1233,12 @@ function precioUnidad(en){
   return en.modelo === "MANUAL" ? (en.precioManual || 0) : calcularPrecio(en.item.puntos + (en.extraPts || 0), en.prov, en.modelo);
 }
 
+/* P.V.P. sin descuento de una línea (precio de tarifa antes de aplicar el descuento del proveedor) */
+function pvpSinDto(en){
+  if(en.caract) return 0;
+  if(en.modelo === "MANUAL") return en.precioManual || 0;
+  return Math.round((en.item.puntos + (en.extraPts || 0)) * vpModelo(en.prov, en.modelo));
+}
 function pintarCarrito(){
   pintarOps();
   document.querySelectorAll(".hotspot").forEach(function(hs){
@@ -1593,7 +1599,7 @@ function ejecutarImpresionPresupuesto(){
   function tablaOp(op, titulo){
     const guardCarrito = carrito; carrito = op.carrito;
     try{
-  let total = 0;
+  let total = 0; let pvpTotal = 0;
     const filas = Object.keys(carrito).map(function(uid){
       const en = carrito[uid];
       if(en.caract){
@@ -1603,6 +1609,7 @@ function ejecutarImpresionPresupuesto(){
       const pu = precioUnidad(en);
       const sub = pu * en.cantidad;
       total += sub;
+      pvpTotal += Math.max(pvpSinDto(en), pu) * en.cantidad;
       // Sin nombre de modelo y sin puntos — el cliente no debe verlos. Sí sale el número de proveedor.
       const provTxt = en.modelo === "MANUAL" ? "" : "<div style='font-size:9.5px;color:#999;margin-top:2px'>Prov. "+provNum(en.prov)+"</div>";
       return "<tr>"
@@ -1618,8 +1625,10 @@ function ejecutarImpresionPresupuesto(){
     +"<th style='background:#1a1714;color:white;padding:8px;font-size:10px;text-transform:uppercase;text-align:right;width:90px'>P.Unit.</th>"
     +"<th style='background:#1a1714;color:white;padding:8px;font-size:10px;text-transform:uppercase;text-align:right;width:90px'>Total</th>"
     +"</tr></thead><tbody>"+filas+"</tbody>"
-    +"<tfoot><tr><td colspan='3' style='padding:10px 8px;text-align:right;font-weight:700;font-size:14px;border-top:2px solid #1a1714'>TOTAL</td>"
-    +"<td style='padding:10px 8px;text-align:right;font-weight:800;font-size:18px;color:"+st.color+";border-top:2px solid #1a1714'>"+Math.round(total)+" €</td></tr></tfoot></table>";
+    +"<tfoot>"+(pvpTotal > Math.round(total) ? "<tr><td colspan='3' style='padding:8px 8px 2px;text-align:right;font-size:12px;color:#666;border-top:2px solid #1a1714'>P.V.P. sin descuento</td><td style='padding:8px 8px 2px;text-align:right;font-size:13px;color:#666;text-decoration:line-through;border-top:2px solid #1a1714'>"+Math.round(pvpTotal)+" €</td></tr>"
+      +"<tr><td colspan='3' style='padding:2px 8px;text-align:right;font-size:12px;color:#666'>Descuento aplicado</td><td style='padding:2px 8px;text-align:right;font-size:13px;color:#666'>-"+(Math.round(pvpTotal)-Math.round(total))+" €</td></tr>" : "")
+    +"<tr><td colspan='3' style='padding:10px 8px;text-align:right;font-weight:700;font-size:14px;"+(pvpTotal > Math.round(total) ? "" : "border-top:2px solid #1a1714")+"'>TOTAL</td>"
+    +"<td style='padding:10px 8px;text-align:right;font-weight:800;font-size:18px;color:"+st.color+";"+(pvpTotal > Math.round(total) ? "" : "border-top:2px solid #1a1714")+"'>"+Math.round(total)+" €</td></tr></tfoot></table>";
     } finally { carrito = guardCarrito; }
   }
   const tablas = opsImp.map(function(o){ return tablaOp(o, opsImp.length > 1 ? "Opción " + (opsImp.indexOf(o) + 1) : ""); }).join("<div style='height:20px'></div>");
