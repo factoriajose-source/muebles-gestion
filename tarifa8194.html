@@ -1652,9 +1652,13 @@ function ejecutarImpresionPresupuesto(){
       total += sub;
       pvpTotal += Math.max(pvpSinDto(en), pu) * en.cantidad;
       // Sin nombre de modelo y sin puntos — el cliente no debe verlos. Sí sale el número de proveedor.
-      const provTxt = en.modelo === "MANUAL" ? "" : "<div style='font-size:9.5px;color:#999;margin-top:2px'>Prov. "+provNum(en.prov)+"</div>";
+      const it0 = en.item || {};
+      let descImp = String(en.descripcion || "");
+      if(it0.ni){ descImp = descImp.split(it0.ni).join(""); }
+      if(it0.pm && descImp.toUpperCase().indexOf(String(it0.pm).toUpperCase() + " ") === 0){ descImp = descImp.slice(String(it0.pm).length + 1); }
+      const provTxt = en.modelo === "MANUAL" ? "" : "<div style='font-size:9.5px;color:#999;margin-top:2px'>Prov. "+provNum(en.prov)+(it0.pm ? " · "+esc(it0.pm) : "")+"</div>";
       return "<tr>"
-        +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;font-size:12px'>"+(en.dib ? "<div style='display:flex;align-items:center;gap:10px'><img src='"+en.dib+"' style='width:3cm;max-height:2.8cm;object-fit:contain;flex-shrink:0'><div>" : "")+"<strong>"+en.descripcion+"</strong>"+provTxt+(en.dib ? "</div></div>" : "")+"</td>"
+        +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;font-size:12px'>"+(en.dib ? "<div style='display:flex;align-items:center;gap:10px'><img src='"+en.dib+"' style='width:3cm;max-height:2.8cm;object-fit:contain;flex-shrink:0'><div>" : "")+"<strong>"+descImp+"</strong>"+provTxt+(en.dib ? "</div></div>" : "")+"</td>"
         +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;text-align:center'>"+en.cantidad+"</td>"
         +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;text-align:right;font-weight:700'>"+pu+" €</td>"
         +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;text-align:right;font-weight:700'>"+sub+" €</td>"
