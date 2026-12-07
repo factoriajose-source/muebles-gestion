@@ -483,12 +483,14 @@ const REGISTRO_TARIFAS = {
   "918": {
     nombre: "918-Relax",
     precioPunto: 1.00, dtoMax: 0,
+    opciones: {"sets": {"PK_ACAB": ["Blanco", "Cerezo", "Natural"]}},
     modelos: [
       {cod:"VERSALLES", nombre:"VERSALLES V2", script:"tarifas_918/catalogo_918_versalles.js", variable:"CATALOGO_918_VERSALLES", carpeta:"tarifas_918/img", color:"#2f6fb0", precioPunto:1.00, dto:10},
       {cod:"NIZA", nombre:"NIZA V2", script:"tarifas_918/catalogo_918_niza.js", variable:"CATALOGO_918_NIZA", carpeta:"tarifas_918/img", color:"#2f6fb0", precioPunto:1.00, dto:10},
       {cod:"MONACO", nombre:"MÓNACO", script:"tarifas_918/catalogo_918_monaco.js", variable:"CATALOGO_918_MONACO", carpeta:"tarifas_918/img", color:"#2f6fb0", precioPunto:1.00, dto:10},
       {cod:"MANILA", nombre:"MANILA", script:"tarifas_918/catalogo_918_manila.js", variable:"CATALOGO_918_MANILA", carpeta:"tarifas_918/img", color:"#2f6fb0", precioPunto:1.00, dto:0},
-      {cod:"MANILA18", nombre:"MANILA-18", script:"tarifas_918/catalogo_918_manila18.js", variable:"CATALOGO_918_MANILA18", carpeta:"tarifas_918/img", color:"#2f6fb0", precioPunto:1.00, dto:0}
+      {cod:"MANILA18", nombre:"MANILA-18", script:"tarifas_918/catalogo_918_manila18.js", variable:"CATALOGO_918_MANILA18", carpeta:"tarifas_918/img", color:"#2f6fb0", precioPunto:1.00, dto:0},
+      {cod:"PACKGM", nombre:"Pack Oferta Gaviota+Musa", script:"tarifas_918/catalogo_918_pack.js", variable:"CATALOGO_918_PACK", carpeta:"tarifas_918/img", color:"#c0392b", precioPunto:1.00, dto:0}
     ]
   },
   "8175": {
