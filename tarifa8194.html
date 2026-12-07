@@ -658,7 +658,7 @@ function cargarCatalogo(prov, m){
 
 /* ---- Cabecera: proveedor y modelos ---- */
 function gruposProveedor(){
-  const mu = (typeof GRUPO_MUEBLES !== "undefined") ? GRUPO_MUEBLES : ["8194","419","678","827","907","1010","1299"];
+  const mu = (typeof GRUPO_MUEBLES !== "undefined") ? GRUPO_MUEBLES : ["8194","419","678","818","827","907","1010","1299"];
   return mu.map(String);
 }
 function pintarSelectorProveedor(){
@@ -1142,7 +1142,7 @@ function opcHtml(en, uid){
     oc.forEach(function(c){ g += '<label>' + esc(c[1]) + sel(c[0], o.sets[c[2]] || [], "— sin elegir —") + '</label>'; });
     g += '</div>';
     if(oc.length) g += '<span class="opc-todos" onclick="aplicarOpcATodos(\'' + uid + '\')">Usar estas opciones en todas las líneas de este proveedor</span>';
-    if((REGISTRO_TARIFAS[en.prov] || {}).guia) g += '<br><span class="guia-lnk" onclick="abrirGuia(guiaTabDe(\'' + en.prov + '\',\'' + en.modelo + '\'))">' + (en.prov === '827' ? '🎨 Ver acabados y cristales' : (en.prov === '907' ? '🎨 Ver colores y tiradores' : '🎨 Ver acabados, patas y tiradores')) + '</span>';
+    if((REGISTRO_TARIFAS[en.prov] || {}).guia) g += '<br><span class="guia-lnk" onclick="abrirGuia(guiaTabDe(\'' + en.prov + '\',\'' + en.modelo + '\'))">' + (en.prov === '827' ? '🎨 Ver acabados y cristales' : ((en.prov === '907' || en.prov === '818') ? '🎨 Ver colores y tiradores' : '🎨 Ver acabados, patas y tiradores')) + '</span>';
     return (oc.length || fj.length) ? g : "";
   }
   const t = tirDe(en.prov, en.tir);
