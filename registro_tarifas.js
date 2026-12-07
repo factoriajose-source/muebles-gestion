@@ -526,6 +526,14 @@ const REGISTRO_TARIFAS = {
       {cod:"NUEVOS", nombre:"MODELOS NUEVOS", script:"tarifas_1034/catalogo_1034_nuevos.js", variable:"CATALOGO_1034_NUEVOS", carpeta:"tarifas_1034/img", color:"#9a9a1e", precioPunto:7.12, dto:25}
     ]
   },
+  "304": {
+    nombre: "304-Chitra",
+    precioPunto: 2.80, dtoMax: 20,
+    modelos: [
+      {cod:"SILLONES", nombre:"SILLONES", script:"tarifas_304/catalogo_304_sillones.js", variable:"CATALOGO_304_SILLONES", carpeta:"tarifas_304/img", color:"#a0522d", precioPunto:2.80, dto:20},
+      {cod:"SOFAS", nombre:"SOFÁS", script:"tarifas_304/catalogo_304_sofas.js", variable:"CATALOGO_304_SOFAS", carpeta:"tarifas_304/img", color:"#2e6f6f", precioPunto:2.80, dto:20}
+    ]
+  },
   "8175": {
     nombre: "8175-Moreno RepIso",
     precioPunto: 1.00, dtoMax: 30,
