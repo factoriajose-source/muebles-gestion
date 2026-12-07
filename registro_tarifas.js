@@ -493,6 +493,15 @@ const REGISTRO_TARIFAS = {
       {cod:"PACKGM", nombre:"Pack Oferta Gaviota+Musa", script:"tarifas_918/catalogo_918_pack.js", variable:"CATALOGO_918_PACK", carpeta:"tarifas_918/img", color:"#c0392b", precioPunto:1.00, dto:0}
     ]
   },
+  "772": {
+    nombre: "772-Hilding",
+    precioPunto: 1.00, dtoMax: 0,
+    modelos: [
+      {cod:"COLCHONES", nombre:"Colchones (PVP -35%)", script:"tarifas_772/catalogo_772_colchones.js", variable:"CATALOGO_772_COLCHONES", carpeta:"tarifas_772/img", color:"#6a4c93", precioPunto:1.00, dto:35},
+      {cod:"CNP", nombre:"Canapés y complementos (neto)", script:"tarifas_772/catalogo_772_cnp.js", variable:"CATALOGO_772_CNP", carpeta:"tarifas_772/img", color:"#2f6fb0", precioPunto:1.00, dto:0},
+      {cod:"SOMIER", nombre:"Somieres y almohadas (neto)", script:"tarifas_772/catalogo_772_somier.js", variable:"CATALOGO_772_SOMIER", carpeta:"tarifas_772/img", color:"#2e7d32", precioPunto:1.00, dto:0}
+    ]
+  },
   "8175": {
     nombre: "8175-Moreno RepIso",
     precioPunto: 1.00, dtoMax: 30,

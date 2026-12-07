@@ -163,6 +163,7 @@
     padding:0 4px;
   }
   .hotspot.added .badge{display:flex;}
+  .hotspot .fin{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:700 15px Arial,sans-serif;color:#1b5e20;background:#e8f5e9;border:1px solid #81c784;padding:1px 9px;border-radius:5px;pointer-events:none}
   .hotspot.goto{border-color:rgba(26,115,190,.35);background:rgba(26,115,190,.06);}
   .hotspot.goto:hover{background:rgba(26,115,190,.18);border-color:#1a73be;}
   .opc-fijo{font-size:.78rem;color:#5b3a29;background:#f3ece4;border-radius:5px;padding:2px 7px;margin:2px 0}
@@ -984,6 +985,7 @@ function cargarPagina(idx){
     div.style.height = ((item.y1 - item.y0) / ph * 100) + "%";
     div.title = item.goto ? '' : (descripcionItem(item, PROV_ACTUAL, modeloActual) + " — " + calcularPrecio(item.puntos, PROV_ACTUAL, modeloActual) + " €");
     div.innerHTML = '<span class="badge"></span>';
+    if(item.fin){ const fs = document.createElement('span'); fs.className = 'fin'; fs.textContent = calcularPrecio(item.puntos, PROV_ACTUAL, modeloActual).toLocaleString('es-ES') + ' €'; div.appendChild(fs); }
     const provClic = PROV_ACTUAL, modClic = modeloActual;
     if(item.goto){ div.classList.add('goto'); div.title = 'Ir a la página ' + item.goto.n; div.onclick = function(){ irAPaginaTarifa(item.goto); }; }
     else div.onclick = function(){ anadirAlCarrito(item, modClic, provClic); };
