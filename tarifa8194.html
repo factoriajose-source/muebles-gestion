@@ -725,6 +725,10 @@ function pintarBotonesModelo(){
     b.onclick = function(){ cambiarModelo(m.cod); };
     cont.appendChild(b);
   });
+  if(REGISTRO_TARIFAS[PROV_ACTUAL].guia){
+    const bg2 = document.createElement("button"); bg2.className = "btn-guia"; bg2.textContent = "🎨 Ver colores";
+    bg2.onclick = function(){ abrirGuia(guiaTabDe(PROV_ACTUAL, modeloActual)); }; cont.appendChild(bg2);
+  }
 }
 
 function pintarConfigPanel(){

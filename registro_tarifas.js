@@ -503,6 +503,20 @@ const REGISTRO_TARIFAS = {
       {cod:"SOMIER", nombre:"Somieres y almohadas (neto)", script:"tarifas_772/catalogo_772_somier.js", variable:"CATALOGO_772_SOMIER", carpeta:"tarifas_772/img", color:"#2e7d32", precioPunto:1.00, dto:0}
     ]
   },
+  "5014": {
+    nombre: "5014-Flexan",
+    precioPunto: 1.00, dtoMax: 10,
+    guia: [{"t": "Muestrario de colores de canapés", "img": "tarifas_5014/img/fx_colores_canapes.jpg"}],
+    opciones: {"sets": {"FX_L_IMPERIAL-80": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+42 pts)"], "FX_L_IMPERIAL-90": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+42 pts)"], "FX_L_IMPERIAL-105": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+45 pts)"], "FX_L_IMPERIAL-120": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+50 pts)"], "FX_L_IMPERIAL-135": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+50 pts)"], "FX_L_IMPERIAL-150": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+56 pts)"], "FX_L_IMPERIAL-160": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+61 pts)"], "FX_L_IMPERIAL-180": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+67 pts)"], "FX_L_JUNIOR-80": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+24 pts)"], "FX_L_JUNIOR-90": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+24 pts)"], "FX_L_JUNIOR-105": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+27 pts)"], "FX_L_PALACE-80": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+35 pts)"], "FX_L_PALACE-90": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+35 pts)"], "FX_L_PALACE-105": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+38 pts)"], "FX_L_PALACE-120": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+44 pts)"], "FX_L_PALACE-135": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+44 pts)"], "FX_L_PALACE-150": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+49 pts)"], "FX_L_PALACE-160": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+53 pts)"], "FX_L_PALACE-180": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+57 pts)"], "FX_L_JUNIOR-80-2": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+24 pts)"], "FX_L_JUNIOR-90-2": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+24 pts)"], "FX_L_JUNIOR-105-2": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+27 pts)"], "FX_L_THOR-80": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+24 pts)"], "FX_L_THOR-90": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+24 pts)"], "FX_L_THOR-105": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+27 pts)"], "FX_L_THOR-120": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+33 pts)"], "FX_L_THOR-135": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+33 pts)"], "FX_L_THOR-150": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+37 pts)"], "FX_L_THOR-160": ["Largo 190 (estándar)", "Largo 2 metros: +10% (+41 pts)"]}},
+    modelos: [
+      {cod:"ENSACADOS", nombre:"Colchones muelles ensacados", script:"tarifas_5014/catalogo_5014_ensacados.js", variable:"CATALOGO_5014_ENSACADOS", carpeta:"tarifas_5014/img", color:"#6a4c93", precioPunto:1.00, dto:10},
+      {cod:"BOX", nombre:"Colchones sistema box-muelles", script:"tarifas_5014/catalogo_5014_box.js", variable:"CATALOGO_5014_BOX", carpeta:"tarifas_5014/img", color:"#2f6fb0", precioPunto:1.00, dto:10},
+      {cod:"NUCLEO", nombre:"Colchones núcleo", script:"tarifas_5014/catalogo_5014_nucleo.js", variable:"CATALOGO_5014_NUCLEO", carpeta:"tarifas_5014/img", color:"#2e7d32", precioPunto:1.00, dto:10},
+      {cod:"CANAPES", nombre:"Canapés y base tapizada", script:"tarifas_5014/catalogo_5014_canapes.js", variable:"CATALOGO_5014_CANAPES", carpeta:"tarifas_5014/img", color:"#b5651d", precioPunto:1.00, dto:10, guiaTab:0},
+      {cod:"SOMIERES", nombre:"Somieres, geriatría y patas", script:"tarifas_5014/catalogo_5014_somieres.js", variable:"CATALOGO_5014_SOMIERES", carpeta:"tarifas_5014/img", color:"#8b5e3c", precioPunto:1.00, dto:10},
+      {cod:"ALMOHADAS", nombre:"Almohadas, fundas y protectores", script:"tarifas_5014/catalogo_5014_almohadas.js", variable:"CATALOGO_5014_ALMOHADAS", carpeta:"tarifas_5014/img", color:"#c2185b", precioPunto:1.00, dto:10}
+    ]
+  },
   "8175": {
     nombre: "8175-Moreno RepIso",
     precioPunto: 1.00, dtoMax: 30,
