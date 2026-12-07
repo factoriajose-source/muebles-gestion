@@ -520,9 +520,10 @@ const REGISTRO_TARIFAS = {
   "1034": {
     nombre: "1034-Frances Bañon",
     precioPunto: 7.12, dtoMax: 25,
-    opciones: {"sets": {"FB_COLCH": ["12 cm (de serie)", "12 cm con Visco (+10 pts)", "15 cm (+10 pts)", "15 cm con Visco (+15 pts)", "18 cm (+25 pts)", "18 cm con Visco (+35 pts)"]}},
+    opciones: {"sets": {"FB_COLCH3": ["12 cm (de serie)", "12 cm con Visco (+10 pts)", "15 cm (+10 pts)", "15 cm con Visco (+15 pts)"], "FB_COLCH15": ["15 cm (de serie)", "15 cm con Visco (+10 pts)"], "FB_RUEDAS": ["Sin ruedas", "Con sistema de desplazamiento con ruedas (+25 pts)"], "FB_MEC": ["Color de serie", "Color del mecanismo (+10 pts)"], "FB_COLCH": ["12 cm (de serie)", "12 cm con Visco (+10 pts)", "15 cm (+10 pts)", "15 cm con Visco (+15 pts)", "18 cm (+25 pts)", "18 cm con Visco (+35 pts)"]}},
     modelos: [
-      {cod:"FASTER", nombre:"MODELO FASTER", script:"tarifas_1034/catalogo_1034_faster.js", variable:"CATALOGO_1034_FASTER", carpeta:"tarifas_1034/img", color:"#7b4f7b", precioPunto:7.12, dto:25}
+      {cod:"FASTER", nombre:"MODELO FASTER", script:"tarifas_1034/catalogo_1034_faster.js", variable:"CATALOGO_1034_FASTER", carpeta:"tarifas_1034/img", color:"#7b4f7b", precioPunto:7.12, dto:25},
+      {cod:"NUEVOS", nombre:"MODELOS NUEVOS", script:"tarifas_1034/catalogo_1034_nuevos.js", variable:"CATALOGO_1034_NUEVOS", carpeta:"tarifas_1034/img", color:"#9a9a1e", precioPunto:7.12, dto:25}
     ]
   },
   "8175": {
