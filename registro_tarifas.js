@@ -517,6 +517,14 @@ const REGISTRO_TARIFAS = {
       {cod:"ALMOHADAS", nombre:"Almohadas, fundas y protectores", script:"tarifas_5014/catalogo_5014_almohadas.js", variable:"CATALOGO_5014_ALMOHADAS", carpeta:"tarifas_5014/img", color:"#c2185b", precioPunto:1.00, dto:10}
     ]
   },
+  "1034": {
+    nombre: "1034-Frances Bañon",
+    precioPunto: 7.12, dtoMax: 25,
+    opciones: {"sets": {"FB_COLCH": ["12 cm (de serie)", "12 cm con Visco (+10 pts)", "15 cm (+10 pts)", "15 cm con Visco (+15 pts)", "18 cm (+25 pts)", "18 cm con Visco (+35 pts)"]}},
+    modelos: [
+      {cod:"FASTER", nombre:"MODELO FASTER", script:"tarifas_1034/catalogo_1034_faster.js", variable:"CATALOGO_1034_FASTER", carpeta:"tarifas_1034/img", color:"#7b4f7b", precioPunto:7.12, dto:25}
+    ]
+  },
   "8175": {
     nombre: "8175-Moreno RepIso",
     precioPunto: 1.00, dtoMax: 30,
