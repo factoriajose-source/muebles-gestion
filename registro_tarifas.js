@@ -534,6 +534,14 @@ const REGISTRO_TARIFAS = {
       {cod:"SOFAS", nombre:"SOFÁS", script:"tarifas_304/catalogo_304_sofas.js", variable:"CATALOGO_304_SOFAS", carpeta:"tarifas_304/img", color:"#2e6f6f", precioPunto:2.80, dto:20}
     ]
   },
+  "1299B": {
+    nombre: "1299-BOGAL",
+    precioPunto: 2.55, dtoMax: 25,
+    modelos: [
+      {cod:"CABEZ", nombre:"Cabezales tapizados", script:"tarifas_1299b/catalogo_1299b_cabez.js", variable:"CATALOGO_1299B_CABEZ", carpeta:"tarifas_1299b/img", color:"#c0603a", precioPunto:2.55, dto:25},
+      {cod:"BUTAC", nombre:"Butacas y sofás relax", script:"tarifas_1299b/catalogo_1299b_butac.js", variable:"CATALOGO_1299B_BUTAC", carpeta:"tarifas_1299b/img", color:"#7a6a58", precioPunto:2.55, dto:25}
+    ]
+  },
   "8175": {
     nombre: "8175-Moreno RepIso",
     precioPunto: 1.00, dtoMax: 30,
