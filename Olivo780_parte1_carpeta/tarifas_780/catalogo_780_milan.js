@@ -1,0 +1,2 @@
+/* 780-Sofás y Diseño 15-Olivo · Milán */
+const CATALOGO_780_MILAN = {"pageWidth":506,"pageHeight":69.96,"zoom":true,"pages":[{"num":1,"img":"milan_t1.jpg","titulo":"Milán · Tarifa Serie A","tab":"Tarifa Serie A","pageWidth":506,"pageHeight":69.96,"items":[{"id":"milan2-1","seccion":"Milán","etiqueta":"Milán Chaiselonge · Extraíble + reclinable + fibra + 2pouff + arcón + brazos intercambiables","serie":"A","sl":0,"puntos":502,"cod":"MILAN","pm":"Milán","fin":true,"x0":194,"y0":46.9,"x1":280,"y1":63.0}]}]};
