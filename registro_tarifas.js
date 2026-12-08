@@ -625,6 +625,41 @@ const REGISTRO_TARIFAS = {
       {cod:"COLCH", nombre:"Colchones, telas y accesorios", script:"tarifas_1120/catalogo_1120_colch.js", variable:"CATALOGO_1120_COLCH", carpeta:"tarifas_1120/img", color:"#aa7a3a", grupo:"resto"}
     ]
   },
+  "7015": {
+    nombre: "7015-Alma Sofas",
+    /* Familia Tapicería · tarifa por PUNTOS: valor punto 2.00 · dto. máx. vendedores 20 %. Columnas = S. Oferta, Serie 1, Serie 2, Serie 3 y T. Cliente (tela del cliente). */
+    precioPunto: 2.00, dtoMax: 20,
+    desplegable: true,
+    modelos: [
+      {cod:"DUERO", nombre:"Duero (sofá y butaca)", script:"tarifas_7015/catalogo_7015_duero.js", variable:"CATALOGO_7015_DUERO", carpeta:"tarifas_7015/img", color:"#7a4f9a"},
+      {cod:"TAJO", nombre:"Tajo", script:"tarifas_7015/catalogo_7015_tajo.js", variable:"CATALOGO_7015_TAJO", carpeta:"tarifas_7015/img", color:"#b0603a"},
+      {cod:"LAGOS", nombre:"Lagos", script:"tarifas_7015/catalogo_7015_lagos.js", variable:"CATALOGO_7015_LAGOS", carpeta:"tarifas_7015/img", color:"#3a7a5a"},
+      {cod:"EBRO", nombre:"Ebro", script:"tarifas_7015/catalogo_7015_ebro.js", variable:"CATALOGO_7015_EBRO", carpeta:"tarifas_7015/img", color:"#a0522d"},
+      {cod:"VICTORIA", nombre:"Victoria", script:"tarifas_7015/catalogo_7015_victoria.js", variable:"CATALOGO_7015_VICTORIA", carpeta:"tarifas_7015/img", color:"#2e6f8f"},
+      {cod:"ALCANTARA", nombre:"Alcántara", script:"tarifas_7015/catalogo_7015_alcantara.js", variable:"CATALOGO_7015_ALCANTARA", carpeta:"tarifas_7015/img", color:"#8a6a2a"},
+      {cod:"ORELLANA", nombre:"Orellana", script:"tarifas_7015/catalogo_7015_orellana.js", variable:"CATALOGO_7015_ORELLANA", carpeta:"tarifas_7015/img", color:"#9a3a5a"},
+      {cod:"CIJARA", nombre:"Cijara", script:"tarifas_7015/catalogo_7015_cijara.js", variable:"CATALOGO_7015_CIJARA", carpeta:"tarifas_7015/img", color:"#4a6a9a"},
+      {cod:"ALQUEVA", nombre:"Alqueva", script:"tarifas_7015/catalogo_7015_alqueva.js", variable:"CATALOGO_7015_ALQUEVA", carpeta:"tarifas_7015/img", color:"#6a8a3a"},
+      {cod:"COVADONGA", nombre:"Covadonga", script:"tarifas_7015/catalogo_7015_covadonga.js", variable:"CATALOGO_7015_COVADONGA", carpeta:"tarifas_7015/img", color:"#7a7a7a"},
+      {cod:"IZNAJAR", nombre:"Iznajar", script:"tarifas_7015/catalogo_7015_iznajar.js", variable:"CATALOGO_7015_IZNAJAR", carpeta:"tarifas_7015/img", color:"#c04a4a"},
+      {cod:"HURON", nombre:"Hurón", script:"tarifas_7015/catalogo_7015_huron.js", variable:"CATALOGO_7015_HURON", carpeta:"tarifas_7015/img", color:"#3a8a8a"},
+      {cod:"ALANGE", nombre:"Alange", script:"tarifas_7015/catalogo_7015_alange.js", variable:"CATALOGO_7015_ALANGE", carpeta:"tarifas_7015/img", color:"#8a4a8a"},
+      {cod:"NOGALES", nombre:"Nogales", script:"tarifas_7015/catalogo_7015_nogales.js", variable:"CATALOGO_7015_NOGALES", carpeta:"tarifas_7015/img", color:"#5a7a2a"},
+      {cod:"MICHIGAN", nombre:"Michigan", script:"tarifas_7015/catalogo_7015_michigan.js", variable:"CATALOGO_7015_MICHIGAN", carpeta:"tarifas_7015/img", color:"#2a5a7a"},
+      {cod:"SERENA", nombre:"Serena", script:"tarifas_7015/catalogo_7015_serena.js", variable:"CATALOGO_7015_SERENA", carpeta:"tarifas_7015/img", color:"#aa7a3a"},
+      {cod:"SENA", nombre:"Sena", script:"tarifas_7015/catalogo_7015_sena.js", variable:"CATALOGO_7015_SENA", carpeta:"tarifas_7015/img", color:"#6a4a3a"},
+      {cod:"VOLGA", nombre:"Volga", script:"tarifas_7015/catalogo_7015_volga.js", variable:"CATALOGO_7015_VOLGA", carpeta:"tarifas_7015/img", color:"#4a8a6a"},
+      {cod:"AMAZONAS", nombre:"Amazonas", script:"tarifas_7015/catalogo_7015_amazonas.js", variable:"CATALOGO_7015_AMAZONAS", carpeta:"tarifas_7015/img", color:"#9a5a2a"},
+      {cod:"JUCAR", nombre:"Júcar", script:"tarifas_7015/catalogo_7015_jucar.js", variable:"CATALOGO_7015_JUCAR", carpeta:"tarifas_7015/img", color:"#7a4f9a"},
+      {cod:"NILO", nombre:"Nilo", script:"tarifas_7015/catalogo_7015_nilo.js", variable:"CATALOGO_7015_NILO", carpeta:"tarifas_7015/img", color:"#b0603a"},
+      {cod:"NIGER", nombre:"Niger", script:"tarifas_7015/catalogo_7015_niger.js", variable:"CATALOGO_7015_NIGER", carpeta:"tarifas_7015/img", color:"#3a7a5a"},
+      {cod:"JUNIOR", nombre:"Junior", script:"tarifas_7015/catalogo_7015_junior.js", variable:"CATALOGO_7015_JUNIOR", carpeta:"tarifas_7015/img", color:"#a0522d"},
+      {cod:"CERVERA", nombre:"Cervera", script:"tarifas_7015/catalogo_7015_cervera.js", variable:"CATALOGO_7015_CERVERA", carpeta:"tarifas_7015/img", color:"#2e6f8f"},
+      {cod:"PUFFS", nombre:"Puffs", script:"tarifas_7015/catalogo_7015_puffs.js", variable:"CATALOGO_7015_PUFFS", carpeta:"tarifas_7015/img", color:"#8a6a2a"},
+      {cod:"SILES", nombre:"Siles (sofá cama)", script:"tarifas_7015/catalogo_7015_siles.js", variable:"CATALOGO_7015_SILES", carpeta:"tarifas_7015/img", color:"#9a3a5a"},
+      {cod:"COJINES", nombre:"Cojines decoración", script:"tarifas_7015/catalogo_7015_cojines.js", variable:"CATALOGO_7015_COJINES", carpeta:"tarifas_7015/img", color:"#4a6a9a"}
+    ]
+  },
   "780": {
     nombre: "780-Sofás y Diseño 15-Olivo",
     /* Proveedor en EUROS de coste (no tiene tarifa por puntos): los "puntos" de sus catálogos SON el coste en €.
