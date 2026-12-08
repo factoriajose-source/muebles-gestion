@@ -1,0 +1,2 @@
+/* 780-Sofás y Diseño 15-Olivo · Praga */
+const CATALOGO_780_PRAGA = {"pageWidth":506,"pageHeight":54.57,"zoom":true,"pages":[{"num":1,"img":"praga_t1.jpg","titulo":"Praga · Tarifa Serie A","tab":"Tarifa Serie A","pageWidth":506,"pageHeight":54.57,"items":[{"id":"praga3-1","seccion":"Praga","etiqueta":"Praga Chaiselonge · Extraíble + reclinable + arcón + fibra + 2 pouff","serie":"A","sl":0,"puntos":478,"cod":"PRAGA","pm":"Praga","fin":true,"x0":194,"y0":31.5,"x1":280,"y1":47.6}]}]};
