@@ -701,6 +701,24 @@ function pintarBotonesModelo(){
     cont.innerHTML = '<span style="color:#fff;font-size:12px;opacity:.8">No hay modelos visibles (se pueden recuperar en «Gestionar modelos»)</span>';
     return;
   }
+  if(REGISTRO_TARIFAS[PROV_ACTUAL].gruposModelo){
+    // Proveedor con dos desplegables de modelo (p. ej. sofás cama / resto): cada modelo lleva "grupo"
+    REGISTRO_TARIFAS[PROV_ACTUAL].gruposModelo.forEach(function(g){
+      const lista = vis.filter(function(m){ return m.grupo === g.cod; });
+      if(!lista.length) return;
+      const sg = document.createElement("select"); sg.className = "sel-modelo";
+      if(!lista.some(function(m){ return m.cod === modeloActual; })){
+        const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "— " + g.titulo + " —"; o0.selected = true; sg.appendChild(o0);
+      }
+      lista.forEach(function(m){
+        const o = document.createElement("option"); o.value = m.cod; o.textContent = m.nombre;
+        if(m.cod === modeloActual) o.selected = true; sg.appendChild(o);
+      });
+      sg.onchange = function(){ if(sg.value) cambiarModelo(sg.value); };
+      cont.appendChild(sg);
+    });
+    return;
+  }
   if(REGISTRO_TARIFAS[PROV_ACTUAL].desplegable){
     // Proveedores con muchos modelos (p. ej. Quality): lista desplegable en vez de botones
     const s = document.createElement("select");
