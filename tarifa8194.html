@@ -1320,7 +1320,8 @@ function pintarCarrito(){
     const tagStyle = esManual ? "" : ' style="background:' + en.color + '"';
     const tagClass = esManual ? "tag-manual" : "";
     const tagTxt = esManual ? "MANUAL" : esc(en.prov + " · " + en.modelo);
-    const subInfo = esManual ? "" : '<span>' + (en.item.puntos + (en.extraPts || 0)) + ' pts' + ((en.extraPts || 0) ? ' (incl. ' + en.extraPts + (en.prov === '827' ? ' de opciones)' : ' de tirador)') : '') + (en.item.serie ? ' · ' + esc(txtSerie(en.item)) : '') + '</span>';
+    const ocPts = !esManual && REGISTRO_TARIFAS[en.prov] && REGISTRO_TARIFAS[en.prov].ocultaPts;  /* proveedor en € de coste: los puntos SON el coste, el vendedor no los ve */
+    const subInfo = esManual ? "" : ocPts ? '<span>' + (en.item.serie ? esc(txtSerie(en.item)) : '') + '</span>' : '<span>' + (en.item.puntos + (en.extraPts || 0)) + ' pts' + ((en.extraPts || 0) ? ' (incl. ' + en.extraPts + (en.prov === '827' ? ' de opciones)' : ' de tirador)') : '') + (en.item.serie ? ' · ' + esc(txtSerie(en.item)) : '') + '</span>';
     const precioCelda = esManual
       ? '<input type="number" class="desc-edit" style="width:56px;text-align:right;border:1px solid #ddd;" value="' + en.precioManual + '" step="1" oninput="editarPrecioManual(\'' + uid + '\', this.value)">€'
       : '<div class="precio" id="subtotal_' + uid + '">' + (precioUnidad(en) * en.cantidad) + ' €</div>';

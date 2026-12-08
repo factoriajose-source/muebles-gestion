@@ -542,6 +542,29 @@ const REGISTRO_TARIFAS = {
       {cod:"BUTAC", nombre:"Butacas y sofás relax", script:"tarifas_1299b/catalogo_1299b_butac.js", variable:"CATALOGO_1299B_BUTAC", carpeta:"tarifas_1299b/img", color:"#7a6a58", precioPunto:2.55, dto:25}
     ]
   },
+  "780": {
+    nombre: "780-Sofás y Diseño 15-Olivo",
+    /* Proveedor en EUROS de coste (no tiene tarifa por puntos): los "puntos" de sus catálogos SON el coste en €.
+       Venta = coste ÷ 0,34 (precioPunto 2.941) y después -20 %. Los puntos NO se enseñan al vendedor (ocultaPts). */
+    precioPunto: 2.941, dtoMax: 20, ocultaPts: true,
+    modelos: [
+      {cod:"ASKONA", nombre:"Askona", script:"tarifas_780/catalogo_780_askona.js", variable:"CATALOGO_780_ASKONA", carpeta:"tarifas_780/img", color:"#8a4b2a", precioPunto:2.941, dto:20},
+      {cod:"BERLIN", nombre:"Berlín", script:"tarifas_780/catalogo_780_berlin.js", variable:"CATALOGO_780_BERLIN", carpeta:"tarifas_780/img", color:"#a0522d", precioPunto:2.941, dto:20},
+      {cod:"GRANADA", nombre:"Granada", script:"tarifas_780/catalogo_780_granada.js", variable:"CATALOGO_780_GRANADA", carpeta:"tarifas_780/img", color:"#3a7a9a", precioPunto:2.941, dto:20},
+      {cod:"LYON", nombre:"Lyon", script:"tarifas_780/catalogo_780_lyon.js", variable:"CATALOGO_780_LYON", carpeta:"tarifas_780/img", color:"#c0603a", precioPunto:2.941, dto:20},
+      {cod:"LONDRES", nombre:"Londres", script:"tarifas_780/catalogo_780_londres.js", variable:"CATALOGO_780_LONDRES", carpeta:"tarifas_780/img", color:"#6a4a9a", precioPunto:2.941, dto:20},
+      {cod:"OPORTO", nombre:"Oporto", script:"tarifas_780/catalogo_780_oporto.js", variable:"CATALOGO_780_OPORTO", carpeta:"tarifas_780/img", color:"#3a8a6a", precioPunto:2.941, dto:20},
+      {cod:"TAURO", nombre:"Tauro", script:"tarifas_780/catalogo_780_tauro.js", variable:"CATALOGO_780_TAURO", carpeta:"tarifas_780/img", color:"#2e5e6e", precioPunto:2.941, dto:20},
+      {cod:"VENECIA", nombre:"Venecia", script:"tarifas_780/catalogo_780_venecia.js", variable:"CATALOGO_780_VENECIA", carpeta:"tarifas_780/img", color:"#9a3a4a", precioPunto:2.941, dto:20},
+      {cod:"NIZA", nombre:"Niza", script:"tarifas_780/catalogo_780_niza.js", variable:"CATALOGO_780_NIZA", carpeta:"tarifas_780/img", color:"#7a9a3a", precioPunto:2.941, dto:20},
+      {cod:"MILAN", nombre:"Milán", script:"tarifas_780/catalogo_780_milan.js", variable:"CATALOGO_780_MILAN", carpeta:"tarifas_780/img", color:"#b07a3a", precioPunto:2.941, dto:20},
+      {cod:"ROMA", nombre:"Roma", script:"tarifas_780/catalogo_780_roma.js", variable:"CATALOGO_780_ROMA", carpeta:"tarifas_780/img", color:"#4a7aaa", precioPunto:2.941, dto:20},
+      {cod:"PRAGA", nombre:"Praga", script:"tarifas_780/catalogo_780_praga.js", variable:"CATALOGO_780_PRAGA", carpeta:"tarifas_780/img", color:"#8a7a2a", precioPunto:2.941, dto:20},
+      {cod:"TOKIO", nombre:"Tokio", script:"tarifas_780/catalogo_780_tokio.js", variable:"CATALOGO_780_TOKIO", carpeta:"tarifas_780/img", color:"#7a3a8a", precioPunto:2.941, dto:20},
+      {cod:"OSLO", nombre:"Oslo", script:"tarifas_780/catalogo_780_oslo.js", variable:"CATALOGO_780_OSLO", carpeta:"tarifas_780/img", color:"#c05a3a", precioPunto:2.941, dto:20},
+      {cod:"TELAS", nombre:"Telas Flora y Orso", script:"tarifas_780/catalogo_780_telas.js", variable:"CATALOGO_780_TELAS", carpeta:"tarifas_780/img", color:"#6a6a6a", precioPunto:2.941, dto:20}
+    ]
+  },
   "512": {
     nombre: "512-MG Tapizados",
     precioPunto: 1.35, dtoMax: 20,
