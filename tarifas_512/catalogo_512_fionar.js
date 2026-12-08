@@ -1,0 +1,2 @@
+/* 512-MG Tapizados · Fiona rinconera (fotos) */
+const CATALOGO_512_FIONAR = {"pageWidth":793.7,"pageHeight":595.28,"zoom":true,"pages":[{"num":1,"img":"fionar_1.jpg","titulo":"Fiona rinconera (fotos) · Modelo","tab":"Portada","pageWidth":793.7,"pageHeight":595.28,"items":[]},{"num":2,"img":"fionar_2.jpg","titulo":"Fiona rinconera (fotos) · 25/09/2019 Pág 2 De 7","tab":"Fotos","pageWidth":793.7,"pageHeight":595.28,"items":[]}]};
