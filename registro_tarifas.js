@@ -542,6 +542,31 @@ const REGISTRO_TARIFAS = {
       {cod:"BUTAC", nombre:"Butacas y sofás relax", script:"tarifas_1299b/catalogo_1299b_butac.js", variable:"CATALOGO_1299B_BUTAC", carpeta:"tarifas_1299b/img", color:"#7a6a58", precioPunto:2.55, dto:25}
     ]
   },
+  "512": {
+    nombre: "512-MG Tapizados",
+    precioPunto: 1.35, dtoMax: 20,
+    modelos: [
+      {cod:"ANNA", nombre:"Anna", script:"tarifas_512/catalogo_512_anna.js", variable:"CATALOGO_512_ANNA", carpeta:"tarifas_512/img", color:"#7a4f9a", precioPunto:1.35, dto:20},
+      {cod:"ARIADNA", nombre:"Ariadna", script:"tarifas_512/catalogo_512_ariadna.js", variable:"CATALOGO_512_ARIADNA", carpeta:"tarifas_512/img", color:"#b0603a", precioPunto:1.35, dto:20},
+      {cod:"ARTEMISA", nombre:"Butaca Artemisa", script:"tarifas_512/catalogo_512_artemisa.js", variable:"CATALOGO_512_ARTEMISA", carpeta:"tarifas_512/img", color:"#3a7a5a", precioPunto:1.35, dto:20},
+      {cod:"BORNE", nombre:"Borne sofá cama", script:"tarifas_512/catalogo_512_borne.js", variable:"CATALOGO_512_BORNE", carpeta:"tarifas_512/img", color:"#a0522d", precioPunto:1.35, dto:20},
+      {cod:"CHANEL", nombre:"Chanel", script:"tarifas_512/catalogo_512_chanel.js", variable:"CATALOGO_512_CHANEL", carpeta:"tarifas_512/img", color:"#2e6f8f", precioPunto:1.35, dto:20},
+      {cod:"ELSA", nombre:"Elsa brazo siesta", script:"tarifas_512/catalogo_512_elsa.js", variable:"CATALOGO_512_ELSA", carpeta:"tarifas_512/img", color:"#8a6a2a", precioPunto:1.35, dto:20},
+      {cod:"EMMA", nombre:"Emma", script:"tarifas_512/catalogo_512_emma.js", variable:"CATALOGO_512_EMMA", carpeta:"tarifas_512/img", color:"#9a3a5a", precioPunto:1.35, dto:20},
+      {cod:"ERIS", nombre:"Eris", script:"tarifas_512/catalogo_512_eris.js", variable:"CATALOGO_512_ERIS", carpeta:"tarifas_512/img", color:"#4a6a9a", precioPunto:1.35, dto:20},
+      {cod:"FIONA", nombre:"Fiona", script:"tarifas_512/catalogo_512_fiona.js", variable:"CATALOGO_512_FIONA", carpeta:"tarifas_512/img", color:"#6a8a3a", precioPunto:1.35, dto:20},
+      {cod:"FIONAR", nombre:"Fiona rinconera (fotos)", script:"tarifas_512/catalogo_512_fionar.js", variable:"CATALOGO_512_FIONAR", carpeta:"tarifas_512/img", color:"#7a7a7a", precioPunto:1.35, dto:20},
+      {cod:"FRIDA", nombre:"Frida", script:"tarifas_512/catalogo_512_frida.js", variable:"CATALOGO_512_FRIDA", carpeta:"tarifas_512/img", color:"#c04a4a", precioPunto:1.35, dto:20},
+      {cod:"GLASS", nombre:"Butaca Glass", script:"tarifas_512/catalogo_512_glass.js", variable:"CATALOGO_512_GLASS", carpeta:"tarifas_512/img", color:"#3a8a8a", precioPunto:1.35, dto:20},
+      {cod:"HYDRA", nombre:"Butaca Hydra", script:"tarifas_512/catalogo_512_hydra.js", variable:"CATALOGO_512_HYDRA", carpeta:"tarifas_512/img", color:"#8a4a8a", precioPunto:1.35, dto:20},
+      {cod:"MINI", nombre:"Butaca Mini", script:"tarifas_512/catalogo_512_mini.js", variable:"CATALOGO_512_MINI", carpeta:"tarifas_512/img", color:"#5a7a2a", precioPunto:1.35, dto:20},
+      {cod:"NUIT", nombre:"Butaca Nuit", script:"tarifas_512/catalogo_512_nuit.js", variable:"CATALOGO_512_NUIT", carpeta:"tarifas_512/img", color:"#2a5a7a", precioPunto:1.35, dto:20},
+      {cod:"ORION", nombre:"Butaca Orión", script:"tarifas_512/catalogo_512_orion.js", variable:"CATALOGO_512_ORION", carpeta:"tarifas_512/img", color:"#aa7a3a", precioPunto:1.35, dto:20},
+      {cod:"SOL", nombre:"Butaca Sol", script:"tarifas_512/catalogo_512_sol.js", variable:"CATALOGO_512_SOL", carpeta:"tarifas_512/img", color:"#6a4a3a", precioPunto:1.35, dto:20},
+      {cod:"VENEZUELA", nombre:"Butaca Venezuela", script:"tarifas_512/catalogo_512_venezuela.js", variable:"CATALOGO_512_VENEZUELA", carpeta:"tarifas_512/img", color:"#4a8a6a", precioPunto:1.35, dto:20},
+      {cod:"VERA", nombre:"Butaca Vera", script:"tarifas_512/catalogo_512_vera.js", variable:"CATALOGO_512_VERA", carpeta:"tarifas_512/img", color:"#9a5a2a", precioPunto:1.35, dto:20}
+    ]
+  },
   "8175": {
     nombre: "8175-Moreno RepIso",
     precioPunto: 1.00, dtoMax: 30,
