@@ -1027,12 +1027,12 @@ function cargarDibujo(en, item, prov, modelo, uid){
         const sx = Math.max(0, d[0] * k), sy = Math.max(0, d[1] * k);
         const sw = Math.min(im.naturalWidth - sx, (d[2] - d[0]) * k), sh = Math.min(im.naturalHeight - sy, (d[3] - d[1]) * k);
         if(sw < 4 || sh < 4) return;
-        const esc2 = Math.min(1, 240 / Math.max(sw, sh));
+        const esc2 = Math.min(1, 340 / Math.max(sw, sh));
         const cv = document.createElement("canvas");
         cv.width = Math.round(sw * esc2); cv.height = Math.round(sh * esc2);
         const cx = cv.getContext("2d"); cx.fillStyle = "#fff"; cx.fillRect(0, 0, cv.width, cv.height);
         cx.drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
-        en.dib = cv.toDataURL("image/jpeg", 0.8);
+        en.dib = cv.toDataURL("image/jpeg", 0.8); en.dibAsp = sw / sh;
         pintarCarrito();
       }catch(e){ /* sin dibujito, el presupuesto sigue igual */ }
     };
@@ -1328,7 +1328,7 @@ function pintarCarrito(){
     const row = document.createElement("div");
     row.className = "cart-item";
     row.innerHTML =
-      (en.dib ? '<img class="cart-dib" src="' + en.dib + '" alt="">' : '')
+      (en.dib ? '<img class="cart-dib" src="' + en.dib + '" alt=""' + (en.dibAsp > 2.2 ? ' style="width:70px"' : '') + '>' : '')
       + '<div class="desc">'
       + '<span class="modelo-tag ' + tagClass + '"' + tagStyle + '>' + tagTxt + '</span>'
       + '<input type="text" class="desc-edit" value="' + esc(en.descripcion) + '" oninput="editarDescripcion(\'' + uid + '\', this.value)">'
@@ -1659,7 +1659,7 @@ function ejecutarImpresionPresupuesto(){
       if(it0.pm && descImp.toUpperCase().indexOf(String(it0.pm).toUpperCase() + " ") === 0){ descImp = descImp.slice(String(it0.pm).length + 1); }
       const provTxt = en.modelo === "MANUAL" ? "" : "<div style='font-size:9.5px;color:#999;margin-top:2px'>Prov. "+provNum(en.prov)+(it0.pm ? " · "+esc(it0.pm) : "")+"</div>";
       return "<tr>"
-        +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;font-size:12px'>"+(en.dib ? "<div style='display:flex;align-items:center;gap:10px'><img src='"+en.dib+"' style='width:3cm;max-height:2.8cm;object-fit:contain;flex-shrink:0'><div>" : "")+"<strong>"+descImp+"</strong>"+provTxt+(en.dib ? "</div></div>" : "")+"</td>"
+        +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;font-size:12px'>"+(en.dib ? "<div style='display:flex;align-items:center;gap:10px'><img src='"+en.dib+"' style='width:"+(en.dibAsp>2.2?"4.6cm":"3cm")+";max-height:2.8cm;object-fit:contain;flex-shrink:0'><div>" : "")+"<strong>"+descImp+"</strong>"+provTxt+(en.dib ? "</div></div>" : "")+"</td>"
         +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;text-align:center'>"+en.cantidad+"</td>"
         +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;text-align:right;font-weight:700'>"+pu+" €</td>"
         +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;text-align:right;font-weight:700'>"+sub+" €</td>"
@@ -1754,7 +1754,7 @@ function ejecutarImpresionFabrica(){
         +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;text-align:center'>"
           +"<span style='display:inline-block;font-size:10px;font-weight:700;color:#fff;background:"+tagColor+";border-radius:6px;padding:2px 8px'>"+tagTxt+"</span>"+serie
         +"</td>"
-        +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;font-size:12px'>"+(en.dib ? "<div style='display:flex;align-items:center;gap:10px'><img src='"+en.dib+"' style='width:3cm;max-height:2.8cm;object-fit:contain;flex-shrink:0'><div>" : "")+"<strong>"+en.descripcion+"</strong>"+(en.dib ? "</div></div>" : "")+"</td>"
+        +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;font-size:12px'>"+(en.dib ? "<div style='display:flex;align-items:center;gap:10px'><img src='"+en.dib+"' style='width:"+(en.dibAsp>2.2?"4.6cm":"3cm")+";max-height:2.8cm;object-fit:contain;flex-shrink:0'><div>" : "")+"<strong>"+en.descripcion+"</strong>"+(en.dib ? "</div></div>" : "")+"</td>"
         +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;text-align:center'>"+en.cantidad+"</td>"
         +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;text-align:right;color:"+(esManual?"#ccc":"#1a1714")+"'>"+(esManual?"—":pts)+"</td>"
         +"<td style='padding:7px 8px;border-bottom:1px solid #f0ece6;text-align:right;font-weight:700;color:"+(esManual?"#ccc":"#1a1714")+"'>"+(esManual?"—":ptsTotal)+"</td>"
