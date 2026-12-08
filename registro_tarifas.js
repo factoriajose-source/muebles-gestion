@@ -564,7 +564,19 @@ const REGISTRO_TARIFAS = {
       {cod:"ORION", nombre:"Butaca Orión", script:"tarifas_512/catalogo_512_orion.js", variable:"CATALOGO_512_ORION", carpeta:"tarifas_512/img", color:"#aa7a3a", precioPunto:1.35, dto:20},
       {cod:"SOL", nombre:"Butaca Sol", script:"tarifas_512/catalogo_512_sol.js", variable:"CATALOGO_512_SOL", carpeta:"tarifas_512/img", color:"#6a4a3a", precioPunto:1.35, dto:20},
       {cod:"VENEZUELA", nombre:"Butaca Venezuela", script:"tarifas_512/catalogo_512_venezuela.js", variable:"CATALOGO_512_VENEZUELA", carpeta:"tarifas_512/img", color:"#4a8a6a", precioPunto:1.35, dto:20},
-      {cod:"VERA", nombre:"Butaca Vera", script:"tarifas_512/catalogo_512_vera.js", variable:"CATALOGO_512_VERA", carpeta:"tarifas_512/img", color:"#9a5a2a", precioPunto:1.35, dto:20}
+      {cod:"VERA", nombre:"Butaca Vera", script:"tarifas_512/catalogo_512_vera.js", variable:"CATALOGO_512_VERA", carpeta:"tarifas_512/img", color:"#9a5a2a", precioPunto:1.35, dto:20},
+      {cod:"GALICIA", nombre:"Galicia rinconera", script:"tarifas_512b/catalogo_512_galicia.js", variable:"CATALOGO_512_GALICIA", carpeta:"tarifas_512b/img", color:"#6a4a9a", precioPunto:1.35, dto:20},
+      {cod:"GALICIA OFERTAS", nombre:"Galicia rinconera · Ofertas", script:"tarifas_512b/catalogo_512_galiciao.js", variable:"CATALOGO_512_GALICIAO", carpeta:"tarifas_512b/img", color:"#b07a3a", precioPunto:1.35, dto:20},
+      {cod:"GRETA", nombre:"Greta", script:"tarifas_512b/catalogo_512_greta.js", variable:"CATALOGO_512_GRETA", carpeta:"tarifas_512b/img", color:"#3a8a6a", precioPunto:1.35, dto:20},
+      {cod:"KAREN", nombre:"Karen sofá cama", script:"tarifas_512b/catalogo_512_karen.js", variable:"CATALOGO_512_KAREN", carpeta:"tarifas_512b/img", color:"#9a3a4a", precioPunto:1.35, dto:20},
+      {cod:"KIRA", nombre:"Kira", script:"tarifas_512b/catalogo_512_kira.js", variable:"CATALOGO_512_KIRA", carpeta:"tarifas_512b/img", color:"#2e7f9f", precioPunto:1.35, dto:20},
+      {cod:"LIRA", nombre:"Lira sofá cama", script:"tarifas_512b/catalogo_512_lira.js", variable:"CATALOGO_512_LIRA", carpeta:"tarifas_512b/img", color:"#8a7a2a", precioPunto:1.35, dto:20},
+      {cod:"NUIT 2022", nombre:"Nuit 2022 (sofá y butaca)", script:"tarifas_512b/catalogo_512_nuit22.js", variable:"CATALOGO_512_NUIT22", carpeta:"tarifas_512b/img", color:"#7a3a8a", precioPunto:1.35, dto:20},
+      {cod:"OLIVIA", nombre:"Olivia", script:"tarifas_512b/catalogo_512_olivia.js", variable:"CATALOGO_512_OLIVIA", carpeta:"tarifas_512b/img", color:"#4a7aaa", precioPunto:1.35, dto:20},
+      {cod:"OLMO", nombre:"Olmo", script:"tarifas_512b/catalogo_512_olmo.js", variable:"CATALOGO_512_OLMO", carpeta:"tarifas_512b/img", color:"#7a9a3a", precioPunto:1.35, dto:20},
+      {cod:"REGINA", nombre:"Regina", script:"tarifas_512b/catalogo_512_regina.js", variable:"CATALOGO_512_REGINA", carpeta:"tarifas_512b/img", color:"#6a6a6a", precioPunto:1.35, dto:20},
+      {cod:"TABLA", nombre:"Rinconera modular Tabla", script:"tarifas_512b/catalogo_512_tabla.js", variable:"CATALOGO_512_TABLA", carpeta:"tarifas_512b/img", color:"#c05a3a", precioPunto:1.35, dto:20},
+      {cod:"TELMA", nombre:"Telma", script:"tarifas_512b/catalogo_512_telma.js", variable:"CATALOGO_512_TELMA", carpeta:"tarifas_512b/img", color:"#3a9a9a", precioPunto:1.35, dto:20},
     ]
   },
   "8175": {

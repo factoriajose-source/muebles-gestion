@@ -596,8 +596,9 @@ function dtoModelo(prov, modelo){
   if(m && m.dto > 0){ const o = (c.dtoMod || {})[modelo]; return o >= 0 && o != null ? o : m.dto / 100; }
   return c.dto;
 }
-function calcularPrecio(puntos, prov, modelo){
-  return Math.round(puntos * vpModelo(prov, modelo) * (1 - dtoModelo(prov, modelo)));
+function calcularPrecio(puntos, prov, modelo, sd){
+  /* sd = artículo en oferta SIN descuento comercial (item.sd) */
+  return Math.round(puntos * vpModelo(prov, modelo) * (sd ? 1 : (1 - dtoModelo(prov, modelo))));
 }
 function guiaTabDe(prov, modelo){ const m = getModelo(prov, modelo); const o = opcDe(prov); return (m && m.guiaTab != null) ? m.guiaTab : ((o && o.guiaTab) || 0); }
 function normNom(s){ return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
@@ -930,7 +931,7 @@ function pintarTabla(p, m, pw){
       if(!it){ tr.appendChild(c); return; }
       const uid = PROV_ACTUAL + "_" + modeloActual + "_" + it.id;
       c.className = "celda hotspot"; c.id = "hs_" + uid;
-      c.title = descripcionItem(it, PROV_ACTUAL, modeloActual) + " — " + calcularPrecio(it.puntos, PROV_ACTUAL, modeloActual) + " €";
+      c.title = descripcionItem(it, PROV_ACTUAL, modeloActual) + " — " + calcularPrecio(it.puntos, PROV_ACTUAL, modeloActual, it.sd) + " €";
       c.innerHTML = "<span>" + it.puntos + "</span><span class='badge'></span>";
       const provClic = PROV_ACTUAL, modClic = modeloActual;
       c.onclick = function(){ anadirAlCarrito(it, modClic, provClic); };
@@ -987,9 +988,9 @@ function cargarPagina(idx){
     div.style.top    = (item.y0 / ph * 100) + "%";
     div.style.width  = ((item.x1 - item.x0) / pw * 100) + "%";
     div.style.height = ((item.y1 - item.y0) / ph * 100) + "%";
-    div.title = item.goto ? '' : (descripcionItem(item, PROV_ACTUAL, modeloActual) + " — " + calcularPrecio(item.puntos, PROV_ACTUAL, modeloActual) + " €");
+    div.title = item.goto ? '' : (descripcionItem(item, PROV_ACTUAL, modeloActual) + " — " + calcularPrecio(item.puntos, PROV_ACTUAL, modeloActual, item.sd) + " €");
     div.innerHTML = '<span class="badge"></span>';
-    if(item.fin){ const fs = document.createElement('span'); fs.className = 'fin'; fs.textContent = calcularPrecio(item.puntos, PROV_ACTUAL, modeloActual).toLocaleString('es-ES') + ' €'; div.appendChild(fs); }
+    if(item.fin){ const fs = document.createElement('span'); fs.className = 'fin'; fs.textContent = calcularPrecio(item.puntos, PROV_ACTUAL, modeloActual, item.sd).toLocaleString('es-ES') + ' €'; div.appendChild(fs); }
     const provClic = PROV_ACTUAL, modClic = modeloActual;
     if(item.goto){ div.classList.add('goto'); div.title = 'Ir a la página ' + item.goto.n; div.onclick = function(){ irAPaginaTarifa(item.goto); }; }
     else div.onclick = function(){ anadirAlCarrito(item, modClic, provClic); };
@@ -1271,7 +1272,7 @@ function vaciarCarrito(){
 
 function precioUnidad(en){
   if(en.caract) return 0;
-  return en.modelo === "MANUAL" ? (en.precioManual || 0) : calcularPrecio(en.item.puntos + (en.extraPts || 0), en.prov, en.modelo);
+  return en.modelo === "MANUAL" ? (en.precioManual || 0) : calcularPrecio(en.item.puntos + (en.extraPts || 0), en.prov, en.modelo, en.item.sd);
 }
 
 /* P.V.P. sin descuento de una línea (precio de tarifa antes de aplicar el descuento del proveedor) */
