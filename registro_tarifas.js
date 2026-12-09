@@ -9,7 +9,7 @@
 /* PROVEEDORES DE MUEBLES: los que se ven en la primera casilla de la cabecera.
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
-const GRUPO_MUEBLES = ["8194", "419", "678", "818", "827", "907", "1010", "1299"];
+const GRUPO_MUEBLES = ["8194", "419", "678", "818", "779", "827", "907", "1010", "1299"];
 
 const REGISTRO_TARIFAS = {
   "8194": {
@@ -658,6 +658,42 @@ const REGISTRO_TARIFAS = {
       {cod:"PUFFS", nombre:"Puffs", script:"tarifas_7015/catalogo_7015_puffs.js", variable:"CATALOGO_7015_PUFFS", carpeta:"tarifas_7015/img", color:"#8a6a2a"},
       {cod:"SILES", nombre:"Siles (sofá cama)", script:"tarifas_7015/catalogo_7015_siles.js", variable:"CATALOGO_7015_SILES", carpeta:"tarifas_7015/img", color:"#9a3a5a"},
       {cod:"COJINES", nombre:"Cojines decoración", script:"tarifas_7015/catalogo_7015_cojines.js", variable:"CATALOGO_7015_COJINES", carpeta:"tarifas_7015/img", color:"#4a6a9a"}
+    ]
+  },
+  "779": {
+    nombre: "779-Kazzano",
+    /* Familia Salones · modelo Boll · tarifa por PUNTOS: valor punto 1.95 · dto. máx. vendedores 20 %. */
+    precioPunto: 1.95, dtoMax: 20,
+    desplegable: true,
+    gruposModelo: [{"cod": "idx", "titulo": "Índice e información (acabados, colores, puertas)"}, {"cod": "bajos", "titulo": "Módulos BAJOS (por altura)"}, {"cod": "compl", "titulo": "Laterales, apoyos, estantes y paneles"}, {"cod": "altos", "titulo": "Módulos ALTOS, separadores y librerías"}, {"cod": "mesas", "titulo": "Mesas, espejos e iluminación"}, {"cod": "prop", "titulo": "PROPUESTAS (composiciones ya montadas)"}],
+    guia: [{"t": "Cómo se combinan los acabados (tapa, trasera, frentes, interior)", "img": "tarifas_779/img/p005.jpg"}, {"t": "Acabados y materiales · maderas y piedras", "img": "tarifas_779/img/p006.jpg"}, {"t": "Acabados y materiales · unicolores, franjas y PUERTAS DE ALUMINIO Y CRISTALES", "img": "tarifas_779/img/p007.jpg"}, {"t": "Puertas y estantes de cristal · perfiles de aluminio · partes metálicas", "img": "tarifas_779/img/p013.jpg"}, {"t": "Tipos de apoyo incluidos en puntos", "img": "tarifas_779/img/p033.jpg"}, {"t": "Otros tipos de apoyo (no incluidos en puntos)", "img": "tarifas_779/img/p034.jpg"}],
+    opciones: {"guiaTab": 2, "sets": {"KZ_ACAB": ["Roble Tokio", "Roble Americano", "Roble Slim", "Nogal Tierra", "Roble Coffee", "Roble Artesano", "Travertino", "Mármol", "Caliza", "Gris Pizarra", "Gris Humo", "Beige", "Blanco Seda", "Blue", "Verde Prado", "Arcilla", "Cera", "Lacado (indicar color en observaciones)"]}},
+    modelos: [
+      {cod:"IDX", nombre:"Boll · ÍNDICE de la tarifa (pulsa una línea para ir a la página)", script:"tarifas_779/catalogo_779_idx.js", variable:"CATALOGO_779_IDX", carpeta:"tarifas_779/img", color:"#5b3a29", grupo:"idx", guiaTab:0},
+      {cod:"INFO", nombre:"Boll · Acabados, colores, puertas de aluminio y cristal, cómo pedir, guía rápida", script:"tarifas_779/catalogo_779_info.js", variable:"CATALOGO_779_INFO", carpeta:"tarifas_779/img", color:"#7a6a55", grupo:"idx", guiaTab:0},
+      {cod:"B1632", nombre:"Boll · Bajos alto 16 y 32 (págs. 36-50)", script:"tarifas_779/catalogo_779_b1632.js", variable:"CATALOGO_779_B1632", carpeta:"tarifas_779/img", color:"#4a6b4a", grupo:"bajos", guiaTab:0},
+      {cod:"B48", nombre:"Boll · Bajos alto 48 (págs. 51-62)", script:"tarifas_779/catalogo_779_b48.js", variable:"CATALOGO_779_B48", carpeta:"tarifas_779/img", color:"#4a6b4a", grupo:"bajos", guiaTab:0},
+      {cod:"B80", nombre:"Boll · Bajos alto 80 (págs. 63-72)", script:"tarifas_779/catalogo_779_b80.js", variable:"CATALOGO_779_B80", carpeta:"tarifas_779/img", color:"#4a6b4a", grupo:"bajos", guiaTab:0},
+      {cod:"B128", nombre:"Boll · Bajos alto 128 (págs. 73-82)", script:"tarifas_779/catalogo_779_b128.js", variable:"CATALOGO_779_B128", carpeta:"tarifas_779/img", color:"#4a6b4a", grupo:"bajos", guiaTab:0},
+      {cod:"B144", nombre:"Boll · Bajos alto 144 (págs. 83-89)", script:"tarifas_779/catalogo_779_b144.js", variable:"CATALOGO_779_B144", carpeta:"tarifas_779/img", color:"#4a6b4a", grupo:"bajos", guiaTab:0},
+      {cod:"B192", nombre:"Boll · Bajos alto 192 (págs. 90-93)", script:"tarifas_779/catalogo_779_b192.js", variable:"CATALOGO_779_B192", carpeta:"tarifas_779/img", color:"#4a6b4a", grupo:"bajos", guiaTab:0},
+      {cod:"BVAR", nombre:"Boll · Bajos altura variable (págs. 94-95)", script:"tarifas_779/catalogo_779_bvar.js", variable:"CATALOGO_779_BVAR", carpeta:"tarifas_779/img", color:"#4a6b4a", grupo:"bajos", guiaTab:0},
+      {cod:"LAT", nombre:"Boll · Laterales y sobretapas (págs. 98-104)", script:"tarifas_779/catalogo_779_lat.js", variable:"CATALOGO_779_LAT", carpeta:"tarifas_779/img", color:"#8a5a2b", grupo:"compl", guiaTab:0},
+      {cod:"APO", nombre:"Boll · Apoyos, patas, bancadas, bases y tarimas (págs. 106-114)", script:"tarifas_779/catalogo_779_apo.js", variable:"CATALOGO_779_APO", carpeta:"tarifas_779/img", color:"#8a5a2b", grupo:"compl", guiaTab:0},
+      {cod:"EST", nombre:"Boll · Estantes (págs. 116-120)", script:"tarifas_779/catalogo_779_est.js", variable:"CATALOGO_779_EST", carpeta:"tarifas_779/img", color:"#8a5a2b", grupo:"compl", guiaTab:0},
+      {cod:"PAN", nombre:"Boll · Paneles: lisos, franjas, orgánicos, alistonados, TV (págs. 122-149)", script:"tarifas_779/catalogo_779_pan.js", variable:"CATALOGO_779_PAN", carpeta:"tarifas_779/img", color:"#8a5a2b", grupo:"compl", guiaTab:0},
+      {cod:"ALT", nombre:"Boll · Módulos altos (págs. 152-163)", script:"tarifas_779/catalogo_779_alt.js", variable:"CATALOGO_779_ALT", carpeta:"tarifas_779/img", color:"#3b5b7a", grupo:"altos", guiaTab:0},
+      {cod:"SEP", nombre:"Boll · Separadores de espacios (págs. 166-170)", script:"tarifas_779/catalogo_779_sep.js", variable:"CATALOGO_779_SEP", carpeta:"tarifas_779/img", color:"#3b5b7a", grupo:"altos", guiaTab:0},
+      {cod:"LIB", nombre:"Boll · Librerías componibles de madera (págs. 171-175)", script:"tarifas_779/catalogo_779_lib.js", variable:"CATALOGO_779_LIB", carpeta:"tarifas_779/img", color:"#3b5b7a", grupo:"altos", guiaTab:0},
+      {cod:"MET", nombre:"Boll · Librerías metálicas componibles (págs. 176-182)", script:"tarifas_779/catalogo_779_met.js", variable:"CATALOGO_779_MET", carpeta:"tarifas_779/img", color:"#3b5b7a", grupo:"altos", guiaTab:0},
+      {cod:"MES", nombre:"Boll · Mesas: variable, centro, comedor fijas y extensibles (págs. 184-235)", script:"tarifas_779/catalogo_779_mes.js", variable:"CATALOGO_779_MES", carpeta:"tarifas_779/img", color:"#7a3b3b", grupo:"mesas", guiaTab:0},
+      {cod:"ESP", nombre:"Boll · Espejos y mesas de trabajo (págs. 236-241)", script:"tarifas_779/catalogo_779_esp.js", variable:"CATALOGO_779_ESP", carpeta:"tarifas_779/img", color:"#7a3b3b", grupo:"mesas", guiaTab:0},
+      {cod:"ILU", nombre:"Boll · Iluminación y complementos (págs. 244-250)", script:"tarifas_779/catalogo_779_ilu.js", variable:"CATALOGO_779_ILU", carpeta:"tarifas_779/img", color:"#7a3b3b", grupo:"mesas", guiaTab:0},
+      {cod:"PRO1", nombre:"Boll · PROPUESTAS · Composiciones modulares (págs. 252-261)", script:"tarifas_779/catalogo_779_pro1.js", variable:"CATALOGO_779_PRO1", carpeta:"tarifas_779/img", color:"#6a4a7a", grupo:"prop", guiaTab:0},
+      {cod:"PRO2", nombre:"Boll · PROPUESTAS · Aparadores y muebles TV (págs. 261-269)", script:"tarifas_779/catalogo_779_pro2.js", variable:"CATALOGO_779_PRO2", carpeta:"tarifas_779/img", color:"#6a4a7a", grupo:"prop", guiaTab:0},
+      {cod:"PRO3", nombre:"Boll · PROPUESTAS · Mesas de comedor y de centro (págs. 269-280)", script:"tarifas_779/catalogo_779_pro3.js", variable:"CATALOGO_779_PRO3", carpeta:"tarifas_779/img", color:"#6a4a7a", grupo:"prop", guiaTab:0},
+      {cod:"PRO4", nombre:"Boll · PROPUESTAS · Recibidores, separadores y librerías (págs. 281-292)", script:"tarifas_779/catalogo_779_pro4.js", variable:"CATALOGO_779_PRO4", carpeta:"tarifas_779/img", color:"#6a4a7a", grupo:"prop", guiaTab:0},
+      {cod:"PRO5", nombre:"Boll · PROPUESTAS · Paneles decorativos (págs. 292-296)", script:"tarifas_779/catalogo_779_pro5.js", variable:"CATALOGO_779_PRO5", carpeta:"tarifas_779/img", color:"#6a4a7a", grupo:"prop", guiaTab:0}
     ]
   },
   "780": {
