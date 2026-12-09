@@ -432,6 +432,10 @@
       </div>
     </div>
     <div class="sub" id="cfgEstado" style="margin-top:-4px"></div>
+    <div id="cfgBotones" style="display:none;margin:4px 0 8px;gap:6px;flex-wrap:wrap">
+      <button class="btn-gestion" onclick="guardarValoresParaTodos()" title="Guarda estos valores para todos los usuarios y sesiones (pide clave)">💾 Guardar para todos</button>
+      <button class="btn-gestion" onclick="volverValoresProveedores()" title="Quita el valor guardado y vuelve al de Proveedores (pide clave)">↩️ Volver al de Proveedores</button>
+    </div>
 
     <details class="aviso-det"><summary>ℹ️ Cómo funciona la lista</summary><div class="aviso">La lista se mantiene aunque cambies de proveedor, de modelo o de página — puedes mezclar artículos de varios en el mismo presupuesto (cada uno con el valor de punto y descuento de su proveedor). El texto de cada línea es editable, por si necesitas añadir detalles (medida exacta, color, izquierda/derecha...).</div></details>
 
@@ -755,9 +759,12 @@ function pintarConfigPanel(){
   document.getElementById("inputValorPunto").value = vpModelo(PROV_ACTUAL, modeloActual).toFixed(2);
   document.getElementById("inputDescuento").value = (dtoModelo(PROV_ACTUAL, modeloActual)*100).toFixed(0);
   const est = document.getElementById("cfgEstado");
+  const bb = document.getElementById("cfgBotones"); if(bb) bb.style.display = (c.editado || c.origen === "guardado") ? "flex" : "none";
   est.textContent = "Proveedor " + REGISTRO_TARIFAS[PROV_ACTUAL].nombre + " — " + (c.editado
-    ? "valores corregidos a mano (solo para esta sesión)."
-    : (c.origen === "proveedores"
+    ? "valores corregidos a mano (solo para esta sesión). Pulsa «Guardar para todos» para que queden fijos."
+    : (c.origen === "guardado"
+        ? "valores guardados por " + ((VALORES_GUARDADOS[PROV_ACTUAL] || {}).por || "dirección") + (((VALORES_GUARDADOS[PROV_ACTUAL] || {}).fecha) ? " el " + VALORES_GUARDADOS[PROV_ACTUAL].fecha : "") + "."
+        : c.origen === "proveedores"
         ? "valores leídos de Proveedores. Puedes corregirlos a mano."
         : "valores por defecto (no se han podido leer de Proveedores todavía). Puedes corregirlos a mano."));
 }
@@ -776,7 +783,68 @@ function cambiarConfigPrecio(){
 }
 function pintarConfigPanel2(){ // solo el texto de estado (no toca los campos mientras se escribe)
   const c = CONFIG[PROV_ACTUAL];
-  document.getElementById("cfgEstado").textContent = "Proveedor " + REGISTRO_TARIFAS[PROV_ACTUAL].nombre + " — valores corregidos a mano (solo para esta sesión).";
+  document.getElementById("cfgEstado").textContent = "Proveedor " + REGISTRO_TARIFAS[PROV_ACTUAL].nombre + " — valores corregidos a mano (solo para esta sesión). Pulsa «Guardar para todos» para que queden fijos.";
+  const bb = document.getElementById("cfgBotones"); if(bb) bb.style.display = "flex";
+}
+
+/* ============================================================
+   VALORES DE PUNTO / DESCUENTO GUARDADOS PARA TODOS
+   Documento tarifas_config/valores_punto (1 lectura, caché 4 h).
+   Manda sobre "Proveedores". Cambiar/quitar pide la clave de borrado.
+   ============================================================ */
+let VALORES_GUARDADOS = {};
+function aplicarValoresGuardados(){
+  Object.keys(VALORES_GUARDADOS).forEach(function(p){
+    const g = VALORES_GUARDADOS[p]; const c = CONFIG[p];
+    if(!c || !g || c.editado) return;
+    if(g.vp > 0) c.vp = g.vp;
+    if(g.dto >= 0 && g.dto != null) c.dto = g.dto;
+    c.vpMod = Object.assign({}, g.vpMod || {}); c.dtoMod = Object.assign({}, g.dtoMod || {});
+    c.origen = "guardado";
+  });
+}
+function cargarValoresGuardados(){
+  const c = cacheGet("meres_tarifas_valores");
+  if(c){ VALORES_GUARDADOS = c; aplicarValoresGuardados(); return Promise.resolve(); }
+  if(!FIREBASE_AUTH_OK) return Promise.resolve();
+  return db8194.collection("tarifas_config").doc("valores_punto").get().then(function(snap){
+    VALORES_GUARDADOS = (snap.exists && snap.data().valores) ? snap.data().valores : {};
+    cacheSet("meres_tarifas_valores", VALORES_GUARDADOS);
+    aplicarValoresGuardados();
+  }).catch(function(e){ console.warn("No se pudieron leer los valores guardados:", e); });
+}
+async function escribirValoresGuardados(){
+  if(!FIREBASE_AUTH_OK){ alert("Sin sesión de Firebase: abre esta página desde menu.html o facturacion.html."); return false; }
+  try{
+    await db8194.collection("tarifas_config").doc("valores_punto").set({valores: VALORES_GUARDADOS, actualizado: new Date().toISOString(), por: VENDEDOR_ACTUAL || ""});
+    cacheSet("meres_tarifas_valores", VALORES_GUARDADOS);
+    return true;
+  }catch(e){ alert("No se pudo guardar en Firebase (" + e.message + ")."); return false; }
+}
+async function pedirClaveValores(txt){
+  const k = prompt("Introduce tu clave para " + txt + ":");
+  if(k === null) return false;
+  if((await sha256Hex(k)) !== CLAVE_BORRADO_HASH){ alert("Clave incorrecta"); return false; }
+  return true;
+}
+async function guardarValoresParaTodos(){
+  const c = CONFIG[PROV_ACTUAL];
+  if(!(await pedirClaveValores("GUARDAR estos valores para todos (" + REGISTRO_TARIFAS[PROV_ACTUAL].nombre + ")"))) return;
+  VALORES_GUARDADOS[PROV_ACTUAL] = {vp: c.vp, dto: c.dto, vpMod: c.vpMod || {}, dtoMod: c.dtoMod || {}, por: VENDEDOR_ACTUAL || "dirección", fecha: new Date().toLocaleDateString("es-ES")};
+  if(await escribirValoresGuardados()){
+    c.editado = false; c.origen = "guardado";
+    pintarConfigPanel(); alert("Valores guardados para todos los usuarios.");
+  }
+}
+async function volverValoresProveedores(){
+  if(!(await pedirClaveValores("QUITAR el valor guardado de " + REGISTRO_TARIFAS[PROV_ACTUAL].nombre))) return;
+  delete VALORES_GUARDADOS[PROV_ACTUAL];
+  if(await escribirValoresGuardados()){
+    const c = CONFIG[PROV_ACTUAL]; c.vpMod = {}; c.dtoMod = {}; c.editado = false;
+    c.vp = REGISTRO_TARIFAS[PROV_ACTUAL].precioPunto; c.dto = REGISTRO_TARIFAS[PROV_ACTUAL].dtoMax/100; c.origen = "defecto";
+    localStorage.removeItem("meres_proveedores");
+    cargarConfigProveedores().then(function(){ pintarConfigPanel(); if(catActual()) cargarPagina(paginaActual); pintarCarrito(); });
+  }
 }
 
 function cambiarProveedor(prov){
@@ -1818,7 +1886,7 @@ auth8194.onAuthStateChanged(function(u){
   FIREBASE_AUTH_OK = !!u;
   if(u){
     // Con sesión: leer Proveedores y modelos borrados (con caché de 4 h: normalmente 0 lecturas)
-    Promise.all([cargarConfigProveedores(), cargarOcultos()]).then(function(){
+    Promise.all([cargarConfigProveedores(), cargarOcultos()]).then(function(){ return cargarValoresGuardados(); }).then(function(){
       pintarConfigPanel();
       const vis = modelosVisibles(PROV_ACTUAL);
       if(modeloActual && !vis.some(function(m){ return m.cod === modeloActual; })){
