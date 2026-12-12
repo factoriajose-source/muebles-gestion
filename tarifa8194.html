@@ -393,6 +393,7 @@
   <label>MODELO:</label>
   <span id="botonesModelo" class="botones-modelo"></span>
   <button class="btn-gestion" onclick="abrirGestionModelos()" title="Borrar o recuperar modelos (con clave)">⚙️ Gestionar modelos</button>
+  <button class="btn-gestion" id="btnCatalogo" style="display:none" onclick="verCatalogo()" title="Abrir el catálogo del proveedor en una pestaña nueva">📖 Ver catálogo</button>
 </div>
 
 <div class="tabs" id="tabs"></div>
@@ -708,7 +709,13 @@ function ponerSelectores(prov){
   s1.classList.toggle("sel-activo", mu); s2.classList.toggle("sel-activo", !mu);
 }
 
+function verCatalogo(){
+  const u = REGISTRO_TARIFAS[PROV_ACTUAL] && REGISTRO_TARIFAS[PROV_ACTUAL].catalogoPdf;
+  if(u) window.open(u, "_blank");
+}
 function pintarBotonesModelo(){
+  const bc = document.getElementById("btnCatalogo");
+  if(bc) bc.style.display = (REGISTRO_TARIFAS[PROV_ACTUAL] && REGISTRO_TARIFAS[PROV_ACTUAL].catalogoPdf) ? "" : "none";
   const cont = document.getElementById("botonesModelo");
   cont.innerHTML = "";
   const vis = modelosVisibles(PROV_ACTUAL);

@@ -9,7 +9,7 @@
 /* PROVEEDORES DE MUEBLES: los que se ven en la primera casilla de la cabecera.
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
-const GRUPO_MUEBLES = ["8194", "419", "678", "818", "779", "827", "907", "1010", "1299"];
+const GRUPO_MUEBLES = ["8194", "419", "678", "818", "779", "827", "907", "1010", "1299", "689"];
 
 const REGISTRO_TARIFAS = {
   "8194": {
@@ -757,6 +757,16 @@ const REGISTRO_TARIFAS = {
       {cod:"REGINA", nombre:"Regina", script:"tarifas_512b/catalogo_512_regina.js", variable:"CATALOGO_512_REGINA", carpeta:"tarifas_512b/img", color:"#6a6a6a", precioPunto:1.35, dto:20},
       {cod:"TABLA", nombre:"Rinconera modular Tabla", script:"tarifas_512b/catalogo_512_tabla.js", variable:"CATALOGO_512_TABLA", carpeta:"tarifas_512b/img", color:"#c05a3a", precioPunto:1.35, dto:20},
       {cod:"TELMA", nombre:"Telma", script:"tarifas_512b/catalogo_512_telma.js", variable:"CATALOGO_512_TELMA", carpeta:"tarifas_512b/img", color:"#3a9a9a", precioPunto:1.35, dto:20},
+    ]
+  },
+  "689": {
+    nombre: "689-Salón modular",
+    /* Salón modular · tarifa por PUNTOS: valor punto 3.22 · dto. máx. vendedores 25 %. */
+    precioPunto: 3.22, dtoMax: 25,
+    catalogoPdf: "https://factoriajose-source.github.io/catalogos-factoria/catalogos/Salones/catalogo_salon_modular.pdf",
+    opciones: {"sets": {}},
+    modelos: [
+      {cod:"SALON", nombre:"Salón modular (módulos, aparadores, complementos y mesas)", script:"tarifas_689/catalogo_689_salon.js", variable:"CATALOGO_689_SALON", carpeta:"tarifas_689/img", color:"#6b4f3a", precioPunto:3.22, dto:25}
     ]
   },
   "8175": {
