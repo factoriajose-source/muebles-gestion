@@ -116,6 +116,7 @@ const REGISTRO_TARIFAS = {
       {cod:"BAREIN", nombre:"ORTIZ-BAREIN", script:"tarifas_ortiz425/catalogo_ortiz425_barein.js", variable:"CATALOGO_ORTIZ425_BAREIN", carpeta:"tarifas_ortiz425/img", color:"#8d5a2b"},
       {cod:"BETA", nombre:"ORTIZ-BETA", script:"tarifas_ortiz425/catalogo_ortiz425_beta.js", variable:"CATALOGO_ORTIZ425_BETA", carpeta:"tarifas_ortiz425/img", color:"#8d5a2b"},
       {cod:"BJORN", nombre:"ORTIZ-BJORN", script:"tarifas_ortiz425/catalogo_ortiz425_bjorn.js", variable:"CATALOGO_ORTIZ425_BJORN", carpeta:"tarifas_ortiz425/img", color:"#8d5a2b"},
+      {cod:"BRIGITTE", nombre:"ORTIZ-BRIGITTE", script:"tarifas_ortiz425/catalogo_ortiz425_brigitte.js", variable:"CATALOGO_ORTIZ425_BRIGITTE", carpeta:"tarifas_ortiz425/img", color:"#8d5a2b"},
       {cod:"CESAR", nombre:"ORTIZ-CESAR", script:"tarifas_ortiz425/catalogo_ortiz425_cesar.js", variable:"CATALOGO_ORTIZ425_CESAR", carpeta:"tarifas_ortiz425/img", color:"#8d5a2b"},
       {cod:"CINTHIA", nombre:"ORTIZ-CINTHIA", script:"tarifas_ortiz425/catalogo_ortiz425_cinthia.js", variable:"CATALOGO_ORTIZ425_CINTHIA", carpeta:"tarifas_ortiz425/img", color:"#8d5a2b"},
       {cod:"COJINES", nombre:"ORTIZ-COJINES", script:"tarifas_ortiz425/catalogo_ortiz425_cojines.js", variable:"CATALOGO_ORTIZ425_COJINES", carpeta:"tarifas_ortiz425/img", color:"#8d5a2b"},
