@@ -508,7 +508,18 @@
     <div style="font-size:12px;color:#888;margin-bottom:12px">Borrar o recuperar un modelo pide tu clave. Un modelo borrado desaparece de la lista (para todos los usuarios) pero se puede recuperar desde aquí.</div>
     <div id="gmLista"></div>
     <div style="font-size:12px;background:#fff8e6;border:1px solid #C8A951;border-radius:8px;padding:10px;margin-top:12px;line-height:1.5">
-      <strong>➕ Añadir un modelo nuevo:</strong> pasa el PDF del modelo a Claude (proyecto «ERP Muebles»). Te devolverá los ficheros nuevos para subir a GitHub y el modelo aparecerá aquí solo.
+      <strong>➕ Añadir un modelo nuevo:</strong> pasa el PDF del modelo a Claude (proyecto «ERP Muebles»). Te devolverá un ZIP «modelo nuevo»: súbelo aquí debajo y el modelo aparecerá en la lista en 1 o 2 minutos.
+    </div>
+    <div id="ghBloque" style="display:none;font-size:12px;background:#eef6ff;border:1px solid #6fa8dc;border-radius:8px;padding:10px;margin-top:10px;line-height:1.5">
+      <strong>⬆️ Subir modelo nuevo a GitHub</strong> <span style="color:#777">(solo José Ángel y Javier)</span>
+      <div id="ghEstadoToken" style="margin:4px 0"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+        <button class="btn-gestion" onclick="ghGuardarToken()">🔑 Guardar / cambiar token</button>
+        <button class="btn-gestion" onclick="ghQuitarToken()">🗑️ Quitar token de este ordenador</button>
+      </div>
+      <input type="file" id="ghZip" accept=".zip" style="font-size:12px;max-width:100%">
+      <button class="btn-gestion" style="margin-top:6px" onclick="ghSubir()">⬆️ Subir el ZIP a GitHub</button>
+      <div id="ghLog" style="white-space:pre-wrap;font-size:11px;color:#333;margin-top:6px"></div>
     </div>
     <button onclick="cerrarGestionModelos()" style="width:100%;padding:9px;border:1.5px solid #ddd;border-radius:8px;background:white;font-family:inherit;font-size:13px;cursor:pointer;color:#555;margin-top:12px">Cerrar</button>
   </div>
@@ -1540,7 +1551,143 @@ async function guardarOcultos(){
   }
 }
 
+/* ============================================================
+   SUBIDA SEMIAUTOMÁTICA DE MODELOS NUEVOS A GITHUB
+   ZIP de Claude = carpeta tarifas_XXXX/... + modelo.json.
+   Solo con token de GitHub (guardado en este ordenador) + clave.
+   No usa Firebase. Un solo commit con todos los archivos.
+   ============================================================ */
+const GH_REPO = "factoriajose-source/muebles-gestion";
+function ghPuedeSubir(){
+  const u = (VENDEDOR_ACTUAL || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return u.indexOf("jose angel") >= 0 || u.indexOf("javi") === 0;
+}
+function ghToken(){ try{ return localStorage.getItem("meres_gh_token") || ""; }catch(e){ return ""; } }
+function ghPintar(){
+  const b = document.getElementById("ghBloque"); if(!b) return;
+  b.style.display = ghPuedeSubir() ? "block" : "none";
+  document.getElementById("ghEstadoToken").textContent = ghToken() ? "✅ Este ordenador ya tiene el token guardado." : "⚠️ Falta el token en este ordenador: pulsa «Guardar / cambiar token».";
+}
+function ghLog(t, reset){ const l = document.getElementById("ghLog"); l.textContent = reset ? t : (l.textContent + "\n" + t); }
+async function ghApi(ruta, opc){
+  opc = opc || {};
+  const r = await fetch("https://api.github.com" + ruta, {
+    method: opc.method || "GET",
+    headers: {"Authorization": "Bearer " + ghToken(), "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json"},
+    body: opc.body ? JSON.stringify(opc.body) : undefined
+  });
+  const txt = await r.text(); let j = null; try{ j = JSON.parse(txt); }catch(e){}
+  if(!r.ok) throw new Error("GitHub " + r.status + (j && j.message ? ": " + j.message : ""));
+  return j;
+}
+async function ghGuardarToken(){
+  if(!ghPuedeSubir()) return;
+  if(!(await pedirClaveValores("GUARDAR el token de GitHub en este ordenador"))) return;
+  const t = prompt("Pega aquí el token de GitHub (empieza por github_pat_ o ghp_):");
+  if(!t || !t.trim()) return;
+  try{ localStorage.setItem("meres_gh_token", t.trim()); }catch(e){ alert("Este navegador no deja guardar datos."); return; }
+  try{
+    const r = await ghApi("/repos/" + GH_REPO);
+    ghLog("Token correcto. Repositorio: " + r.full_name, true);
+  }catch(e){
+    try{ localStorage.removeItem("meres_gh_token"); }catch(x){}
+    alert("El token no funciona: " + e.message);
+  }
+  ghPintar();
+}
+async function ghQuitarToken(){
+  if(!(await pedirClaveValores("QUITAR el token de este ordenador"))) return;
+  try{ localStorage.removeItem("meres_gh_token"); }catch(e){}
+  ghLog("Token quitado de este ordenador.", true); ghPintar();
+}
+function ghCargarJSZip(){
+  if(window.JSZip) return Promise.resolve();
+  return new Promise(function(ok, ko){
+    const s = document.createElement("script");
+    s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+    s.onload = ok; s.onerror = function(){ ko(new Error("No se pudo cargar el lector de ZIP (¿sin internet?)")); };
+    document.head.appendChild(s);
+  });
+}
+function ghB64(buf){
+  const u = new Uint8Array(buf); let s = ""; const paso = 0x8000;
+  for(let i = 0; i < u.length; i += paso) s += String.fromCharCode.apply(null, u.subarray(i, i + paso));
+  return btoa(s);
+}
+function ghDecodeUtf8(b64){
+  const bin = atob(b64.replace(/\n/g, "")); const u = new Uint8Array(bin.length);
+  for(let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(u);
+}
+/* inserta la línea del modelo dentro del bloque del proveedor en el texto del registro */
+function ghInsertarEnRegistro(texto, prov, antesDe, linea){
+  const ini = texto.indexOf('\n  "' + prov + '": {');
+  if(ini < 0) throw new Error("El proveedor " + prov + " no existe en registro_tarifas.js");
+  const m = /\n  "[^"]+": \{/g; m.lastIndex = ini + 5;
+  const sig = m.exec(texto);
+  const fin = sig ? sig.index : texto.length;
+  const bloque = texto.slice(ini, fin);
+  const cod = (linea.match(/cod:\s*"([^"]+)"/) || [])[1];
+  if(!cod) throw new Error("La línea del modelo no tiene cod:\"...\"");
+  if(new RegExp('cod:\\s*"' + cod.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '"').test(bloque)) throw new Error("El modelo " + cod + " ya existe en el proveedor " + prov + ". No se sube nada.");
+  const lineas = bloque.split("\n"); let pos = -1;
+  if(antesDe){ for(let i = 0; i < lineas.length; i++){ if(lineas[i].indexOf('cod:"' + antesDe + '"') >= 0){ pos = i; break; } } }
+  let sangria = "      ";
+  if(pos < 0){ for(let i = lineas.length - 1; i >= 0; i--){ if(lineas[i].indexOf('cod:"') >= 0){ pos = i + 1; break; } } }
+  if(pos < 0) throw new Error("No encuentro dónde insertar el modelo en el proveedor " + prov);
+  const ref = lineas[Math.min(pos, lineas.length - 1)].match(/^\s*/)[0]; if(ref.length >= 4) sangria = ref;
+  lineas.splice(pos, 0, sangria + linea.trim());
+  return texto.slice(0, ini) + lineas.join("\n") + texto.slice(fin);
+}
+async function ghSubir(){
+  if(!ghPuedeSubir()) return;
+  if(!ghToken()){ alert("Primero guarda el token de GitHub en este ordenador."); return; }
+  const f = document.getElementById("ghZip").files[0];
+  if(!f){ alert("Elige primero el ZIP «modelo nuevo» que te dio Claude."); return; }
+  try{
+    ghLog("Leyendo el ZIP...", true);
+    await ghCargarJSZip();
+    const zip = await JSZip.loadAsync(f);
+    const mf = zip.file("modelo.json");
+    if(!mf) throw new Error("Este ZIP no trae modelo.json: no es un ZIP «modelo nuevo».");
+    const man = JSON.parse(await mf.async("string"));
+    const ficheros = [];
+    zip.forEach(function(ruta, e){
+      if(e.dir || ruta === "modelo.json") return;
+      if(ruta.indexOf("..") >= 0 || ruta.charAt(0) === "/") throw new Error("Ruta no permitida: " + ruta);
+      if(!/^tarifas_[A-Za-z0-9_-]+\//.test(ruta)) throw new Error("Solo se pueden subir archivos dentro de carpetas tarifas_XXXX. Sobra: " + ruta);
+      ficheros.push({ruta: ruta, e: e});
+    });
+    if(!ficheros.length) throw new Error("El ZIP no trae archivos.");
+    if(!man.proveedor || !man.registro || !man.registro.linea) throw new Error("modelo.json incompleto (falta proveedor o registro.linea).");
+    if(!confirm("Vas a subir a GitHub:\n\nModelo: " + (man.nombre || "?") + "\nProveedor: " + man.proveedor + "\nArchivos: " + ficheros.length + "\n\n¿Seguir?")) { ghLog("Cancelado.", true); return; }
+    if(!(await pedirClaveValores("SUBIR el modelo " + (man.nombre || "") + " a GitHub"))) { ghLog("Cancelado (clave).", true); return; }
+    const repo = await ghApi("/repos/" + GH_REPO); const rama = repo.default_branch;
+    ghLog("Rama: " + rama);
+    const ref = await ghApi("/repos/" + GH_REPO + "/git/ref/heads/" + rama);
+    const commitBase = await ghApi("/repos/" + GH_REPO + "/git/commits/" + ref.object.sha);
+    const reg = await ghApi("/repos/" + GH_REPO + "/contents/registro_tarifas.js?ref=" + rama);
+    const regNuevo = ghInsertarEnRegistro(ghDecodeUtf8(reg.content), String(man.proveedor), man.registro.antes_de || "", man.registro.linea);
+    const arbol = [];
+    for(let i = 0; i < ficheros.length; i++){
+      const buf = await ficheros[i].e.async("arraybuffer");
+      const b = await ghApi("/repos/" + GH_REPO + "/git/blobs", {method: "POST", body: {content: ghB64(buf), encoding: "base64"}});
+      arbol.push({path: ficheros[i].ruta, mode: "100644", type: "blob", sha: b.sha});
+      ghLog("Subido " + (i + 1) + "/" + ficheros.length + ": " + ficheros[i].ruta);
+    }
+    const bReg = await ghApi("/repos/" + GH_REPO + "/git/blobs", {method: "POST", body: {content: ghB64(new TextEncoder().encode(regNuevo)), encoding: "base64"}});
+    arbol.push({path: "registro_tarifas.js", mode: "100644", type: "blob", sha: bReg.sha});
+    const tr = await ghApi("/repos/" + GH_REPO + "/git/trees", {method: "POST", body: {base_tree: commitBase.tree.sha, tree: arbol}});
+    const cm = await ghApi("/repos/" + GH_REPO + "/git/commits", {method: "POST", body: {message: man.mensaje || ("Modelo nuevo " + (man.nombre || "") + " (proveedor " + man.proveedor + ")"), tree: tr.sha, parents: [ref.object.sha]}});
+    await ghApi("/repos/" + GH_REPO + "/git/refs/heads/" + rama, {method: "PATCH", body: {sha: cm.sha}});
+    ghLog("\n✅ HECHO. Modelo subido. GitHub lo publica en 1 o 2 minutos: después pulsa Ctrl+F5 y aparecerá en la lista.");
+  }catch(e){
+    ghLog("\n❌ NO SE HA SUBIDO NADA COMPLETO: " + e.message + "\n(Si dice 401/403: el token no vale o caducó. Si dice 409/422: vuelve a intentarlo.)");
+  }
+}
+
 function abrirGestionModelos(){
+  ghPintar();
   pintarGestionModelos();
   document.getElementById("modalModelos").style.display = "flex";
 }
