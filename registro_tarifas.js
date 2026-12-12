@@ -766,7 +766,9 @@ const REGISTRO_TARIFAS = {
     catalogoPdf: "https://factoriajose-source.github.io/catalogos-factoria/catalogos/Salones/catalogo_salon_modular.pdf",
     opciones: {"sets": {}},
     modelos: [
-      {cod:"SALON", nombre:"Aris-Salones", script:"tarifas_689/catalogo_689_salon.js", variable:"CATALOGO_689_SALON", carpeta:"tarifas_689/img", color:"#6b4f3a", precioPunto:3.22, dto:25}
+      {cod:"SALON", nombre:"Aris-Salones", script:"tarifas_689/catalogo_689_salon.js", variable:"CATALOGO_689_SALON", carpeta:"tarifas_689/img", color:"#6b4f3a", precioPunto:3.22, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/Salones/catalogo_salon_modular.pdf"},
+      {cod:"TRACCE", nombre:"Tracce-Salones", script:"tarifas_689/catalogo_689_tracce.js", variable:"CATALOGO_689_TRACCE", carpeta:"tarifas_689/img", color:"#5b6b73", precioPunto:3.22, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/Salones/catalogo_tracce.pdf"},
+      {cod:"NATURE", nombre:"Nature-Salones", script:"tarifas_689/catalogo_689_nature.js", variable:"CATALOGO_689_NATURE", carpeta:"tarifas_689/img", color:"#4f6b3a", precioPunto:3.22, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/Salones/catalogo_nature.pdf"}
     ]
   },
   "8175": {
