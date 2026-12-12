@@ -709,13 +709,18 @@ function ponerSelectores(prov){
   s1.classList.toggle("sel-activo", mu); s2.classList.toggle("sel-activo", !mu);
 }
 
+function urlCatalogo(){
+  const pr = REGISTRO_TARIFAS[PROV_ACTUAL]; if(!pr) return "";
+  const m = modeloActual ? getModelo(PROV_ACTUAL, modeloActual) : null;
+  return (m && m.catalogoPdf) || pr.catalogoPdf || "";
+}
 function verCatalogo(){
-  const u = REGISTRO_TARIFAS[PROV_ACTUAL] && REGISTRO_TARIFAS[PROV_ACTUAL].catalogoPdf;
+  const u = urlCatalogo();
   if(u) window.open(u, "_blank");
 }
 function pintarBotonesModelo(){
   const bc = document.getElementById("btnCatalogo");
-  if(bc) bc.style.display = (REGISTRO_TARIFAS[PROV_ACTUAL] && REGISTRO_TARIFAS[PROV_ACTUAL].catalogoPdf) ? "" : "none";
+  if(bc) bc.style.display = urlCatalogo() ? "" : "none";
   const cont = document.getElementById("botonesModelo");
   cont.innerHTML = "";
   const vis = modelosVisibles(PROV_ACTUAL);
