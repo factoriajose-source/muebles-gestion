@@ -608,7 +608,7 @@ function vpModelo(prov, modelo){
 function dtoModelo(prov, modelo){
   const c = CONFIG[prov] || CONFIG[PROV_ACTUAL];
   const m = modelo ? getModelo(prov, modelo) : null;
-  if(m && m.dto > 0){ const o = (c.dtoMod || {})[modelo]; return o >= 0 && o != null ? o : m.dto / 100; }
+  if(m && m.dto > 0){ const o = (c.dtoMod || {})[modelo]; let r = (o >= 0 && o != null) ? o : m.dto / 100; if(m.dtoTope > 0 && r > m.dtoTope / 100) r = m.dtoTope / 100; return r; }
   return c.dto;
 }
 function calcularPrecio(puntos, prov, modelo, sd){
@@ -769,6 +769,8 @@ function pintarConfigPanel(){
   const c = CONFIG[PROV_ACTUAL];
   document.getElementById("inputValorPunto").value = vpModelo(PROV_ACTUAL, modeloActual).toFixed(2);
   document.getElementById("inputDescuento").value = (dtoModelo(PROV_ACTUAL, modeloActual)*100).toFixed(0);
+  const mTope = modeloActual ? getModelo(PROV_ACTUAL, modeloActual) : null;
+  document.getElementById("inputDescuento").max = (mTope && mTope.dtoTope > 0) ? mTope.dtoTope : 100;
   const est = document.getElementById("cfgEstado");
   const bb = document.getElementById("cfgBotones"); if(bb) bb.style.display = (c.editado || c.origen === "guardado") ? "flex" : "none";
   est.textContent = "Proveedor " + REGISTRO_TARIFAS[PROV_ACTUAL].nombre + " — " + (c.editado
@@ -777,7 +779,8 @@ function pintarConfigPanel(){
         ? "valores guardados por " + ((VALORES_GUARDADOS[PROV_ACTUAL] || {}).por || "dirección") + (((VALORES_GUARDADOS[PROV_ACTUAL] || {}).fecha) ? " el " + VALORES_GUARDADOS[PROV_ACTUAL].fecha : "") + "."
         : c.origen === "proveedores"
         ? "valores leídos de Proveedores. Puedes corregirlos a mano."
-        : "valores por defecto (no se han podido leer de Proveedores todavía). Puedes corregirlos a mano."));
+        : "valores por defecto (no se han podido leer de Proveedores todavía). Puedes corregirlos a mano."))
+    + ((mTope && mTope.dtoTope > 0) ? " Descuento de esta tarifa: solo para este modelo, máximo " + mTope.dtoTope + " %." : "");
 }
 
 function cambiarConfigPrecio(){
@@ -786,7 +789,9 @@ function cambiarConfigPrecio(){
   const dto = parseFloat(document.getElementById("inputDescuento").value);
   const mProp = modeloActual ? getModelo(PROV_ACTUAL, modeloActual) : null;
   if(!isNaN(vp) && vp >= 0){ if(mProp && mProp.precioPunto > 0){ (c.vpMod = c.vpMod || {})[modeloActual] = vp; } else c.vp = vp; }
-  if(!isNaN(dto) && dto >= 0 && dto <= 100){ if(mProp && mProp.dto > 0){ (c.dtoMod = c.dtoMod || {})[modeloActual] = dto / 100; } else c.dto = dto / 100; }
+  const tope = (mProp && mProp.dtoTope > 0) ? mProp.dtoTope : 100;
+  if(!isNaN(dto) && dto > tope){ document.getElementById("inputDescuento").value = tope; }
+  if(!isNaN(dto) && dto >= 0 && dto <= 100){ const dtoOk = Math.min(dto, tope); if(mProp && mProp.dto > 0){ (c.dtoMod = c.dtoMod || {})[modeloActual] = dtoOk / 100; } else c.dto = dtoOk / 100; }
   c.editado = true;
   pintarConfigPanel2();
   if(catActual()) cargarPagina(paginaActual);
@@ -794,7 +799,9 @@ function cambiarConfigPrecio(){
 }
 function pintarConfigPanel2(){ // solo el texto de estado (no toca los campos mientras se escribe)
   const c = CONFIG[PROV_ACTUAL];
-  document.getElementById("cfgEstado").textContent = "Proveedor " + REGISTRO_TARIFAS[PROV_ACTUAL].nombre + " — valores corregidos a mano (solo para esta sesión). Pulsa «Guardar para todos» para que queden fijos.";
+  const mT2 = modeloActual ? getModelo(PROV_ACTUAL, modeloActual) : null;
+  document.getElementById("cfgEstado").textContent = "Proveedor " + REGISTRO_TARIFAS[PROV_ACTUAL].nombre + " — valores corregidos a mano (solo para esta sesión). Pulsa «Guardar para todos» para que queden fijos."
+    + ((mT2 && mT2.dtoTope > 0) ? " Descuento de esta tarifa: solo para este modelo, máximo " + mT2.dtoTope + " %." : "");
   const bb = document.getElementById("cfgBotones"); if(bb) bb.style.display = "flex";
 }
 
@@ -1155,7 +1162,7 @@ function irAPaginaTarifa(g){
 const OPC_ULT = {};   // última elección por proveedor: las líneas nuevas la heredan
 function opcDe(prov){ const r = REGISTRO_TARIFAS[prov]; return r && r.opciones ? r.opciones : null; }
 function tirDe(prov, n){ const o = opcDe(prov); return o && n ? (o.tiradores || []).find(function(t){ return t.n === n; }) : null; }
-function setLista(o, s){ let r = []; ((o.sets || {})[s] || []).forEach(function(g){ if(g.grupo) r = r.concat(g.items); else r.push(g); }); return r; }
+function setLista(o, s){ let r = []; (Array.isArray(s) ? s : ((o.sets || {})[s] || [])).forEach(function(g){ if(g.grupo) r = r.concat(g.items); else r.push(g); }); return r; }
 function heredaGen(en, u){
   ((en.item && en.item.oc) || []).forEach(function(c){ const v = u[c[0]]; if(v !== undefined && (v === "" || setLista(opcDe(en.prov), c[2]).indexOf(v) >= 0)) en[c[0]] = v; });
 }
@@ -1243,7 +1250,7 @@ function opcHtml(en, uid){
     let g = '';
     fj.forEach(function(f){ g += '<div class="opc-fijo">🔒 ' + esc(f[0]) + ': <b>' + esc(f[1]) + '</b></div>'; });
     g += '<div class="opc-linea">';
-    oc.forEach(function(c){ g += '<label>' + esc(c[1]) + sel(c[0], o.sets[c[2]] || [], "— sin elegir —") + '</label>'; });
+    oc.forEach(function(c){ g += '<label>' + esc(c[1]) + sel(c[0], (Array.isArray(c[2]) ? c[2] : (o.sets[c[2]] || [])), "— sin elegir —") + '</label>'; });
     g += '</div>';
     if(oc.length) g += '<span class="opc-todos" onclick="aplicarOpcATodos(\'' + uid + '\')">Usar estas opciones en todas las líneas de este proveedor</span>';
     if((REGISTRO_TARIFAS[en.prov] || {}).guia) g += '<br><span class="guia-lnk" onclick="abrirGuia(guiaTabDe(\'' + en.prov + '\',\'' + en.modelo + '\'))">' + (en.prov === '827' ? '🎨 Ver acabados y cristales' : ((en.prov === '907' || en.prov === '818') ? '🎨 Ver colores y tiradores' : '🎨 Ver acabados, patas y tiradores')) + '</span>';
