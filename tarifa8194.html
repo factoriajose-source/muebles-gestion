@@ -1659,15 +1659,19 @@ async function ghSubir(){
       ficheros.push({ruta: ruta, e: e});
     });
     if(!ficheros.length) throw new Error("El ZIP no trae archivos.");
-    if(!man.proveedor || !man.registro || !man.registro.linea) throw new Error("modelo.json incompleto (falta proveedor o registro.linea).");
+    if(!man.proveedor) throw new Error("modelo.json incompleto (falta proveedor).");
+    const conRegistro = !!(man.registro && man.registro.linea);
     if(!confirm("Vas a subir a GitHub:\n\nModelo: " + (man.nombre || "?") + "\nProveedor: " + man.proveedor + "\nArchivos: " + ficheros.length + "\n\n¿Seguir?")) { ghLog("Cancelado.", true); return; }
     if(!(await pedirClaveValores("SUBIR el modelo " + (man.nombre || "") + " a GitHub"))) { ghLog("Cancelado (clave).", true); return; }
     const repo = await ghApi("/repos/" + GH_REPO); const rama = repo.default_branch;
     ghLog("Rama: " + rama);
     const ref = await ghApi("/repos/" + GH_REPO + "/git/ref/heads/" + rama);
     const commitBase = await ghApi("/repos/" + GH_REPO + "/git/commits/" + ref.object.sha);
-    const reg = await ghApi("/repos/" + GH_REPO + "/contents/registro_tarifas.js?ref=" + rama);
-    const regNuevo = ghInsertarEnRegistro(ghDecodeUtf8(reg.content), String(man.proveedor), man.registro.antes_de || "", man.registro.linea);
+    let regNuevo = null;
+    if(conRegistro){
+      const reg = await ghApi("/repos/" + GH_REPO + "/contents/registro_tarifas.js?ref=" + rama);
+      regNuevo = ghInsertarEnRegistro(ghDecodeUtf8(reg.content), String(man.proveedor), man.registro.antes_de || "", man.registro.linea);
+    } else { ghLog("Este ZIP no añade modelos nuevos: solo reemplaza archivos del catálogo."); }
     const arbol = [];
     for(let i = 0; i < ficheros.length; i++){
       const buf = await ficheros[i].e.async("arraybuffer");
@@ -1675,8 +1679,10 @@ async function ghSubir(){
       arbol.push({path: ficheros[i].ruta, mode: "100644", type: "blob", sha: b.sha});
       ghLog("Subido " + (i + 1) + "/" + ficheros.length + ": " + ficheros[i].ruta);
     }
-    const bReg = await ghApi("/repos/" + GH_REPO + "/git/blobs", {method: "POST", body: {content: ghB64(new TextEncoder().encode(regNuevo)), encoding: "base64"}});
-    arbol.push({path: "registro_tarifas.js", mode: "100644", type: "blob", sha: bReg.sha});
+    if(regNuevo !== null){
+      const bReg = await ghApi("/repos/" + GH_REPO + "/git/blobs", {method: "POST", body: {content: ghB64(new TextEncoder().encode(regNuevo)), encoding: "base64"}});
+      arbol.push({path: "registro_tarifas.js", mode: "100644", type: "blob", sha: bReg.sha});
+    }
     const tr = await ghApi("/repos/" + GH_REPO + "/git/trees", {method: "POST", body: {base_tree: commitBase.tree.sha, tree: arbol}});
     const cm = await ghApi("/repos/" + GH_REPO + "/git/commits", {method: "POST", body: {message: man.mensaje || ("Modelo nuevo " + (man.nombre || "") + " (proveedor " + man.proveedor + ")"), tree: tr.sha, parents: [ref.object.sha]}});
     await ghApi("/repos/" + GH_REPO + "/git/refs/heads/" + rama, {method: "PATCH", body: {sha: cm.sha}});
