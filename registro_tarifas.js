@@ -488,6 +488,7 @@ const REGISTRO_TARIFAS = {
     precioPunto: 1.00, dtoMax: 0,
     opciones: {"sets": {"PK_ACAB": ["Blanco", "Cerezo", "Natural"]}},
     modelos: [
+      {cod:"TG26", nombre:"TARIFA GENERAL 2026 (PVP fábrica)", script:"tarifas_918/catalogo_918_tg26.js", variable:"CATALOGO_918_TG26", carpeta:"tarifas_918/img", color:"#1b4f8a", precioPunto:1.00, dto:45, dtoTope:55},
       {cod:"VERSALLES", nombre:"VERSALLES V2", script:"tarifas_918/catalogo_918_versalles.js", variable:"CATALOGO_918_VERSALLES", carpeta:"tarifas_918/img", color:"#2f6fb0", precioPunto:1.00, dto:0},
       {cod:"NIZA", nombre:"NIZA V2", script:"tarifas_918/catalogo_918_niza.js", variable:"CATALOGO_918_NIZA", carpeta:"tarifas_918/img", color:"#2f6fb0", precioPunto:1.00, dto:0},
       {cod:"MONACO", nombre:"MÓNACO", script:"tarifas_918/catalogo_918_monaco.js", variable:"CATALOGO_918_MONACO", carpeta:"tarifas_918/img", color:"#2f6fb0", precioPunto:1.00, dto:0},
