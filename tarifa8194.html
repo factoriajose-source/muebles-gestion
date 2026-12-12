@@ -1281,7 +1281,7 @@ function anadirAlCarrito(item, modelo, prov){
   const uid = prov + "_" + modelo + "_" + item.id;
   if(!carrito[uid]){
     const m = getModelo(prov, modelo);
-    const eraPrimero = !Object.keys(carrito).some(function(k){ const e = carrito[k]; return e.prov === prov && e.modelo === modelo && !e.caract; });
+    const eraPrimero = !Object.keys(carrito).some(function(k){ const e = carrito[k]; return e.prov === prov && e.modelo === modelo && !e.caract && (!item.cfk || (e.item && e.item.cfk === item.cfk)); });
     carrito[uid] = {
       item: item, cantidad: 0, modelo: modelo, prov: prov,
       descripcion: descripcionItem(item, prov, modelo),
@@ -1291,12 +1291,13 @@ function anadirAlCarrito(item, modelo, prov){
     if(opcDe(prov) && OPC_ULT[prov]){ const u = OPC_ULT[prov]; if(opcDe(prov).sets) heredaGen(carrito[uid], u); else ["tir","tirN","tirA","ct","cb","cc","tap"].forEach(function(c){ if(u[c] !== undefined) carrito[uid][c] = u[c]; }); aplicarOpc(carrito[uid]); }
     // Características técnicas del modelo: UNA sola línea por modelo (aunque se pulse otra vez el mismo modelo)
     const cat = CATALOGOS[prov + "|" + modelo];
-    const cu = "CARACT_" + prov + "_" + modelo;
-    if(eraPrimero && cat && cat.caracteristicas && !carrito[cu]){
+    const cu = "CARACT_" + prov + "_" + modelo + (item.cfk ? "_" + item.cfk : "");
+    const txtCar = item.cfk ? ((cat && cat.fichas) || {})[item.cfk] : (cat && cat.caracteristicas);
+    if(eraPrimero && txtCar && !carrito[cu]){
       carrito[cu] = {
         item: { seccion: "Características técnicas", etiqueta: "Características técnicas", puntos: null },
-        cantidad: 1, modelo: modelo, prov: prov, caract: true,
-        descripcion: "Características técnicas: " + cat.caracteristicas,
+        cantidad: 1, modelo: modelo, prov: prov, caract: true, cfk: item.cfk || "",
+        descripcion: "Características técnicas" + (item.cfk ? " (" + String(item.etiqueta || "").split(" · ")[0] + ")" : "") + ": " + txtCar,
         color: m ? m.color : "#555"
       };
     }
@@ -1308,7 +1309,7 @@ function anadirAlCarrito(item, modelo, prov){
 function limpiarCaracts(){
   Object.keys(carrito).forEach(function(k){
     const e = carrito[k]; if(!e.caract) return;
-    const hay = Object.keys(carrito).some(function(j){ const x = carrito[j]; return !x.caract && x.prov === e.prov && x.modelo === e.modelo; });
+    const hay = Object.keys(carrito).some(function(j){ const x = carrito[j]; return !x.caract && x.prov === e.prov && x.modelo === e.modelo && (!e.cfk || (x.item && x.item.cfk === e.cfk)); });
     if(!hay) delete carrito[k];
   });
 }
