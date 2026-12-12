@@ -760,13 +760,13 @@ const REGISTRO_TARIFAS = {
     ]
   },
   "689": {
-    nombre: "689-Salón modular",
+    nombre: "689-Guzman",
     /* Salón modular · tarifa por PUNTOS: valor punto 3.22 · dto. máx. vendedores 25 %. */
     precioPunto: 3.22, dtoMax: 25,
     catalogoPdf: "https://factoriajose-source.github.io/catalogos-factoria/catalogos/Salones/catalogo_salon_modular.pdf",
     opciones: {"sets": {}},
     modelos: [
-      {cod:"SALON", nombre:"Salón modular (módulos, aparadores, complementos y mesas)", script:"tarifas_689/catalogo_689_salon.js", variable:"CATALOGO_689_SALON", carpeta:"tarifas_689/img", color:"#6b4f3a", precioPunto:3.22, dto:25}
+      {cod:"SALON", nombre:"Aris-Salones", script:"tarifas_689/catalogo_689_salon.js", variable:"CATALOGO_689_SALON", carpeta:"tarifas_689/img", color:"#6b4f3a", precioPunto:3.22, dto:25}
     ]
   },
   "8175": {
