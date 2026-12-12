@@ -381,6 +381,7 @@ const REGISTRO_TARIFAS = {
       {cod:"ATENEA-PLUS", nombre:"6028-ATENEA-PLUS", script:"tarifas_6028/catalogo_6028_atenea_plus.js", variable:"CATALOGO_6028_ATENEA_PLUS", carpeta:"tarifas_6028/img", color:"#c2185b"},
       {cod:"BETH", nombre:"6028-BETH", script:"tarifas_6028/catalogo_6028_beth.js", variable:"CATALOGO_6028_BETH", carpeta:"tarifas_6028/img", color:"#c2185b"},
       {cod:"CRONOS-PLUS", nombre:"6028-CRONOS-PLUS", script:"tarifas_6028/catalogo_6028_cronos_plus.js", variable:"CATALOGO_6028_CRONOS_PLUS", carpeta:"tarifas_6028/img", color:"#c2185b"},
+      {cod:"ELITE", nombre:"6028-ELITE (provisional)", script:"tarifas_6028/catalogo_6028_elite.js", variable:"CATALOGO_6028_ELITE", carpeta:"tarifas_6028/img", color:"#c2185b"},
       {cod:"EOS-PLUS", nombre:"6028-EOS-PLUS", script:"tarifas_6028/catalogo_6028_eos_plus.js", variable:"CATALOGO_6028_EOS_PLUS", carpeta:"tarifas_6028/img", color:"#c2185b"},
       {cod:"FRESTH", nombre:"6028-FRESTH", script:"tarifas_6028/catalogo_6028_fresth.js", variable:"CATALOGO_6028_FRESTH", carpeta:"tarifas_6028/img", color:"#c2185b"},
       {cod:"GEORGINA", nombre:"6028-GEORGINA", script:"tarifas_6028/catalogo_6028_georgina.js", variable:"CATALOGO_6028_GEORGINA", carpeta:"tarifas_6028/img", color:"#c2185b"},
