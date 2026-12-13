@@ -778,7 +778,8 @@ const REGISTRO_TARIFAS = {
     catalogoPdf: "https://factoriajose-source.github.io/catalogos-factoria/catalogos/Salones/catalogo_duo.pdf",
     opciones: {"sets": {}},
     modelos: [
-      {cod:"DUO", nombre:"Duo-Salon", script:"tarifas_330/catalogo_330_duo.js", variable:"CATALOGO_330_DUO", carpeta:"tarifas_330/img", color:"#8a6d4b", precioPunto:1.43, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/Salones/catalogo_duo.pdf"}
+      {cod:"DUO", nombre:"Duo-Salon", script:"tarifas_330/catalogo_330_duo.js", variable:"CATALOGO_330_DUO", carpeta:"tarifas_330/img", color:"#8a6d4b", precioPunto:1.43, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/Salones/catalogo_duo.pdf"},
+      {cod:"TRAY", nombre:"Tray-Salones", script:"tarifas_330/catalogo_330_tray.js", variable:"CATALOGO_330_TRAY", carpeta:"tarifas_330/img", color:"#5c7a6b", precioPunto:1.26, dto:30, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/Salones/catalogo_tray.pdf"}
     ]
   },
   "8175": {
