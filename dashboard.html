@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- dashboard.html — Cuadro de Mando General — v1.1 — 14/11/2026 — CORREGIDO: lo de hoy siempre sale (al abrir se vuelven a leer los ultimos 14 dias), el gráfico de repartidores muestra TODOS (antes solo 8) con los repartos de hoy, y se juntan nombres repetidos (ALFREDO). Nuevos botones Actualizar / Recargar año entero. -->
+<!-- dashboard.html — Cuadro de Mando General — v1.2 — 14/12/2026 — CORREGIDO: lo de hoy siempre sale (al abrir se vuelven a leer los ultimos 14 dias), el gráfico de repartidores muestra TODOS (antes solo 8) con los repartos de hoy, y se juntan nombres repetidos (ALFREDO). Nuevos botones Actualizar / Recargar año entero. -->
 <!-- v1.0 — 14/11/2026 — primera versión -->
 <html lang="es">
 <head>
@@ -186,7 +186,7 @@ footer{font-size:12px;color:var(--tinta3);text-align:left;padding:0 18px 20px;ma
     <div class="card" id="personal"></div>
   </div>
 </main>
-<footer>Cuadro de Mando General · v1.1 — 14/11/2026</footer>
+<footer>Cuadro de Mando General · v1.2 — 14/12/2026</footer>
 <div id="tip"></div>
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -280,7 +280,7 @@ function leerTramo(a,desde,completo){
   }
   var tareas=[
     seguro("P",db.collection("presupuestos").where("fecha",">=",desde).where("fecha","<=",fin).get(),function(d){
-      p.P.push([String(d.fecha||"").slice(0,10),String(d.vendedor||"").trim()||"Sin vendedor",tiendaCod(d.tienda),String(d.estado||"pendiente").toLowerCase(),totalPresupuesto(d)]);
+      p.P.push([String(d.fecha||"").slice(0,10),String(d.vendedor||"").trim()||"Sin vendedor",tiendaCod(d.tienda),String(d.estado||"pendiente").toLowerCase().replace("aceptado","pedido"),totalPresupuesto(d)]);
     }),
     seguro("V",db.collection("visitas").where("fecha",">=",desde).where("fecha","<=",fin).get(),function(d){
       var por={};["m","t"].forEach(function(k){var o=d[k]||{};Object.keys(o).forEach(function(v){por[v]=(por[v]||0)+(Number(o[v])||0);});});

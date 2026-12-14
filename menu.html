@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- v4.6 — 14/12/2026 — Presupuestos: un solo boton "Aceptar Presupuesto" (se pone verde "✔ Aceptado" al pulsarlo). Desaparece el estado separado "Aceptado": internamente se guarda como "pedido" y los antiguos "aceptado" se tratan igual. -->
 <!-- v4.5 — 14/12/2026 — PDF de presupuestos ACEPTADOS/PEDIDO: se quita el mensaje de 'mas baratos', los datos bancarios van justo despues del pedido y la 2a pagina son las Condiciones generales de compra (condiciones_compra.png). Presupuestos sin aceptar: igual que antes. -->
 <!-- v4.4 — 01/12/2026 — PEDIR: el boton "PDF + Escribir" abre la hoja de ESE proveedor para guardarla como PDF y a continuacion abre el correo (el PDF se arrastra al correo). -->
 <!-- v4.3 — 01/12/2026 — PEDIR: los checks de las fabricas ya se ven y se marcan al elegir proveedor; la Referencia de Pedido lleva el nombre completo del cliente. -->
@@ -314,7 +315,7 @@ tr:last-child td{border-bottom:none}
     </div>
 
   </div>
-  <div style="position:fixed;bottom:10px;left:12px;font-size:11px;color:#888;font-family:monospace;pointer-events:none;font-weight:700">v4.5 — 14/12/2026</div>
+  <div style="position:fixed;bottom:10px;left:12px;font-size:11px;color:#888;font-family:monospace;pointer-events:none;font-weight:700">v4.6 — 14/12/2026</div>
   <!-- BOTÓN FLOTANTE FICHAJE en pantalla de selección -->
   <button onclick="window._abrirFichajeRapido&&window._abrirFichajeRapido()" style="position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:#1a6b2a;color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 16px rgba(26,107,42,.4);z-index:500;display:flex;align-items:center;justify-content:center;touch-action:manipulation" title="Fichar">⏱️</button>
 </div>
@@ -494,9 +495,8 @@ tr:last-child td{border-bottom:none}
         <select id="fil-estado" style="padding:8px 10px;border:1px solid #ccc;border-radius:8px;font-size:13px;background:#fff;-webkit-appearance:none">
           <option value="all">Todos los estados</option>
           <option value="pendiente">Pendiente</option>
-          <option value="aceptado">Aceptado</option>
+          <option value="pedido">Aceptado</option>
           <option value="rechazado">Rechazado</option>
-          <option value="pedido">Pedido</option>
         </select>
         <select id="fil-tienda" style="padding:8px 10px;border:1px solid #ccc;border-radius:8px;font-size:13px;background:#fff;-webkit-appearance:none">
           <option value="all">Todas las tiendas</option>
@@ -815,13 +815,15 @@ function fechaMasDias(iso, n) {
 function fechaHaceDias(n) { return fechaMasDias(today(), -n); }
 function cacheFresca(ts) { return (Date.now() - ts) < CACHE_MIN * 60000; }
 
+// v4.6: ya no existe el estado "aceptado": los antiguos se tratan como "pedido" (que ahora se ve como "Aceptado")
+function _estNorm(x) { if (x && x.estado === "aceptado") x.estado = "pedido"; return x; }
 // Presupuestos: desde = "AAAA-MM-DD" (solo de esa fecha en adelante) o "" (todos)
 async function cargarPresupuestos(desde, forzar) {
   const cubre = _presCache.desde !== null && (_presCache.desde === "" || (desde !== "" && _presCache.desde <= desde));
   if (!forzar && cubre && cacheFresca(_presCache.ts)) return;
   const ref = collection(db, "presupuestos");
   const sn = await getDocs(desde ? query(ref, where("fecha", ">=", desde)) : ref);
-  const arr = []; sn.forEach(d => arr.push(d.data()));
+  const arr = []; sn.forEach(d => arr.push(_estNorm(d.data())));
   presupuestos = arr;
   _presCache = { ts: Date.now(), desde: desde };
   if (desde === "") _presTotal = arr.length;
@@ -834,7 +836,7 @@ async function contarPresupuestos() {
     _presTotal = c.data().count;
   } catch(e) {
     const sn = await getDocs(collection(db, "presupuestos"));
-    const arr = []; sn.forEach(d => arr.push(d.data()));
+    const arr = []; sn.forEach(d => arr.push(_estNorm(d.data())));
     presupuestos = arr; _presTotal = arr.length;
     _presCache = { ts: Date.now(), desde: "" };
   }
@@ -1926,8 +1928,8 @@ function renderLista() {
     return;
   }
   if (!list.length) { const c0 = document.getElementById("lista-content"); c0.innerHTML = "<div class='card'><p class='empty'>Sin presupuestos</p></div>"; c0.appendChild(barraListaPresupuestos()); return; }
-  const badges = {pendiente:"badge-pendiente",aceptado:"badge-aceptado",rechazado:"badge-rechazado",pedido:"badge-pedido"};
-  const labels = {pendiente:"Pendiente",aceptado:"Aceptado",rechazado:"Rechazado",pedido:"Pedido"};
+  const badges = {pendiente:"badge-pendiente",aceptado:"badge-aceptado",rechazado:"badge-rechazado",pedido:"badge-aceptado"};
+  const labels = {pendiente:"Pendiente",aceptado:"Aceptado",rechazado:"Rechazado",pedido:"Aceptado"};
   const cont = document.getElementById("lista-content");
   const wrapper = document.createElement("div"); wrapper.className = "card";
   const scrollDiv = document.createElement("div"); scrollDiv.style.overflowX = "auto";
@@ -1947,12 +1949,20 @@ function renderLista() {
     const actTd = tr.querySelector("td:last-child");
     const actDiv = document.createElement("div"); actDiv.style.cssText = "display:flex;gap:4px;flex-wrap:wrap";
     const btnEdit = document.createElement("button"); btnEdit.className = "btn"; btnEdit.style.cssText = "padding:5px 8px;font-size:12px"; btnEdit.textContent = "Editar"; btnEdit.addEventListener("click", () => loadToForm(p.id));
-    const btnAcept = document.createElement("button"); btnAcept.className = "btn btn-success"; btnAcept.style.cssText = "padding:5px 8px;font-size:12px"; btnAcept.textContent = "Aceptar"; btnAcept.addEventListener("click", () => setEstado(p.id,"aceptado"));
-    const btnPedido = document.createElement("button"); btnPedido.className = "btn"; btnPedido.style.cssText = "padding:5px 8px;font-size:12px;color:#185fa5"; btnPedido.textContent = "Pedido"; btnPedido.addEventListener("click", () => setEstado(p.id,"pedido"));
+    const btnAcept = document.createElement("button"); btnAcept.className = "btn btn-success";
+    if (p.estado === "pedido") {
+      btnAcept.style.cssText = "padding:5px 8px;font-size:12px;background:#1a6b2a;color:#fff;border-color:#1a6b2a;font-weight:700";
+      btnAcept.textContent = "\u2714 Aceptado"; btnAcept.title = "Presupuesto aceptado. Pulsa para quitar la aceptacion";
+      btnAcept.addEventListener("click", () => { if (confirm("Este presupuesto esta ACEPTADO.\n\nQuieres quitar la aceptacion y dejarlo en Pendiente?")) setEstado(p.id,"pendiente"); });
+    } else {
+      btnAcept.style.cssText = "padding:5px 8px;font-size:12px";
+      btnAcept.textContent = "Aceptar Presupuesto";
+      btnAcept.addEventListener("click", () => setEstado(p.id,"pedido"));
+    }
     const btnDel = document.createElement("button"); btnDel.className = "btn btn-danger"; btnDel.style.cssText = "padding:5px 8px;font-size:12px"; btnDel.textContent = "Eliminar"; btnDel.addEventListener("click", () => deletePresupuesto(p.id));
     const btnPdf = document.createElement("button"); btnPdf.className = "btn"; btnPdf.style.cssText = "padding:5px 8px;font-size:12px"; btnPdf.textContent = "PDF"; btnPdf.addEventListener("click", () => generatePrint(p));
     const btnPedir = document.createElement("button"); btnPedir.className = "btn"; btnPedir.style.cssText = "padding:5px 8px;font-size:12px;background:#4A2C17;color:#fff;border-color:#4A2C17;font-weight:700"; btnPedir.title = "Generar hoja de pedido a la fabrica (sin precios ni cliente)"; btnPedir.textContent = "PEDIR"; btnPedir.addEventListener("click", () => abrirDialogoPedir(p));
-    [btnEdit,btnAcept,btnPedido,btnDel,btnPdf,btnPedir].forEach(b => actDiv.appendChild(b));
+    [btnEdit,btnAcept,btnDel,btnPdf,btnPedir].forEach(b => actDiv.appendChild(b));
     actTd.appendChild(actDiv); tbody.appendChild(tr);
   });
   table.appendChild(tbody); scrollDiv.appendChild(table); wrapper.appendChild(scrollDiv); cont.innerHTML = ""; cont.appendChild(wrapper);
@@ -2596,7 +2606,7 @@ function pedCerrarDialogo() {
 async function abrirDialogoPedir(p) {
   if (document.getElementById("ped-overlay")) return;
   if (p.estado !== "pedido") {
-    if (!confirm("Este presupuesto NO esta en estado \"Pedido\".\n\nLo normal es confirmarlo antes con el boton Pedido.\n\nAun asi, quieres generar la hoja de pedido a proveedor?")) return;
+    if (!confirm("Este presupuesto NO esta ACEPTADO.\n\nLo normal es aceptarlo antes con el boton Aceptar Presupuesto.\n\nAun asi, quieres generar la hoja de pedido a proveedor?")) return;
   }
 
   const grupos = pedAgrupar(p);

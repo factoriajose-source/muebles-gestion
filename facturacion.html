@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- facturacion v1.5 - 24/08/2026 - el campo Modelo/Referencia ya se graba en las lineas (campo modelo) -->
+<!-- facturacion v1.6 - 14/12/2026 - "A Factura" tambien con presupuestos aceptados desde menu (estado pedido). v1.5 - 24/08/2026 - el campo Modelo/Referencia ya se graba en las lineas (campo modelo) -->
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -685,7 +685,7 @@ function renderT(d){
       r+="<td><div class='ra'>";
       r+="<div class='ib act-edit' title='Editar'>&#x270F;&#xFE0F;</div>";
       r+="<div class='ib act-print' title='Imprimir'>&#x1F5A8;&#xFE0F;</div>";
-      if(SEC==="presupuestos"&&es==="aceptado")r+="<div class='ib act-cvt' title='A factura'>&#x1F9FE;</div>";
+      if(SEC==="presupuestos"&&(es==="aceptado"||es==="pedido"))r+="<div class='ib act-cvt' title='A factura'>&#x1F9FE;</div>";
       if(SEC==="albaranes"&&es==="pendiente")r+="<div class='ib act-entregar' title='Marcar entregado' style='background:#E6F8EE;color:#276749'>&#x2705;</div>";
       r+="<div class='ib act-del' title='Eliminar'>&#x1F5D1;&#xFE0F;</div>";
       r+="</div></td></tr>";
@@ -781,7 +781,7 @@ function abrirF(doc,tie){
   var pfot="<button class='btn bo' id='pcan'>Cancelar</button>";
   if(doc)pfot+="<button class='btn bo' id='pprt'>&#x1F5A8;&#xFE0F; Imprimir</button>";
   pfot+="<button class='btn bo' id='pfab' style='border-color:#5a3a22;color:#5a3a22'>&#x1F3ED; Pedido a fabrica</button>";
-  if(SEC==="presupuestos"&&doc&&doc.estado==="aceptado")pfot+="<button class='btn bo' id='pcvt'>&#x1F9FE; A Factura</button>";
+  if(SEC==="presupuestos"&&doc&&(doc.estado==="aceptado"||doc.estado==="pedido"))pfot+="<button class='btn bo' id='pcvt'>&#x1F9FE; A Factura</button>";
   if(SEC==="facturas"&&doc)pfot+="<button class='btn bo' id='palbaran'>&#x1F69A; Crear Albaran</button>";
   pfot+="<button class='btn bp' id='pguard'>&#x1F4BE; Guardar</button>";
   gi("pfot").innerHTML=pfot;
@@ -1805,7 +1805,7 @@ function cvt(id){
     fac.createdAt=firebase.firestore.FieldValue.serverTimestamp();
     fac.updatedAt=firebase.firestore.FieldValue.serverTimestamp();
     db.collection("facturas").add(fac).then(function(){
-      db.collection("presupuestos").doc(id).update({estado:"aceptado"});
+      db.collection("presupuestos").doc(id).update({estado:"pedido"});
       toast("Factura creada: "+num);cerrar();
     });
   }).catch(function(e){toast("Error: "+e.message);});
@@ -2002,7 +2002,7 @@ function anaRender(){
   var L=anaSubset(anaEstado());anaUltima=L;
   var total=L.length;
   var pedidos=L.filter(function(p){return p.estado==="pedido";}).length;
-  var aceptados=L.filter(function(p){return p.estado==="aceptado";}).length;
+  var aceptados=0;
   var rechaz=L.filter(function(p){return p.estado==="rechazado";}).length;
   var impTotal=L.reduce(function(s,p){return s+p.total;},0);
   var impPedidos=L.filter(function(p){return p.estado==="pedido";}).reduce(function(s,p){return s+p.total;},0);
