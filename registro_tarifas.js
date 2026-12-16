@@ -794,11 +794,11 @@ const REGISTRO_TARIFAS = {
     nombre: "8122-Koala",
     /* Descanso (canapés): tarifa por PUNTOS: valor punto 1.42 · dto. máx. vendedores 25 %. */
     precioPunto: 1.42, dtoMax: 25,
-    catalogoPdf: "https://factoriajose-source.github.io/catalogos-factoria/catalogos/Descanso/catalogo_koala_2027.pdf",
+    catalogoPdf: "https://factoriajose-source.github.io/catalogos-factoria/catalogos/Descanso/KOALA%202027.pdf",
     opciones: {"sets": {}},
     modelos: [
       {cod:"CANAPES", nombre:"Canapés 2027", script:"tarifas_8122/catalogo_8122_canapes.js", variable:"CATALOGO_8122_CANAPES", carpeta:"tarifas_8122/img", color:"#5b4a8a", precioPunto:1.42, dto:25},
-      {cod:"PACK", nombre:"PACK-SUPEROFERTA CANAPE + COLCHON", script:"tarifas_8122/catalogo_8122_pack.js", variable:"CATALOGO_8122_PACK", carpeta:"tarifas_8122/img", color:"#c0392b", precioPunto:1.42, dto:25}
+      {cod:"PACK", nombre:"PACK-SUPEROFERTA CANAPE + COLCHON", script:"tarifas_8122/catalogo_8122_pack.js", variable:"CATALOGO_8122_PACK", carpeta:"tarifas_8122/img", color:"#c0392b", precioPunto:1.42, dto:40, dtoTope:60}
     ]
   }
 };

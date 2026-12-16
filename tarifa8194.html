@@ -381,10 +381,12 @@
 
 <header>
   <h1 class="h1-provs">🧪 Tarifas interactivas
-    <span class="grp-prov"><label for="selProveedor">Proveedor de Muebles:</label>
+    <span class="grp-prov"><label for="selProveedor">MUEBLES:</label>
     <select id="selProveedor" onchange="cambiarProveedor(this.value)" title="Proveedores de muebles"></select></span>
-    <span class="grp-prov"><label for="selProveedor2">Proveedor: Tapicería y Descanso:</label>
-    <select id="selProveedor2" onchange="cambiarProveedor(this.value)" title="Proveedores de tapicería y descanso"></select></span>
+    <span class="grp-prov"><label for="selProveedor2">TAPICERÍA:</label>
+    <select id="selProveedor2" onchange="cambiarProveedor(this.value)" title="Proveedores de tapicería"></select></span>
+    <span class="grp-prov"><label for="selProveedor3">DESCANSO:</label>
+    <select id="selProveedor3" onchange="cambiarProveedor(this.value)" title="Proveedores de descanso"></select></span>
   </h1>
   <p id="subCabecera">Elige proveedor y modelo, y pulsa sobre un precio de la tarifa para añadirlo al presupuesto</p>
 </header>
@@ -679,11 +681,14 @@ function gruposProveedor(){
   const mu = (typeof GRUPO_MUEBLES !== "undefined") ? GRUPO_MUEBLES : ["8194","419","678","818","827","907","1010","1299"];
   return mu.map(String);
 }
+function gruposDescanso(){
+  return (typeof GRUPO_DESCANSO !== "undefined") ? GRUPO_DESCANSO.map(String) : ["772","918","5014","8122","8175"];
+}
 function pintarSelectorProveedor(){
-  const mu = gruposProveedor();
-  const s1 = document.getElementById("selProveedor"), s2 = document.getElementById("selProveedor2");
-  s1.innerHTML = ""; s2.innerHTML = "";
-  [[s1, "— elige proveedor de muebles —"], [s2, "— elige tapicería o descanso —"]].forEach(function(par){
+  const mu = gruposProveedor(), de = gruposDescanso();
+  const s1 = document.getElementById("selProveedor"), s2 = document.getElementById("selProveedor2"), s3 = document.getElementById("selProveedor3");
+  s1.innerHTML = ""; s2.innerHTML = ""; s3.innerHTML = "";
+  [[s1, "— elige proveedor de muebles —"], [s2, "— elige tapicería —"], [s3, "— elige descanso —"]].forEach(function(par){
     const o = document.createElement("option"); o.value = ""; o.textContent = par[1]; par[0].appendChild(o);
   });
   Object.keys(REGISTRO_TARIFAS).sort(function(a, b){
@@ -693,7 +698,7 @@ function pintarSelectorProveedor(){
   }).forEach(function(p){
     const o = document.createElement("option");
     o.value = p; o.textContent = REGISTRO_TARIFAS[p].nombre;
-    if(mu.indexOf(p) < 0) s2.appendChild(o);
+    if(de.indexOf(p) >= 0) s3.appendChild(o); else if(mu.indexOf(p) < 0) s2.appendChild(o);
   });
   mu.forEach(function(p){ // los de muebles, en el orden de la lista (8194 primero)
     if(!REGISTRO_TARIFAS[p]) return;
@@ -703,10 +708,10 @@ function pintarSelectorProveedor(){
   ponerSelectores(PROV_ACTUAL);
 }
 function ponerSelectores(prov){
-  const mu = gruposProveedor().indexOf(String(prov)) >= 0;
-  const s1 = document.getElementById("selProveedor"), s2 = document.getElementById("selProveedor2");
-  s1.value = mu ? prov : ""; s2.value = mu ? "" : prov;
-  s1.classList.toggle("sel-activo", mu); s2.classList.toggle("sel-activo", !mu);
+  const mu = gruposProveedor().indexOf(String(prov)) >= 0, de = gruposDescanso().indexOf(String(prov)) >= 0;
+  const s1 = document.getElementById("selProveedor"), s2 = document.getElementById("selProveedor2"), s3 = document.getElementById("selProveedor3");
+  s1.value = mu ? prov : ""; s3.value = de ? prov : ""; s2.value = (mu || de) ? "" : prov;
+  s1.classList.toggle("sel-activo", mu); s3.classList.toggle("sel-activo", de); s2.classList.toggle("sel-activo", !mu && !de);
 }
 
 function urlCatalogo(){
