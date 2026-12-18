@@ -9,7 +9,7 @@
 /* PROVEEDORES DE MUEBLES: los que se ven en la primera casilla de la cabecera.
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
-const GRUPO_MUEBLES = ["8194", "419", "678", "818", "779", "827", "907", "1010", "1299", "689", "330"];
+const GRUPO_MUEBLES = ["8194", "419", "678", "818", "779", "827", "907", "1010", "1299", "689", "330", "985"];
 
 const REGISTRO_TARIFAS = {
   "8194": {
@@ -800,6 +800,18 @@ const REGISTRO_TARIFAS = {
     modelos: [
       {cod:"CANAPES", nombre:"Canapés 2027", script:"tarifas_8122/catalogo_8122_canapes.js", variable:"CATALOGO_8122_CANAPES", carpeta:"tarifas_8122/img", color:"#5b4a8a", precioPunto:1.42, dto:25},
       {cod:"PACK", nombre:"PACK-SUPEROFERTA CANAPE + COLCHON", script:"tarifas_8122/catalogo_8122_pack.js", variable:"CATALOGO_8122_PACK", carpeta:"tarifas_8122/img", color:"#c0392b", precioPunto:1.42, dto:40, dtoTope:60}
+    ]
+  },
+  "985": {
+    nombre: "985-Celso Tomé",
+    /* Muebles: tarifa por PUNTOS: valor punto 1.65 · dto. máx. vendedores 25 %. */
+    precioPunto: 1.65, dtoMax: 25,
+    opciones: {"sets": {}},
+    modelos: [
+      {cod:"TERRA", nombre:"Salones Terra", script:"tarifas_985/catalogo_985_terra.js", variable:"CATALOGO_985_TERRA", carpeta:"tarifas_985/img", color:"#a8472a", precioPunto:1.65, dto:25},
+      {cod:"MESAS", nombre:"Mesas y sillas melamina", script:"tarifas_985/catalogo_985_mesas.js", variable:"CATALOGO_985_MESAS", carpeta:"tarifas_985/img", color:"#8a6d4b", precioPunto:1.65, dto:25},
+      {cod:"AUXILIAR", nombre:"Mueble auxiliar 3.0", script:"tarifas_985/catalogo_985_auxiliar.js", variable:"CATALOGO_985_AUXILIAR", carpeta:"tarifas_985/img", color:"#7a5c3a", precioPunto:1.65, dto:25},
+      {cod:"ECONOMICOS", nombre:"Armarios y dormitorio económicos", script:"tarifas_985/catalogo_985_economicos.js", variable:"CATALOGO_985_ECONOMICOS", carpeta:"tarifas_985/img", color:"#5a7a3a", precioPunto:1.65, dto:25}
     ]
   }
 };
