@@ -766,7 +766,7 @@ function pintarBotonesModelo(){
     s.onchange = function(){ cambiarModelo(s.value); };
     cont.appendChild(s);
     if(REGISTRO_TARIFAS[PROV_ACTUAL].guia){
-      const bg = document.createElement("button"); bg.className = "btn-guia"; bg.textContent = (opcDe(PROV_ACTUAL) && opcDe(PROV_ACTUAL).sets && PROV_ACTUAL === "827") ? "🎨 Ver acabados y cristales" : "🎨 Ver colores y tiradores";
+      const bg = document.createElement("button"); bg.className = "btn-guia"; bg.textContent = PROV_ACTUAL === "684" ? "🎨 Ver acabados y telas" : (opcDe(PROV_ACTUAL) && opcDe(PROV_ACTUAL).sets && PROV_ACTUAL === "827") ? "🎨 Ver acabados y cristales" : "🎨 Ver colores y tiradores";
       bg.onclick = function(){ abrirGuia(guiaTabDe(PROV_ACTUAL, modeloActual)); }; cont.appendChild(bg);
     }
     return;
@@ -779,7 +779,7 @@ function pintarBotonesModelo(){
     cont.appendChild(b);
   });
   if(REGISTRO_TARIFAS[PROV_ACTUAL].guia){
-    const bg2 = document.createElement("button"); bg2.className = "btn-guia"; bg2.textContent = "🎨 Ver colores";
+    const bg2 = document.createElement("button"); bg2.className = "btn-guia"; bg2.textContent = PROV_ACTUAL === "684" ? "🎨 Ver acabados y telas" : "🎨 Ver colores";
     bg2.onclick = function(){ abrirGuia(guiaTabDe(PROV_ACTUAL, modeloActual)); }; cont.appendChild(bg2);
   }
 }
@@ -1221,7 +1221,7 @@ function aplicarOpc(en){
   if(o.sets){
     const tg = []; let ex = 0;
     ((en.item && en.item.fj) || []).forEach(function(f){ tg.push(f[0] + ": " + f[1]); });   /* opciones FIJAS del modelo (no se pueden cambiar) */
-    ((en.item && en.item.oc) || []).forEach(function(c){ if(en[c[0]]){ tg.push(c[1] + ": " + en[c[0]]); const mm = /\(\+(\d+) pts?\)/.exec(en[c[0]]); if(mm) ex += parseInt(mm[1], 10); } });
+    ((en.item && en.item.oc) || []).forEach(function(c){ if(en[c[0]]){ tg.push(c[1] + ": " + en[c[0]]); const mm = /\(([+\-−])(\d+) pts?\)/.exec(en[c[0]]); if(mm) ex += (mm[1] === "+" ? 1 : -1) * parseInt(mm[2], 10); } });
     en.extraPts = ex;
     const sf = en.opcTxt ? " — " + en.opcTxt : "";
     let bs = en.descripcion || "";
@@ -1303,7 +1303,7 @@ function opcHtml(en, uid){
     oc.forEach(function(c){ g += '<label>' + esc(c[1]) + sel(c[0], (Array.isArray(c[2]) ? c[2] : (o.sets[c[2]] || [])), "— sin elegir —") + '</label>'; });
     g += '</div>';
     if(oc.length) g += '<span class="opc-todos" onclick="aplicarOpcATodos(\'' + uid + '\')">Usar estas opciones en todas las líneas de este proveedor</span>';
-    if((REGISTRO_TARIFAS[en.prov] || {}).guia) g += '<br><span class="guia-lnk" onclick="abrirGuia(guiaTabDe(\'' + en.prov + '\',\'' + en.modelo + '\'))">' + (en.prov === '827' ? '🎨 Ver acabados y cristales' : ((en.prov === '907' || en.prov === '818') ? '🎨 Ver colores y tiradores' : '🎨 Ver acabados, patas y tiradores')) + '</span>';
+    if((REGISTRO_TARIFAS[en.prov] || {}).guia) g += '<br><span class="guia-lnk" onclick="abrirGuia(guiaTabDe(\'' + en.prov + '\',\'' + en.modelo + '\'))">' + (en.prov === '684' ? '🎨 Ver acabados y telas' : en.prov === '827' ? '🎨 Ver acabados y cristales' : ((en.prov === '907' || en.prov === '818') ? '🎨 Ver colores y tiradores' : '🎨 Ver acabados, patas y tiradores')) + '</span>';
     return (oc.length || fj.length) ? g : "";
   }
   const t = tirDe(en.prov, en.tir);
@@ -1476,7 +1476,7 @@ function pintarCarrito(){
     const tagClass = esManual ? "tag-manual" : "";
     const tagTxt = esManual ? "MANUAL" : esc(en.prov + " · " + en.modelo);
     const ocPts = !esManual && REGISTRO_TARIFAS[en.prov] && REGISTRO_TARIFAS[en.prov].ocultaPts;  /* proveedor en € de coste: los puntos SON el coste, el vendedor no los ve */
-    const subInfo = esManual ? "" : ocPts ? '<span>' + (en.item.serie ? esc(txtSerie(en.item)) : '') + '</span>' : '<span>' + (en.item.puntos + (en.extraPts || 0)) + ' pts' + ((en.extraPts || 0) ? ' (incl. ' + en.extraPts + (en.prov === '827' ? ' de opciones)' : ' de tirador)') : '') + (en.item.serie ? ' · ' + esc(txtSerie(en.item)) : '') + '</span>';
+    const subInfo = esManual ? "" : ocPts ? '<span>' + (en.item.serie ? esc(txtSerie(en.item)) : '') + '</span>' : '<span>' + (en.item.puntos + (en.extraPts || 0)) + ' pts' + ((en.extraPts || 0) ? ' (incl. ' + en.extraPts + ((en.prov === '827' || en.prov === '684') ? ' de opciones)' : ' de tirador)') : '') + (en.item.serie ? ' · ' + esc(txtSerie(en.item)) : '') + '</span>';
     const precioCelda = esManual
       ? '<input type="number" class="desc-edit" style="width:56px;text-align:right;border:1px solid #ddd;" value="' + en.precioManual + '" step="1" oninput="editarPrecioManual(\'' + uid + '\', this.value)">€'
       : '<div class="precio" id="subtotal_' + uid + '">' + (precioUnidad(en) * en.cantidad) + ' €</div>';
