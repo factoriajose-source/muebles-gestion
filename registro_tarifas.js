@@ -10,7 +10,7 @@
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
 const GRUPO_MUEBLES = ["8194", "419", "678", "818", "779", "827", "907", "1010", "1299", "689", "330", "985", "9076"];
-const GRUPO_DESCANSO = ["772", "918", "5014", "8122", "8175", "985D", "1032"];
+const GRUPO_DESCANSO = ["772", "918", "5014", "8122", "8175", "985D", "1032", "3069"];
 
 const REGISTRO_TARIFAS = {
   "8194": {
@@ -852,6 +852,14 @@ const REGISTRO_TARIFAS = {
     opciones: {"sets": {}},
     modelos: [
       {cod:"CABECEROS", nombre:"Cabeceros", script:"tarifas_1032/catalogo_1032_cabeceros.js", variable:"CATALOGO_1032_CABECEROS", carpeta:"tarifas_1032/img", color:"#8d6e63", precioPunto:1.53, dto:20}
+    ]
+  },
+  "3069": {
+    nombre: "3069-GoMarco . Cabezales",
+    precioPunto: 1.25, dtoMax: 10,
+    opciones: {"sets": {}},
+    modelos: [
+      {cod:"CABEZALES", nombre:"Cabezales", script:"tarifas_3069/catalogo_3069_cabezales.js", variable:"CATALOGO_3069_CABEZALES", carpeta:"tarifas_3069/img", color:"#5c6b8a", precioPunto:1.25, dto:10}
     ]
   }
 
