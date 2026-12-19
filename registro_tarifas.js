@@ -815,7 +815,10 @@ const REGISTRO_TARIFAS = {
       {cod:"DORMATLAS", nombre:"Dormitorio Atlas 2.0", script:"tarifas_985/catalogo_985_dormatlas.js", variable:"CATALOGO_985_DORMATLAS", carpeta:"tarifas_985/img", color:"#3a7a6a", precioPunto:1.65, dto:25},
       {cod:"AUXILIAR", nombre:"Mueble auxiliar 3.0", script:"tarifas_985/catalogo_985_auxiliar.js", variable:"CATALOGO_985_AUXILIAR", carpeta:"tarifas_985/img", color:"#7a5c3a", precioPunto:1.65, dto:25},
       {cod:"ARMARIOS", nombre:"Armarios múltiples", script:"tarifas_985/catalogo_985_armarios.js", variable:"CATALOGO_985_ARMARIOS", carpeta:"tarifas_985/img", color:"#4a5a6a", precioPunto:1.65, dto:25},
-      {cod:"ECONOMICOS", nombre:"Armarios y dormitorio económicos", script:"tarifas_985/catalogo_985_economicos.js", variable:"CATALOGO_985_ECONOMICOS", carpeta:"tarifas_985/img", color:"#5a7a3a", precioPunto:1.65, dto:25}
+      {cod:"ECONOMICOS", nombre:"Armarios y dormitorio económicos", script:"tarifas_985/catalogo_985_economicos.js", variable:"CATALOGO_985_ECONOMICOS", carpeta:"tarifas_985/img", color:"#5a7a3a", precioPunto:1.65, dto:25},
+      {cod:"SOUL", nombre:"Salones Soul", script:"tarifas_985/catalogo_985_soul.js", variable:"CATALOGO_985_SOUL", carpeta:"tarifas_985/img", color:"#c9805f", precioPunto:1.65, dto:25},
+      {cod:"JAZZSAL", nombre:"Salones Jazz", script:"tarifas_985/catalogo_985_jazzsal.js", variable:"CATALOGO_985_JAZZSAL", carpeta:"tarifas_985/img", color:"#b08070", precioPunto:1.65, dto:25},
+      {cod:"JAZZDORM", nombre:"Dormitorio Jazz", script:"tarifas_985/catalogo_985_jazzdorm.js", variable:"CATALOGO_985_JAZZDORM", carpeta:"tarifas_985/img", color:"#9a6a5a", precioPunto:1.65, dto:25}
     ]
   }
 };
