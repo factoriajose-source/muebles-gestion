@@ -293,6 +293,7 @@ const REGISTRO_TARIFAS = {
       {cod:"NUVONEX", nombre:"Nuovo-Nexus", script:"tarifas_1299/catalogo_1299_nuvonex.js", variable:"CATALOGO_1299_NUVONEX", carpeta:"tarifas_1299/img", color:"#a0705a", guiaTab:12},
       {cod:"LIDERIDX", nombre:"Lider.Go.Juvenil · Índice (pulsa para ir a la página)", script:"tarifas_1299/catalogo_1299_lideridx.js", variable:"CATALOGO_1299_LIDERIDX", carpeta:"tarifas_1299/img", color:"#c0605a", precioPunto:2.57, dto:30, guiaTab:13},
       {cod:"LIDER", nombre:"Lider.Go.Juvenil", script:"tarifas_1299/catalogo_1299_lider.js", variable:"CATALOGO_1299_LIDER", carpeta:"tarifas_1299/img", color:"#c0605a", precioPunto:2.57, dto:30, guiaTab:13},
+      {cod:"BOGAL", nombre:"1299-Auxiliares-Bogal", script:"tarifas_1299/catalogo_1299_bogal.js", variable:"CATALOGO_1299_BOGAL", carpeta:"tarifas_1299/img", color:"#8a6a4a", precioPunto:2.55, dto:25},
       {cod:"GUIA", nombre:"Guía rápida: acabados, patas y tiradores", script:"tarifas_1299/catalogo_1299_guia.js", variable:"CATALOGO_1299_GUIA", carpeta:"tarifas_1299/img", color:"#8a5a2b"}
     ]
   },
