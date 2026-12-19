@@ -10,7 +10,7 @@
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
 const GRUPO_MUEBLES = ["8194", "419", "678", "818", "779", "827", "907", "1010", "1299", "689", "330", "985", "9076"];
-const GRUPO_DESCANSO = ["772", "918", "5014", "8122", "8175", "985D"];
+const GRUPO_DESCANSO = ["772", "918", "5014", "8122", "8175", "985D", "1032"];
 
 const REGISTRO_TARIFAS = {
   "8194": {
@@ -519,8 +519,7 @@ const REGISTRO_TARIFAS = {
       {cod:"CANAPES", nombre:"Canapés y base tapizada", script:"tarifas_5014/catalogo_5014_canapes.js", variable:"CATALOGO_5014_CANAPES", carpeta:"tarifas_5014/img", color:"#b5651d", precioPunto:1.00, dto:10, guiaTab:0},
       {cod:"SOMIERES", nombre:"Somieres, geriatría y patas", script:"tarifas_5014/catalogo_5014_somieres.js", variable:"CATALOGO_5014_SOMIERES", carpeta:"tarifas_5014/img", color:"#8b5e3c", precioPunto:1.00, dto:10},
       {cod:"ALMOHADAS", nombre:"Almohadas, fundas y protectores", script:"tarifas_5014/catalogo_5014_almohadas.js", variable:"CATALOGO_5014_ALMOHADAS", carpeta:"tarifas_5014/img", color:"#c2185b", precioPunto:1.00, dto:10},
-      {cod:"OFERTAS", nombre:"Colchones OFERTAS ESPECIALES (dto. -20%)", script:"tarifas_5014/catalogo_5014_ofertas.js", variable:"CATALOGO_5014_OFERTAS", carpeta:"tarifas_5014/img", color:"#d32f2f", precioPunto:1.00, dto:20, dtoTope:30},
-      {cod:"PACKS", nombre:"PACKS OFERTAS 2026 (netos en euros)", script:"tarifas_5014/catalogo_5014_packs.js", variable:"CATALOGO_5014_PACKS", carpeta:"tarifas_5014/img", color:"#e65100", precioPunto:1.00, dto:0}
+      {cod:"OFERTAS", nombre:"Colchones OFERTAS ESPECIALES (dto. -20%)", script:"tarifas_5014/catalogo_5014_ofertas.js", variable:"CATALOGO_5014_OFERTAS", carpeta:"tarifas_5014/img", color:"#d32f2f", precioPunto:1.00, dto:20, dtoTope:30}
     ]
   },
   "1034": {
@@ -846,5 +845,14 @@ const REGISTRO_TARIFAS = {
       {cod:"HAVANADORM", nombre:"Havana Dormitorios", script:"tarifas_9076/catalogo_9076_havdorm.js", variable:"CATALOGO_9076_HAVDORM", carpeta:"tarifas_9076/img", color:"#7a5a4a", precioPunto:5.54, dto:25},
       {cod:"GLACIAR", nombre:"Glaciar Salones + Dormitorios", script:"tarifas_9076/catalogo_9076_glaciar.js", variable:"CATALOGO_9076_GLACIAR", carpeta:"tarifas_9076/img", color:"#6f7f72", precioPunto:5.54, dto:25}
     ]
+  },
+  "1032": {
+    nombre: "1032-Premier. Cabeceros",
+    precioPunto: 1.53, dtoMax: 20,
+    opciones: {"sets": {}},
+    modelos: [
+      {cod:"CABECEROS", nombre:"Cabeceros", script:"tarifas_1032/catalogo_1032_cabeceros.js", variable:"CATALOGO_1032_CABECEROS", carpeta:"tarifas_1032/img", color:"#8d6e63", precioPunto:1.53, dto:20}
+    ]
   }
+
 };
