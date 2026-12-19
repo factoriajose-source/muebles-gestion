@@ -10,6 +10,7 @@
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
 const GRUPO_MUEBLES = ["8194", "419", "678", "818", "779", "827", "907", "1010", "1299", "689", "330", "985"];
+const GRUPO_DESCANSO = ["772", "918", "5014", "8122", "8175", "985D"];
 
 const REGISTRO_TARIFAS = {
   "8194": {
@@ -819,6 +820,17 @@ const REGISTRO_TARIFAS = {
       {cod:"SOUL", nombre:"Salones Soul", script:"tarifas_985/catalogo_985_soul.js", variable:"CATALOGO_985_SOUL", carpeta:"tarifas_985/img", color:"#c9805f", precioPunto:1.65, dto:25},
       {cod:"JAZZSAL", nombre:"Salones Jazz", script:"tarifas_985/catalogo_985_jazzsal.js", variable:"CATALOGO_985_JAZZSAL", carpeta:"tarifas_985/img", color:"#b08070", precioPunto:1.65, dto:25},
       {cod:"JAZZDORM", nombre:"Dormitorio Jazz", script:"tarifas_985/catalogo_985_jazzdorm.js", variable:"CATALOGO_985_JAZZDORM", carpeta:"tarifas_985/img", color:"#9a6a5a", precioPunto:1.65, dto:25}
+    ]
+  },
+  "985D": {
+    nombre: "985-Celso Tomé · Descanso",
+    /* Descanso (colchones, bases, canapés): tarifa por PUNTOS: valor punto 1.60 · dto. máx. vendedores 10 %. */
+    precioPunto: 1.60, dtoMax: 10,
+    opciones: {"sets": {}},
+    modelos: [
+      {cod:"ATHENAS", nombre:"Athenas (colchones premium)", script:"tarifas_985D/catalogo_985D_athenas.js", variable:"CATALOGO_985D_ATHENAS", carpeta:"tarifas_985D/img", color:"#2f5d8a", precioPunto:1.60, dto:10},
+      {cod:"COLCHONES", nombre:"Colchones Albilax 4.0", script:"tarifas_985D/catalogo_985D_colchones.js", variable:"CATALOGO_985D_COLCHONES", carpeta:"tarifas_985D/img", color:"#3a7a6a", precioPunto:1.60, dto:10},
+      {cod:"BASES", nombre:"Canapés, bases y complementos", script:"tarifas_985D/catalogo_985D_bases.js", variable:"CATALOGO_985D_BASES", carpeta:"tarifas_985D/img", color:"#c0392b", precioPunto:1.60, dto:10}
     ]
   }
 };
