@@ -841,7 +841,8 @@ const REGISTRO_TARIFAS = {
     precioPunto: 5.54, dtoMax: 25,
     opciones: {"sets": {}},
     modelos: [
-      {cod:"HAVANA", nombre:"Havana Salones", script:"tarifas_9076/catalogo_9076_havana.js", variable:"CATALOGO_9076_HAVANA", carpeta:"tarifas_9076/img", color:"#a8472a", precioPunto:5.54, dto:25}
+      {cod:"HAVANA", nombre:"Havana Salones", script:"tarifas_9076/catalogo_9076_havana.js", variable:"CATALOGO_9076_HAVANA", carpeta:"tarifas_9076/img", color:"#a8472a", precioPunto:5.54, dto:25},
+      {cod:"HAVANADORM", nombre:"Havana Dormitorios", script:"tarifas_9076/catalogo_9076_havdorm.js", variable:"CATALOGO_9076_HAVDORM", carpeta:"tarifas_9076/img", color:"#7a5a4a", precioPunto:5.54, dto:25}
     ]
   }
 };
