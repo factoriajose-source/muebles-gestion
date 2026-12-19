@@ -9,7 +9,7 @@
 /* PROVEEDORES DE MUEBLES: los que se ven en la primera casilla de la cabecera.
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
-const GRUPO_MUEBLES = ["8194", "419", "678", "818", "779", "827", "907", "1010", "1299", "689", "330", "985"];
+const GRUPO_MUEBLES = ["8194", "419", "678", "818", "779", "827", "907", "1010", "1299", "689", "330", "985", "9076"];
 const GRUPO_DESCANSO = ["772", "918", "5014", "8122", "8175", "985D"];
 
 const REGISTRO_TARIFAS = {
@@ -833,6 +833,15 @@ const REGISTRO_TARIFAS = {
       {cod:"ATHENAS", nombre:"Athenas (colchones premium)", script:"tarifas_985D/catalogo_985D_athenas.js", variable:"CATALOGO_985D_ATHENAS", carpeta:"tarifas_985D/img", color:"#2f5d8a", precioPunto:1.60, dto:10},
       {cod:"COLCHONES", nombre:"Colchones Albilax 4.0", script:"tarifas_985D/catalogo_985D_colchones.js", variable:"CATALOGO_985D_COLCHONES", carpeta:"tarifas_985D/img", color:"#3a7a6a", precioPunto:1.60, dto:10},
       {cod:"BASES", nombre:"Canapés, bases y complementos", script:"tarifas_985D/catalogo_985D_bases.js", variable:"CATALOGO_985D_BASES", carpeta:"tarifas_985D/img", color:"#c0392b", precioPunto:1.60, dto:10}
+    ]
+  },
+  "9076": {
+    nombre: "9076-Globalpaint",
+    /* Salones y dormitorios Havana: tarifa por PUNTOS: valor punto 5.54 · dto. máx. vendedores 25 %. */
+    precioPunto: 5.54, dtoMax: 25,
+    opciones: {"sets": {}},
+    modelos: [
+      {cod:"HAVANA", nombre:"Havana Salones", script:"tarifas_9076/catalogo_9076_havana.js", variable:"CATALOGO_9076_HAVANA", carpeta:"tarifas_9076/img", color:"#a8472a", precioPunto:5.54, dto:25}
     ]
   }
 };
