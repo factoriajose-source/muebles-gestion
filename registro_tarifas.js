@@ -198,14 +198,14 @@ const REGISTRO_TARIFAS = {
     precioPunto: 0, dtoMax: 0,
     desplegable: true,
     modelos: [
-      {cod:"DUNA", nombre:"DUNA (salones y dormitorios)", script:"tarifas_419/catalogo_419_duna.js", variable:"CATALOGO_419_DUNA", carpeta:"tarifas_419/img", color:"#6d4c41"},
-      {cod:"KRONOS-SALONES", nombre:"KRONOS 5 · SALONES", script:"tarifas_419/catalogo_419_kronos_salones.js", variable:"CATALOGO_419_KRONOS_SALONES", carpeta:"tarifas_419/img", color:"#6d4c41"},
-      {cod:"KRONOS-DORMITORIOS", nombre:"KRONOS 5 · DORMITORIOS", script:"tarifas_419/catalogo_419_kronos_dormitorios.js", variable:"CATALOGO_419_KRONOS_DORMITORIOS", carpeta:"tarifas_419/img", color:"#6d4c41"},
-      {cod:"MESAS", nombre:"MESAS.2 (comedor y centro)", script:"tarifas_419/catalogo_419_mesas.js", variable:"CATALOGO_419_MESAS", carpeta:"tarifas_419/img", color:"#6d4c41"},
-      {cod:"RECIBIDORES", nombre:"RECIBIDORES", script:"tarifas_419/catalogo_419_recibidores.js", variable:"CATALOGO_419_RECIBIDORES", carpeta:"tarifas_419/img", color:"#6d4c41"},
-      {cod:"OTTO-SALONES", nombre:"OTTO · SALONES", script:"tarifas_419/catalogo_419_otto.js", variable:"CATALOGO_419_OTTO", carpeta:"tarifas_419/img", color:"#6d4c41"},
-      {cod:"BLOCK-SALONES", nombre:"BLOCK.2 · SALONES", script:"tarifas_419/catalogo_419_block.js", variable:"CATALOGO_419_BLOCK", carpeta:"tarifas_419/img", color:"#6d4c41"},
-      {cod:"NEO4-SALONES", nombre:"NEO.4 · SALONES", script:"tarifas_419/catalogo_419_neo4.js", variable:"CATALOGO_419_NEO4", carpeta:"tarifas_419/img", color:"#6d4c41"}
+      {cod:"DUNA", nombre:"DUNA (salones y dormitorios)", script:"tarifas_419/catalogo_419_duna.js", variable:"CATALOGO_419_DUNA", carpeta:"tarifas_419/img", color:"#6d4c41", catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/419/Salones%20y%20Dormitorios%20DUNA-2026.pdf"},
+      {cod:"KRONOS-SALONES", nombre:"KRONOS 5 · SALONES", script:"tarifas_419/catalogo_419_kronos_salones.js", variable:"CATALOGO_419_KRONOS_SALONES", carpeta:"tarifas_419/img", color:"#6d4c41", catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/419/Salones%20KRONOS.5%202026.pdf"},
+      {cod:"KRONOS-DORMITORIOS", nombre:"KRONOS 5 · DORMITORIOS", script:"tarifas_419/catalogo_419_kronos_dormitorios.js", variable:"CATALOGO_419_KRONOS_DORMITORIOS", carpeta:"tarifas_419/img", color:"#6d4c41", catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/419/Dormitorios%20KRONOS.5%202026.pdf"},
+      {cod:"MESAS", nombre:"MESAS.2 (comedor y centro)", script:"tarifas_419/catalogo_419_mesas.js", variable:"CATALOGO_419_MESAS", carpeta:"tarifas_419/img", color:"#6d4c41", catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/419/MESAS.2%202026.pdf"},
+      {cod:"RECIBIDORES", nombre:"RECIBIDORES", script:"tarifas_419/catalogo_419_recibidores.js", variable:"CATALOGO_419_RECIBIDORES", carpeta:"tarifas_419/img", color:"#6d4c41", catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/419/Cat%C3%A1logo%20RECIBIDORES%202024.pdf"},
+      {cod:"OTTO-SALONES", nombre:"OTTO · SALONES", script:"tarifas_419/catalogo_419_otto.js", variable:"CATALOGO_419_OTTO", carpeta:"tarifas_419/img", color:"#6d4c41", catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/419/Salones%20OTTO%202024.pdf"},
+      {cod:"BLOCK-SALONES", nombre:"BLOCK.2 · SALONES", script:"tarifas_419/catalogo_419_block.js", variable:"CATALOGO_419_BLOCK", carpeta:"tarifas_419/img", color:"#6d4c41", catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/419/Salones%20BLOCK.2%202024.pdf"},
+      {cod:"NEO4-SALONES", nombre:"NEO.4 · SALONES", script:"tarifas_419/catalogo_419_neo4.js", variable:"CATALOGO_419_NEO4", carpeta:"tarifas_419/img", color:"#6d4c41", catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/419/Cat%C3%A1logo%20Salones%20Neo.4.pdf"}
     ]
   },
   "678": {
