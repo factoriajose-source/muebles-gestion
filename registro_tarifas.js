@@ -17,8 +17,8 @@ const REGISTRO_TARIFAS = {
     nombre: "8194-Famunorte",
     precioPunto: 3.34, dtoMax: 20,
     modelos: [
-      {cod:"NATI", nombre:"NATI", script:"catalogo_nati.js", variable:"CATALOGO_NATI", carpeta:"img8194", color:"#1a6b2a"},
-      {cod:"ALBA", nombre:"ALBA", script:"catalogo_alba.js", variable:"CATALOGO_ALBA", carpeta:"imgALBA", color:"#003580"}
+      {cod:"NATI", nombre:"NATI", script:"catalogo_nati.js", variable:"CATALOGO_NATI", carpeta:"img8194", color:"#1a6b2a", catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/8194/NATI%202.0%20%28DEFINITIVO%29%20%281%29.pdf"},
+      {cod:"ALBA", nombre:"ALBA", script:"catalogo_alba.js", variable:"CATALOGO_ALBA", carpeta:"imgALBA", color:"#003580", catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/8194/MOD-ALBA_FAMUNORTE_ligero.pdf"}
     ]
   },
   "7022": {
