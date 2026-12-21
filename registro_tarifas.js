@@ -10,7 +10,7 @@
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
 const GRUPO_MUEBLES = ["330", "419", "678", "684", "689", "779", "818", "827", "907", "985", "1010", "1299", "8194", "9076"];
-const GRUPO_DESCANSO = ["772", "918", "5014", "8122", "8175", "985D", "1032", "3069", "1299C"];
+const GRUPO_DESCANSO = ["772", "918", "5014", "8119", "8122", "8175", "985D", "1032", "3069", "1299C"];
 
 const REGISTRO_TARIFAS = {
   "8194": {
@@ -811,6 +811,15 @@ const REGISTRO_TARIFAS = {
     opciones: {"sets": {"D8175_CAN_DLX": ["Blanco", "Cambrian", "Ártico"], "D8175_CAN_ECO": ["Blanco", "Cerezo", "Wengué", "Cambrian", "Ártico"], "D8175_CAN_ALTA": ["Blanco", "Cambrian"], "D8175_NIDO": ["Marengo", "Gris perla", "Beige"], "D8175_PWL": ["Gris", "Visón"]}},
     modelos: [
       {cod:"OFERTAS", nombre:"OFERTAS-DESCANSO", script:"tarifas_8175/catalogo_8175_ofertas.js", variable:"CATALOGO_8175_OFERTAS", carpeta:"tarifas_8175/img", color:"#1f3a6b", precioPunto:1.00, dto:30}
+    ]
+  },
+  "8119": {
+    nombre: "8119-Copata",
+    precioPunto: 2.17, dtoMax: 20,
+    /* Telas: botón "Ver telas" (guia). Cada precio (Serie A/B/C) es una zona pulsable; extras (botones forrados, personalizado) son líneas aparte. */
+    guia: [{"t": "Telas · Oreo y Burki", "img": "tarifas_8119/img/c8119_136.jpg"}, {"t": "Telas · Wool y Bambú", "img": "tarifas_8119/img/c8119_137.jpg"}, {"t": "Telas · Jaipur y Elfos", "img": "tarifas_8119/img/c8119_138.jpg"}, {"t": "Telas · Romer y Kubo", "img": "tarifas_8119/img/c8119_139.jpg"}, {"t": "Telas · Listado de tejidos", "img": "tarifas_8119/img/c8119_140.jpg"}],
+    modelos: [
+      {cod:"CABECEROS", nombre:"8119_Copata_Cabeceros", script:"tarifas_8119/catalogo_8119_cabeceros.js", variable:"CATALOGO_8119_CABECEROS", carpeta:"tarifas_8119/img", color:"#7a5c48", precioPunto:2.17, dto:20, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/8119/COPATA_2025_96ppp.pdf"}
     ]
   },
   "8122": {
