@@ -9,7 +9,7 @@
 /* PROVEEDORES DE MUEBLES: los que se ven en la primera casilla de la cabecera.
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
-const GRUPO_MUEBLES = ["330", "419", "678", "684", "689", "779", "818", "827", "907", "985", "1010", "1299", "8194", "9076"];
+const GRUPO_MUEBLES = ["330", "419", "678", "684", "689", "779", "818", "827", "907", "985", "1010", "1299", "2108", "8194", "9076"];
 const GRUPO_DESCANSO = ["772", "918", "5014", "8119", "8122", "8175", "985D", "1032", "3069", "1299C"];
 
 const REGISTRO_TARIFAS = {
@@ -875,6 +875,16 @@ const REGISTRO_TARIFAS = {
     modelos: [
       {cod:"VENICE", nombre:"Tarifa Venice v4 (sofás y chaiselongues)", script:"tarifas_985T/catalogo_985T_venice.js", variable:"CATALOGO_985T_VENICE", carpeta:"tarifas_985T/img", color:"#7a8a62", precioPunto:1.73, dto:25},
       {cod:"DUBLIN", nombre:"Tríptico Dublín (hojas)", script:"tarifas_985T/catalogo_985T_dublin.js", variable:"CATALOGO_985T_DUBLIN", carpeta:"tarifas_985T/img", color:"#b0603f", precioPunto:1.73, dto:25}
+    ]
+  },
+  "2108": {
+    nombre: "2108-Comedores G6",
+    /* Comedores y salones G6: tarifa por PUNTOS: valor punto 7 · dto. máx. vendedores 25 %. Acabado B / Texturado; incrementos de porcelánico y LED como líneas aparte. */
+    precioPunto: 7, dtoMax: 25,
+    opciones: {"sets": {}},
+    guia: [{"t": "Telas · Grupos", "img": "tarifas_2108/img/c2108_07.jpg"}, {"t": "Telas (2)", "img": "tarifas_2108/img/c2108_08.jpg"}, {"t": "Acabados", "img": "tarifas_2108/img/c2108_85.jpg"}],
+    modelos: [
+      {cod:"COMEDORES", nombre:"2108-COMEDORES-G6", script:"tarifas_2108/catalogo_2108_comedores.js", variable:"CATALOGO_2108_COMEDORES", carpeta:"tarifas_2108/img", color:"#8a5a3a", precioPunto:7, dto:25}
     ]
   },
   "9076": {
