@@ -814,12 +814,12 @@ const REGISTRO_TARIFAS = {
     ]
   },
   "8119": {
-    nombre: "8119-Copata",
+    nombre: "8119-Copata-Cabeceros",
     precioPunto: 2.17, dtoMax: 20,
     /* Telas: botón "Ver telas" (guia). Cada precio (Serie A/B/C) es una zona pulsable; extras (botones forrados, personalizado) son líneas aparte. */
     guia: [{"t": "Telas · Oreo y Burki", "img": "tarifas_8119/img/c8119_136.jpg"}, {"t": "Telas · Wool y Bambú", "img": "tarifas_8119/img/c8119_137.jpg"}, {"t": "Telas · Jaipur y Elfos", "img": "tarifas_8119/img/c8119_138.jpg"}, {"t": "Telas · Romer y Kubo", "img": "tarifas_8119/img/c8119_139.jpg"}, {"t": "Telas · Listado de tejidos", "img": "tarifas_8119/img/c8119_140.jpg"}],
     modelos: [
-      {cod:"CABECEROS", nombre:"8119_Copata_Cabeceros", script:"tarifas_8119/catalogo_8119_cabeceros.js", variable:"CATALOGO_8119_CABECEROS", carpeta:"tarifas_8119/img", color:"#7a5c48", precioPunto:2.17, dto:20, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/8119/COPATA_2025_96ppp.pdf"}
+      {cod:"CABECEROS", nombre:"8119_Copata_Cabeceros", script:"tarifas_8119/catalogo_8119_cabeceros.js", variable:"CATALOGO_8119_CABECEROS", carpeta:"tarifas_8119/img", color:"#7a5c48", precioPunto:2.17, dto:20, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/8119/COPATA%202025%2096ppp.pdf"}
     ]
   },
   "8122": {
