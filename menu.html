@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- v4.7 — 21/12/2026 — Condiciones de compra (2a hoja de pedidos aceptados): punto 3 rectificado (condiciones_compra.png nuevo). La direccion de la imagen lleva ?v=20261221 para que los navegadores no usen la copia vieja; al cambiar otra vez las condiciones, cambiar ese numero. -->
 <!-- v4.6 — 14/12/2026 — Presupuestos: un solo boton "Aceptar Presupuesto" (se pone verde "✔ Aceptado" al pulsarlo). Desaparece el estado separado "Aceptado": internamente se guarda como "pedido" y los antiguos "aceptado" se tratan igual. -->
 <!-- v4.5 — 14/12/2026 — PDF de presupuestos ACEPTADOS/PEDIDO: se quita el mensaje de 'mas baratos', los datos bancarios van justo despues del pedido y la 2a pagina son las Condiciones generales de compra (condiciones_compra.png). Presupuestos sin aceptar: igual que antes. -->
 <!-- v4.4 — 01/12/2026 — PEDIR: el boton "PDF + Escribir" abre la hoja de ESE proveedor para guardarla como PDF y a continuacion abre el correo (el PDF se arrastra al correo). -->
@@ -315,7 +316,7 @@ tr:last-child td{border-bottom:none}
     </div>
 
   </div>
-  <div style="position:fixed;bottom:10px;left:12px;font-size:11px;color:#888;font-family:monospace;pointer-events:none;font-weight:700">v4.6 — 14/12/2026</div>
+  <div style="position:fixed;bottom:10px;left:12px;font-size:11px;color:#888;font-family:monospace;pointer-events:none;font-weight:700">v4.7 — 21/12/2026</div>
   <!-- BOTÓN FLOTANTE FICHAJE en pantalla de selección -->
   <button onclick="window._abrirFichajeRapido&&window._abrirFichajeRapido()" style="position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:#1a6b2a;color:#fff;border:none;font-size:24px;cursor:pointer;box-shadow:0 4px 16px rgba(26,107,42,.4);z-index:500;display:flex;align-items:center;justify-content:center;touch-action:manipulation" title="Fichar">⏱️</button>
 </div>
@@ -2446,7 +2447,7 @@ function generatePrint(p) {
   const bancoBlock="<div style='margin-bottom:1rem;padding:14px 16px;background:#f0f7ff;border:1.5px solid #185fa5;border-radius:8px'>"
     +"<div style='font-size:11px;font-weight:700;color:#185fa5;text-transform:uppercase;margin-bottom:8px'>Datos bancarios para transferencias</div>"
     +"<div style='font-size:13px;color:#222;line-height:1.8'><strong>Meres Central de Compras S.L.</strong> - "+p.tienda+"<br><strong>IBAN:</strong> ES40 3059 0098 7938 6101 6628<br><span style='font-size:11px;color:#666'>Indique en el concepto el numero de presupuesto <strong>#"+p.num+"</strong> y su nombre.</span></div></div>";
-  const condicionesPage="<div style='page-break-before:always;text-align:center'><img src='https://factoriajose-source.github.io/muebles-gestion/condiciones_compra.png' alt='Condiciones generales de compra' style='height:1000px;width:auto;max-width:100%'></div>";
+  const condicionesPage="<div style='page-break-before:always;text-align:center'><img src='https://factoriajose-source.github.io/muebles-gestion/condiciones_compra.png?v=20261221' alt='Condiciones generales de compra' style='height:1000px;width:auto;max-width:100%'></div>";
   const legalPage="<div style='page-break-before:always;padding-top:1rem'>"
     +bancoBlock
     +"<div style='padding:10px 14px;background:#f8f8f6;border-left:4px solid "+c+";font-size:10px;color:#666;line-height:1.7;margin-bottom:1.5rem'><strong style='display:block;margin-bottom:6px;color:"+c+";text-transform:uppercase;font-size:10px'>Condiciones generales</strong>"+LEGAL+"</div>"
