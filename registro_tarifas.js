@@ -866,6 +866,17 @@ const REGISTRO_TARIFAS = {
       {cod:"BASES", nombre:"Canapés, bases y complementos", script:"tarifas_985D/catalogo_985D_bases.js", variable:"CATALOGO_985D_BASES", carpeta:"tarifas_985D/img", color:"#c0392b", precioPunto:1.60, dto:10}
     ]
   },
+  "985T": {
+    nombre: "985-Celso Tomé · Tapicería",
+    /* Tapicería: tarifa por PUNTOS: valor punto 1.73 · dto. máx. vendedores 25 %. Cada precio (tela Queens / Brooklyn-Magia-Kongo) es una zona pulsable; extras y complementos son líneas aparte. */
+    precioPunto: 1.73, dtoMax: 25,
+    opciones: {"sets": {}},
+    guia: [{"t": "Telas · Colección Venice", "img": "tarifas_985T/img/c985t_ven_02.jpg"}],
+    modelos: [
+      {cod:"VENICE", nombre:"Tarifa Venice v4 (sofás y chaiselongues)", script:"tarifas_985T/catalogo_985T_venice.js", variable:"CATALOGO_985T_VENICE", carpeta:"tarifas_985T/img", color:"#7a8a62", precioPunto:1.73, dto:25},
+      {cod:"DUBLIN", nombre:"Tríptico Dublín (hojas)", script:"tarifas_985T/catalogo_985T_dublin.js", variable:"CATALOGO_985T_DUBLIN", carpeta:"tarifas_985T/img", color:"#b0603f", precioPunto:1.73, dto:25}
+    ]
+  },
   "9076": {
     nombre: "9076-Globalpaint",
     /* Salones y dormitorios Havana: tarifa por PUNTOS: valor punto 5.54 · dto. máx. vendedores 25 %. */
