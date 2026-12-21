@@ -850,7 +850,8 @@ const REGISTRO_TARIFAS = {
       {cod:"SOUL", nombre:"Salones Soul", script:"tarifas_985/catalogo_985_soul.js", variable:"CATALOGO_985_SOUL", carpeta:"tarifas_985/img", color:"#c9805f", precioPunto:1.65, dto:25},
       {cod:"JAZZSAL", nombre:"Salones Jazz", script:"tarifas_985/catalogo_985_jazzsal.js", variable:"CATALOGO_985_JAZZSAL", carpeta:"tarifas_985/img", color:"#b08070", precioPunto:1.65, dto:25},
       {cod:"JAZZDORM", nombre:"Dormitorio Jazz", script:"tarifas_985/catalogo_985_jazzdorm.js", variable:"CATALOGO_985_JAZZDORM", carpeta:"tarifas_985/img", color:"#9a6a5a", precioPunto:1.65, dto:25},
-      {cod:"DAVILA", nombre:"Madera Serie Dávila", script:"tarifas_985/catalogo_985_davila.js", variable:"CATALOGO_985_DAVILA", carpeta:"tarifas_985/img", color:"#8a5a2b", precioPunto:1.76, dto:25},
+      {cod:"DAVILA", nombre:"Madera Serie Dávila", script:"tarifas_985/catalogo_985_davila.js", variable:"CATALOGO_985_DAVILA", carpeta:"tarifas_985/img", color:"#8a5a2b", precioPunto:1.85, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/985/04Maderas%20D%C3%A1vila%202.0.pdf"},
+      {cod:"ALASKA", nombre:"Madera Serie Alaska", script:"tarifas_985/catalogo_985_alaska.js", variable:"CATALOGO_985_ALASKA", carpeta:"tarifas_985/img", color:"#b58a6a", precioPunto:1.76, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/985/05%20Maderas%20Alaska%20final.pdf"},
       {cod:"CLASICA", nombre:"Madera Clásica Castaño", script:"tarifas_985/catalogo_985_clasica.js", variable:"CATALOGO_985_CLASICA", carpeta:"tarifas_985/img", color:"#6e4a2a", precioPunto:1.76, dto:25}
     ]
   },
