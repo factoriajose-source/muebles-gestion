@@ -881,6 +881,7 @@ const REGISTRO_TARIFAS = {
     nombre: "2108-Comedores G6",
     /* Comedores y salones G6: tarifa por PUNTOS: valor punto 7 · dto. máx. vendedores 25 %. Acabado B / Texturado; incrementos de porcelánico y LED como líneas aparte. */
     precioPunto: 7, dtoMax: 25,
+    catalogoPdf: "https://factoriajose-source.github.io/catalogos-factoria/catalogos/2108/Catalogo_2108_SEYS_comprimido.pdf",
     opciones: {"sets": {}},
     guia: [{"t": "Telas · Grupos", "img": "tarifas_2108/img/c2108_07.jpg"}, {"t": "Telas (2)", "img": "tarifas_2108/img/c2108_08.jpg"}, {"t": "Acabados", "img": "tarifas_2108/img/c2108_85.jpg"}],
     modelos: [
