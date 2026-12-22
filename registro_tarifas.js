@@ -878,14 +878,14 @@ const REGISTRO_TARIFAS = {
     ]
   },
   "2108": {
-    nombre: "2108-Comedores G6",
+    nombre: "2108-Grupo Seys",
     /* Comedores y salones G6: tarifa por PUNTOS: valor punto 7 · dto. máx. vendedores 25 %. Acabado B / Texturado; incrementos de porcelánico y LED como líneas aparte. */
     precioPunto: 7, dtoMax: 25,
-    catalogoPdf: "https://factoriajose-source.github.io/catalogos-factoria/catalogos/2108/Catalogo_2108_SEYS_comprimido.pdf",
     opciones: {"sets": {}},
-    guia: [{"t": "Telas · Grupos", "img": "tarifas_2108/img/c2108_07.jpg"}, {"t": "Telas (2)", "img": "tarifas_2108/img/c2108_08.jpg"}, {"t": "Acabados", "img": "tarifas_2108/img/c2108_85.jpg"}],
+    guia: [{"t": "Telas · Grupos", "img": "tarifas_2108/img/c2108_07.jpg"}, {"t": "Telas (2)", "img": "tarifas_2108/img/c2108_08.jpg"}, {"t": "Acabados", "img": "tarifas_2108/img/c2108_85.jpg"}, {"t": "Dorm. · Acabados y colores", "img": "tarifas_2108/img/d2108_246.jpg"}, {"t": "Dorm. · Tiradores", "img": "tarifas_2108/img/d2108_248.jpg"}],
     modelos: [
-      {cod:"COMEDORES", nombre:"2108-COMEDORES-G6", script:"tarifas_2108/catalogo_2108_comedores.js", variable:"CATALOGO_2108_COMEDORES", carpeta:"tarifas_2108/img", color:"#8a5a3a", precioPunto:7, dto:25}
+      {cod:"COMEDORES", nombre:"2108-COMEDORES-G6", script:"tarifas_2108/catalogo_2108_comedores.js", variable:"CATALOGO_2108_COMEDORES", carpeta:"tarifas_2108/img", color:"#8a5a3a", precioPunto:7, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/2108/Catalogo_2108_SEYS_comprimido.pdf"},
+      {cod:"DORMITORIOS", nombre:"2108-Dormitorios-G6", script:"tarifas_2108/catalogo_2108_dormitorios.js", variable:"CATALOGO_2108_DORMITORIOS", carpeta:"tarifas_2108/img", color:"#5a3a6a", precioPunto:7, dto:25, guiaTab:3, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/2108/Catalogo_2108_Dormitorios_G6_comprimido.pdf"}
     ]
   },
   "9076": {
