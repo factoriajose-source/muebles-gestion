@@ -906,7 +906,12 @@ const REGISTRO_TARIFAS = {
       {cod:"DOR2ARM", nombre:"004-2 TARIFA ARMARIO DOR2", script:"tarifas_508/catalogo_508_dor2arm.js", variable:"CATALOGO_508_DOR2ARM", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
       {cod:"LIS", nombre:"005 TARIFA MODELO DORMITORIO LIS", script:"tarifas_508/catalogo_508_lis.js", variable:"CATALOGO_508_LIS", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
       {cod:"PICOS", nombre:"006 TARIFA DORMITORIO PICOS 2022", script:"tarifas_508/catalogo_508_picos.js", variable:"CATALOGO_508_PICOS", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
-      {cod:"NORDIC", nombre:"007 TARIFA DORMITORIO NORDIC 2025", script:"tarifas_508/catalogo_508_nordic.js", variable:"CATALOGO_508_NORDIC", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"}
+      {cod:"NORDIC", nombre:"007 TARIFA DORMITORIO NORDIC 2025", script:"tarifas_508/catalogo_508_nordic.js", variable:"CATALOGO_508_NORDIC", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
+      {cod:"SALBISEL", nombre:"TARIFA SALÓN BISEL", script:"tarifas_508/catalogo_508_salbisel.js", variable:"CATALOGO_508_SALBISEL", carpeta:"tarifas_508/img", color:"#8a5a3a", precioPunto:387, dto:25, grupo:"sal"},
+      {cod:"SALEVA", nombre:"TARIFA SALÓN LIBRERÍA EVA NUEVO", script:"tarifas_508/catalogo_508_saleva.js", variable:"CATALOGO_508_SALEVA", carpeta:"tarifas_508/img", color:"#8a5a3a", precioPunto:387, dto:25, grupo:"sal"},
+      {cod:"SALLIS", nombre:"001 TARIFA SALÓN LIS", script:"tarifas_508/catalogo_508_sallis.js", variable:"CATALOGO_508_SALLIS", carpeta:"tarifas_508/img", color:"#8a5a3a", precioPunto:387, dto:25, grupo:"sal"},
+      {cod:"SALCRUZ", nombre:"005 TARIFA MODELO CRUZ (SALÓN)", script:"tarifas_508/catalogo_508_salcruz.js", variable:"CATALOGO_508_SALCRUZ", carpeta:"tarifas_508/img", color:"#8a5a3a", precioPunto:387, dto:25, grupo:"sal"},
+      {cod:"LUX", nombre:"C.T. MODELO LUX", script:"tarifas_508/catalogo_508_lux.js", variable:"CATALOGO_508_LUX", carpeta:"tarifas_508/img", color:"#8a5a3a", precioPunto:387, dto:25, grupo:"sal"}
     ]
   },
   "9076": {
