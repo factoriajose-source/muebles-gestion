@@ -9,7 +9,7 @@
 /* PROVEEDORES DE MUEBLES: los que se ven en la primera casilla de la cabecera.
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
-const GRUPO_MUEBLES = ["330", "419", "678", "684", "689", "779", "818", "827", "907", "985", "1010", "1299", "2108", "8194", "9076"];
+const GRUPO_MUEBLES = ["508", "330", "419", "678", "684", "689", "779", "818", "827", "907", "985", "1010", "1299", "2108", "8194", "9076"];
 const GRUPO_DESCANSO = ["772", "918", "5014", "8119", "8122", "8175", "985D", "1032", "3069", "1299C"];
 
 const REGISTRO_TARIFAS = {
@@ -886,6 +886,27 @@ const REGISTRO_TARIFAS = {
     modelos: [
       {cod:"COMEDORES", nombre:"2108-COMEDORES-G6", script:"tarifas_2108/catalogo_2108_comedores.js", variable:"CATALOGO_2108_COMEDORES", carpeta:"tarifas_2108/img", color:"#8a5a3a", precioPunto:7, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/2108/Catalogo_2108_SEYS_comprimido.pdf"},
       {cod:"DORMITORIOS", nombre:"2108-Dormitorios-G6", script:"tarifas_2108/catalogo_2108_dormitorios.js", variable:"CATALOGO_2108_DORMITORIOS", carpeta:"tarifas_2108/img", color:"#5a3a6a", precioPunto:7, dto:25, guiaTab:3, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/2108/Catalogo_2108_Dormitorios_G6_comprimido.pdf"}
+    ]
+  },
+  "508": {
+    nombre: "508-Tablón Arte",
+    /* Tablón Arte (carpintero artesano, Vila de Cruces): tarifa por PUNTOS: valor punto 387 · dto. máx. vendedores 25 %. Cada modelo = un PDF de su tarifa. "Ver catálogo" abre el visor de fotos de la carpeta catalogos/508 (GitHub Pages). */
+    precioPunto: 387, dtoMax: 25,
+    opciones: {"sets": {}},
+    visorFotos: "catalogos/508",
+    guia: [{"t": "Tiradores", "img": "tarifas_508/img/g508_tiradores.jpg"}],
+    gruposModelo: [{"cod": "dorm", "titulo": "Dormitorios y armarios"}, {"cod": "sal", "titulo": "Salones"}, {"cod": "aux", "titulo": "Mesas, sillas, entradas y mesas de centro"}],
+    modelos: [
+      {cod:"BISEL", nombre:"001-2 TARIFA DORMITORIO MOD. BISEL", script:"tarifas_508/catalogo_508_bisel.js", variable:"CATALOGO_508_BISEL", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
+      {cod:"BISELARM", nombre:"001-4 TARIFA ARMARIOS DORMITORIOS BISEL", script:"tarifas_508/catalogo_508_biselarm.js", variable:"CATALOGO_508_BISELARM", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
+      {cod:"CRUZ", nombre:"002 TARIFA DORMITORIO Y ARMARIOS MOD. CRUZ", script:"tarifas_508/catalogo_508_cruz.js", variable:"CATALOGO_508_CRUZ", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
+      {cod:"DOR1", nombre:"003-1 TARIFA DORMITORIO DOR1", script:"tarifas_508/catalogo_508_dor1.js", variable:"CATALOGO_508_DOR1", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
+      {cod:"DOR1ARM", nombre:"003-2 ARMARIO DOR2 DOR1", script:"tarifas_508/catalogo_508_dor1arm.js", variable:"CATALOGO_508_DOR1ARM", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
+      {cod:"DOR2", nombre:"004-1 TARIFA DORMITORIO DOR2 2022", script:"tarifas_508/catalogo_508_dor2.js", variable:"CATALOGO_508_DOR2", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
+      {cod:"DOR2ARM", nombre:"004-2 TARIFA ARMARIO DOR2", script:"tarifas_508/catalogo_508_dor2arm.js", variable:"CATALOGO_508_DOR2ARM", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
+      {cod:"LIS", nombre:"005 TARIFA MODELO DORMITORIO LIS", script:"tarifas_508/catalogo_508_lis.js", variable:"CATALOGO_508_LIS", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
+      {cod:"PICOS", nombre:"006 TARIFA DORMITORIO PICOS 2022", script:"tarifas_508/catalogo_508_picos.js", variable:"CATALOGO_508_PICOS", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
+      {cod:"NORDIC", nombre:"007 TARIFA DORMITORIO NORDIC 2025", script:"tarifas_508/catalogo_508_nordic.js", variable:"CATALOGO_508_NORDIC", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"}
     ]
   },
   "9076": {
