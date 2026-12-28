@@ -398,6 +398,7 @@
   <span id="botonesModelo" class="botones-modelo"></span>
   <button class="btn-gestion" onclick="abrirGestionModelos()" title="Borrar o recuperar modelos (con clave)">⚙️ Gestionar modelos</button>
   <button class="btn-gestion" id="btnCatalogo" style="display:none" onclick="verCatalogo()" title="Abrir el catálogo del proveedor en una pestaña nueva">📖 Ver catálogo</button>
+  <button class="btn-gestion" id="btnCatalogoDirecto" style="display:none;background:#b3261e;color:#fff" onclick="verCatalogoDirecto()" title="Abrir el catálogo PDF completo en otra pestaña">📕 Catalogo PDF-Directo</button>
 </div>
 
 <div class="tabs" id="tabs"></div>
@@ -721,6 +722,7 @@ function urlCatalogo(){
   const m = modeloActual ? getModelo(PROV_ACTUAL, modeloActual) : null;
   return (m && m.catalogoPdf) || pr.catalogoPdf || "";
 }
+function verCatalogoDirecto(){ const pd = REGISTRO_TARIFAS[PROV_ACTUAL]; if(pd && pd.catalogoDirecto) window.open(pd.catalogoDirecto, "_blank"); }
 function verCatalogo(){
   const u = urlCatalogo();
   if(u) window.open(u, "_blank");
@@ -816,6 +818,7 @@ function vfCompleta(){ VF.completa = !VF.completa; vfPintar(); }
 function pintarBotonesModelo(){
   const bc = document.getElementById("btnCatalogo");
   if(bc) bc.style.display = (urlCatalogo() || visorFotosRuta()) ? "" : "none";
+  const bd = document.getElementById("btnCatalogoDirecto"); const pd = REGISTRO_TARIFAS[PROV_ACTUAL]; if(bd) bd.style.display = (pd && pd.catalogoDirecto) ? "" : "none";
   const cont = document.getElementById("botonesModelo");
   cont.innerHTML = "";
   const vis = modelosVisibles(PROV_ACTUAL);
