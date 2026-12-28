@@ -925,9 +925,9 @@ const REGISTRO_TARIFAS = {
     precioPunto: 5.54, dtoMax: 25,
     opciones: {"sets": {}},
     modelos: [
-      {cod:"HAVANA", nombre:"Havana Salones", script:"tarifas_9076/catalogo_9076_havana.js", variable:"CATALOGO_9076_HAVANA", carpeta:"tarifas_9076/img", color:"#a8472a", precioPunto:5.54, dto:25},
-      {cod:"HAVANADORM", nombre:"Havana Dormitorios", script:"tarifas_9076/catalogo_9076_havdorm.js", variable:"CATALOGO_9076_HAVDORM", carpeta:"tarifas_9076/img", color:"#7a5a4a", precioPunto:5.54, dto:25},
-      {cod:"GLACIAR", nombre:"Glaciar Salones + Dormitorios", script:"tarifas_9076/catalogo_9076_glaciar.js", variable:"CATALOGO_9076_GLACIAR", carpeta:"tarifas_9076/img", color:"#6f7f72", precioPunto:5.54, dto:25}
+      {cod:"HAVANA", nombre:"Havana Salones", script:"tarifas_9076/catalogo_9076_havana.js", variable:"CATALOGO_9076_HAVANA", carpeta:"tarifas_9076/img", color:"#a8472a", precioPunto:5.54, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/9076_HABANA/HAVANA_SALONES.pdf"},
+      {cod:"HAVANADORM", nombre:"Havana Dormitorios", script:"tarifas_9076/catalogo_9076_havdorm.js", variable:"CATALOGO_9076_HAVDORM", carpeta:"tarifas_9076/img", color:"#7a5a4a", precioPunto:5.54, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/9076_HABANA/HAVANA%20DORMITORIOS.pdf"},
+      {cod:"GLACIAR", nombre:"Glaciar Salones + Dormitorios", script:"tarifas_9076/catalogo_9076_glaciar.js", variable:"CATALOGO_9076_GLACIAR", carpeta:"tarifas_9076/img", color:"#6f7f72", precioPunto:5.54, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/9076_HABANA/CATALOGO%20GLACIAR%20v2.pdf"}
     ]
   },
   "1032": {
