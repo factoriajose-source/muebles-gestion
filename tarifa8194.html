@@ -736,20 +736,23 @@ function visorFotosRuta(){
 }
 function vfEsc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
 function vfUrl(p){ return VF_WEB + p.split("/").map(encodeURIComponent).join("/"); }
-function vfCargarArbol(cb){
-  // 1 sola consulta a GitHub (no es Firebase), guardada 6 horas en el navegador
-  if(VF.arbol) return cb(VF.arbol);
-  try{ const c = JSON.parse(localStorage.getItem("vf_arbol2")||"null"); if(c && (Date.now()-c.t) < 6*3600*1000){ VF.arbol = c.l; return cb(VF.arbol); } }catch(e){}
-  fetch("https://api.github.com/repos/"+VF_REPO+"/git/trees/main?recursive=1").then(function(r){ return r.json(); }).then(function(j){
+function vfCargarArbol(cb, forzar){
+  // 1 sola consulta a GitHub por proveedor (no es Firebase), guardada 6 horas en el navegador. Solo pide la carpeta del proveedor.
+  const base = VF.base, key = "vf_arbol3_" + base;
+  if(!forzar && VF.arbolBase === base && VF.arbol) return cb(VF.arbol);
+  if(!forzar){ try{ const c = JSON.parse(localStorage.getItem(key)||"null"); if(c && (Date.now()-c.t) < 6*3600*1000){ VF.arbol = c.l; VF.arbolBase = base; return cb(VF.arbol); } }catch(e){} }
+  fetch("https://api.github.com/repos/"+VF_REPO+"/git/trees/main:"+base.split("/").map(encodeURIComponent).join("/")+"?recursive=1&_="+Date.now()).then(function(r){ return r.json(); }).then(function(j){
     if(!j || !j.tree) throw new Error("sin datos");
-    VF.arbol = j.tree.filter(function(x){ return x.type === "blob" && /\.(jpe?g|png|webp|gif|jfif|pdf)$/i.test(x.path); }).map(function(x){ return x.path; });
-    try{ localStorage.setItem("vf_arbol2", JSON.stringify({t:Date.now(), l:VF.arbol})); }catch(e){}
+    VF.arbol = j.tree.filter(function(x){ return x.type === "blob" && /\.(jpe?g|png|webp|gif|jfif|pdf)$/i.test(x.path); }).map(function(x){ return base + "/" + x.path; });
+    VF.arbolBase = base;
+    try{ localStorage.setItem(key, JSON.stringify({t:Date.now(), l:VF.arbol})); }catch(e){}
     cb(VF.arbol);
   }).catch(function(){
-    let o = null; try{ o = JSON.parse(localStorage.getItem("vf_arbol2")||"null"); }catch(e){}
-    if(o){ VF.arbol = o.l; cb(VF.arbol); } else vfMensaje("No he podido leer las carpetas ahora mismo. Prueba otra vez en un minuto.");
+    let o = null; try{ o = JSON.parse(localStorage.getItem(key)||"null"); }catch(e){}
+    if(o){ VF.arbol = o.l; VF.arbolBase = base; cb(VF.arbol); } else vfMensaje("No he podido leer las carpetas ahora mismo. Prueba otra vez en un minuto.");
   });
 }
+function vfActualizar(){ vfMensaje("Actualizando…"); vfCargarArbol(function(){ vfPintar(); }, true); }
 function vfMensaje(t){ const c = document.getElementById("vfCuerpo"); if(c) c.innerHTML = '<div style="color:#fff;padding:40px;text-align:center;font-size:16px">' + vfEsc(t) + '</div>'; }
 function abrirVisorFotos(base){
   VF.base = base.replace(/\/+$/,""); VF.ruta = VF.base; VF.i = -1; VF.completa = false;
@@ -789,7 +792,7 @@ function vfPintar(){
     vfBoton("⬅ Atrás","vfMover(-1)", !enFoto || VF.i <= 0) + vfBoton("Adelante ➡","vfMover(1)", !enFoto || VF.i >= VF.imgs.length-1)
     + vfBoton(VF.completa ? "🔍 Tamaño grande" : "⛶ Página completa","vfCompleta()", !enFoto)
     + vfBoton("⬆ Carpeta anterior","vfSubir()", !arriba) + (enFoto ? vfBoton("▦ Ver todas","VF.i=-1;vfPintar()") : "")
-    + '<span style="flex:1"></span>' + (enFoto ? '<span style="font-size:14px;color:#f3d9c4">'+(VF.i+1)+' / '+VF.imgs.length+'</span>' : '') + vfBoton("✕ Cerrar","cerrarVisorFotos()");
+    + '<span style="flex:1"></span>' + (enFoto ? '<span style="font-size:14px;color:#f3d9c4">'+(VF.i+1)+' / '+VF.imgs.length+'</span>' : '') + vfBoton("🔄","vfActualizar()") + vfBoton("✕ Cerrar","cerrarVisorFotos()");
   const c = document.getElementById("vfCuerpo");
   if(enFoto){
     const p = VF.imgs[VF.i], nom = p.split("/").pop().replace(/\.[^.]+$/,"");
