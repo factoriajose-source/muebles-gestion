@@ -895,7 +895,7 @@ const REGISTRO_TARIFAS = {
     opciones: {"sets": {}},
     visorFotos: "catalogos/508",
     guia: [{"t": "Tiradores", "img": "tarifas_508/img/g508_tiradores.jpg"}],
-    gruposModelo: [{"cod": "dorm", "titulo": "Dormitorios y armarios"}, {"cod": "sal", "titulo": "Salones"}, {"cod": "aux", "titulo": "Mesas, sillas, entradas y mesas de centro"}],
+    gruposModelo: [{"cod": "dorm", "titulo": "Dormitorios y armarios"}, {"cod": "sal", "titulo": "Salones"}, {"cod": "aux", "titulo": "Mesas, sillas, entradas y mesas de centro"}, {"cod": "uc", "titulo": "UNION CAMPUZANO"}],
     modelos: [
       {cod:"BISEL", nombre:"001-2 TARIFA DORMITORIO MOD. BISEL", script:"tarifas_508/catalogo_508_bisel.js", variable:"CATALOGO_508_BISEL", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
       {cod:"BISELARM", nombre:"001-4 TARIFA ARMARIOS DORMITORIOS BISEL", script:"tarifas_508/catalogo_508_biselarm.js", variable:"CATALOGO_508_BISELARM", carpeta:"tarifas_508/img", color:"#7a4f2a", precioPunto:387, dto:25, grupo:"dorm"},
@@ -911,7 +911,12 @@ const REGISTRO_TARIFAS = {
       {cod:"SALEVA", nombre:"TARIFA SALÓN LIBRERÍA EVA NUEVO", script:"tarifas_508/catalogo_508_saleva.js", variable:"CATALOGO_508_SALEVA", carpeta:"tarifas_508/img", color:"#8a5a3a", precioPunto:387, dto:25, grupo:"sal"},
       {cod:"SALLIS", nombre:"001 TARIFA SALÓN LIS", script:"tarifas_508/catalogo_508_sallis.js", variable:"CATALOGO_508_SALLIS", carpeta:"tarifas_508/img", color:"#8a5a3a", precioPunto:387, dto:25, grupo:"sal"},
       {cod:"SALCRUZ", nombre:"005 TARIFA MODELO CRUZ (SALÓN)", script:"tarifas_508/catalogo_508_salcruz.js", variable:"CATALOGO_508_SALCRUZ", carpeta:"tarifas_508/img", color:"#8a5a3a", precioPunto:387, dto:25, grupo:"sal"},
-      {cod:"LUX", nombre:"C.T. MODELO LUX", script:"tarifas_508/catalogo_508_lux.js", variable:"CATALOGO_508_LUX", carpeta:"tarifas_508/img", color:"#8a5a3a", precioPunto:387, dto:25, grupo:"sal"}
+      {cod:"LUX", nombre:"C.T. MODELO LUX", script:"tarifas_508/catalogo_508_lux.js", variable:"CATALOGO_508_LUX", carpeta:"tarifas_508/img", color:"#8a5a3a", precioPunto:387, dto:25, grupo:"sal"},
+      {cod:"UCALM", nombre:"MODELO ALMUDENA/NOA 2026", script:"tarifas_508/catalogo_508_ucalm.js", variable:"CATALOGO_508_UCALM", carpeta:"tarifas_508/img", color:"#3f5a7a", precioPunto:387, dto:25, grupo:"uc"},
+      {cod:"UCCAN", nombre:"MODELO CANDELA 2026", script:"tarifas_508/catalogo_508_uccan.js", variable:"CATALOGO_508_UCCAN", carpeta:"tarifas_508/img", color:"#3f5a7a", precioPunto:387, dto:25, grupo:"uc"},
+      {cod:"UCINE", nombre:"MODELO INÉS 2026", script:"tarifas_508/catalogo_508_ucine.js", variable:"CATALOGO_508_UCINE", carpeta:"tarifas_508/img", color:"#3f5a7a", precioPunto:387, dto:25, grupo:"uc"},
+      {cod:"UCULL", nombre:"MODELO ULLA 2026 (chapa de roble)", script:"tarifas_508/catalogo_508_ucull.js", variable:"CATALOGO_508_UCULL", carpeta:"tarifas_508/img", color:"#3f5a7a", precioPunto:387, dto:25, grupo:"uc"},
+      {cod:"UCVER", nombre:"MODELO VERONA 2026", script:"tarifas_508/catalogo_508_ucver.js", variable:"CATALOGO_508_UCVER", carpeta:"tarifas_508/img", color:"#3f5a7a", precioPunto:387, dto:25, grupo:"uc"}
     ]
   },
   "9076": {
