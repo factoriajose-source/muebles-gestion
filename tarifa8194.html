@@ -739,14 +739,14 @@ function vfUrl(p){ return VF_WEB + p.split("/").map(encodeURIComponent).join("/"
 function vfCargarArbol(cb){
   // 1 sola consulta a GitHub (no es Firebase), guardada 6 horas en el navegador
   if(VF.arbol) return cb(VF.arbol);
-  try{ const c = JSON.parse(localStorage.getItem("vf_arbol")||"null"); if(c && (Date.now()-c.t) < 6*3600*1000){ VF.arbol = c.l; return cb(VF.arbol); } }catch(e){}
+  try{ const c = JSON.parse(localStorage.getItem("vf_arbol2")||"null"); if(c && (Date.now()-c.t) < 6*3600*1000){ VF.arbol = c.l; return cb(VF.arbol); } }catch(e){}
   fetch("https://api.github.com/repos/"+VF_REPO+"/git/trees/main?recursive=1").then(function(r){ return r.json(); }).then(function(j){
     if(!j || !j.tree) throw new Error("sin datos");
-    VF.arbol = j.tree.filter(function(x){ return x.type === "blob" && /\.(jpe?g|png|webp|gif)$/i.test(x.path); }).map(function(x){ return x.path; });
-    try{ localStorage.setItem("vf_arbol", JSON.stringify({t:Date.now(), l:VF.arbol})); }catch(e){}
+    VF.arbol = j.tree.filter(function(x){ return x.type === "blob" && /\.(jpe?g|png|webp|gif|jfif|pdf)$/i.test(x.path); }).map(function(x){ return x.path; });
+    try{ localStorage.setItem("vf_arbol2", JSON.stringify({t:Date.now(), l:VF.arbol})); }catch(e){}
     cb(VF.arbol);
   }).catch(function(){
-    let o = null; try{ o = JSON.parse(localStorage.getItem("vf_arbol")||"null"); }catch(e){}
+    let o = null; try{ o = JSON.parse(localStorage.getItem("vf_arbol2")||"null"); }catch(e){}
     if(o){ VF.arbol = o.l; cb(VF.arbol); } else vfMensaje("No he podido leer las carpetas ahora mismo. Prueba otra vez en un minuto.");
   });
 }
@@ -766,15 +766,15 @@ function abrirVisorFotos(base){
 }
 function cerrarVisorFotos(){ const v = document.getElementById("vfFondo"); if(v) v.style.display = "none"; }
 function vfListar(){
-  const pre = VF.ruta + "/", carp = {}, imgs = [];
+  const pre = VF.ruta + "/", carp = {}, imgs = [], pdfs = [];
   (VF.arbol||[]).forEach(function(p){
     if(p.indexOf(pre) !== 0) return;
     const r = p.slice(pre.length), k = r.indexOf("/");
-    if(k < 0) imgs.push(p); else { const n = r.slice(0,k); carp[n] = (carp[n]||0) + 1; }
+    if(k < 0){ if(/\.pdf$/i.test(p)) pdfs.push(p); else imgs.push(p); } else { const n = r.slice(0,k); carp[n] = (carp[n]||0) + 1; }
   });
   const col = function(a,b){ return a.localeCompare(b,"es",{numeric:true,sensitivity:"base"}); };
-  imgs.sort(col);
-  return {carpetas:Object.keys(carp).sort(col).map(function(n){ return {n:n, c:carp[n]}; }), imgs:imgs};
+  imgs.sort(col); pdfs.sort(col);
+  return {carpetas:Object.keys(carp).sort(col).map(function(n){ return {n:n, c:carp[n]}; }), imgs:imgs, pdfs:pdfs};
 }
 function vfBoton(txt, fn, off){ return '<button onclick="'+fn+'" '+(off?'disabled ':'')+'style="font-size:16px;padding:9px 14px;border:0;border-radius:8px;background:'+(off?'#6b5a4e':'#c0623f')+';color:#fff;font-weight:700;cursor:pointer">'+txt+'</button>'; }
 function vfPintar(){
@@ -799,9 +799,10 @@ function vfPintar(){
   }
   c.style.overflow = "auto";
   let h = '<div style="padding:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">';
+  L.pdfs.forEach(function(p){ const nom = p.split("/").pop().replace(/\.[^.]+$/,""); h += '<div onclick="window.open(\''+vfUrl(p).replace(/'/g,"%27")+'\',\'_blank\')" style="cursor:pointer;background:#fff;border-radius:10px;padding:18px 8px;text-align:center;color:#7a1f10"><div style="font-size:44px">📄</div><div style="font-weight:700;font-size:14px;word-break:break-word">'+vfEsc(nom)+'</div><div style="font-size:12px;opacity:.7">Abrir PDF</div></div>'; });
   L.carpetas.forEach(function(f){ h += '<div onclick="vfIr(\''+vfEsc(VF.ruta+"/"+f.n)+'\')" style="cursor:pointer;background:#3a2d25;border-radius:10px;padding:18px 8px;text-align:center;color:#fff"><div style="font-size:44px">📁</div><div style="font-weight:700;font-size:15px;word-break:break-word">'+vfEsc(f.n)+'</div><div style="font-size:12px;opacity:.7">'+f.c+' fotos</div></div>'; });
   L.imgs.forEach(function(p,k){ const nom = p.split("/").pop().replace(/\.[^.]+$/,""); h += '<div onclick="VF.i='+k+';vfPintar()" style="cursor:pointer;background:#fff;border-radius:10px;overflow:hidden"><div style="height:130px;background:#eee center/cover no-repeat url(\''+vfUrl(p).replace(/'/g,"%27")+'\')"></div><div style="padding:6px;font-size:13px;text-align:center;word-break:break-word">'+vfEsc(nom)+'</div></div>'; });
-  if(!L.carpetas.length && !L.imgs.length) h += '<div style="color:#fff;grid-column:1/-1;text-align:center;padding:40px">No hay fotos en esta carpeta.</div>';
+  if(!L.carpetas.length && !L.imgs.length && !L.pdfs.length) h += '<div style="color:#fff;grid-column:1/-1;text-align:center;padding:40px">No hay fotos en esta carpeta.</div>';
   c.innerHTML = h + '</div>';
 }
 function vfIr(r){ VF.ruta = r; VF.i = -1; vfPintar(); }
