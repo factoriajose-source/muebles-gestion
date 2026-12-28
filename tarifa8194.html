@@ -753,7 +753,7 @@ function vfCargarArbol(cb, forzar){
   });
 }
 function vfActualizar(){ vfMensaje("Actualizando…"); vfCargarArbol(function(){ vfPintar(); }, true); }
-function vfMensaje(t){ const c = document.getElementById("vfCuerpo"); if(c) c.innerHTML = '<div style="color:#fff;padding:40px;text-align:center;font-size:16px">' + vfEsc(t) + '</div>'; }
+function vfMensaje(t){ const c = document.getElementById("vfCuerpo"); if(c) c.innerHTML = '<div style="color:#fff;padding:40px;text-align:center;font-size:16px">' + vfEsc(t) + '<div style="margin-top:24px">' + vfBoton("🔄 Probar otra vez","vfActualizar()") + ' ' + vfBoton("✕ Cerrar","cerrarVisorFotos()") + '</div></div>'; }
 function abrirVisorFotos(base){
   VF.base = base.replace(/\/+$/,""); VF.ruta = VF.base; VF.i = -1; VF.completa = false;
   let v = document.getElementById("vfFondo");
