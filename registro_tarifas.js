@@ -9,7 +9,7 @@
 /* PROVEEDORES DE MUEBLES: los que se ven en la primera casilla de la cabecera.
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
-const GRUPO_MUEBLES = ["508", "330", "419", "678", "684", "689", "779", "818", "827", "907", "985", "1010", "1299", "2108", "8194", "9076"];
+const GRUPO_MUEBLES = ["3085", "508", "330", "419", "678", "684", "689", "779", "818", "827", "907", "985", "1010", "1299", "2108", "8194", "9076"];
 const GRUPO_DESCANSO = ["772", "918", "5014", "8119", "8122", "8175", "985D", "1032", "3069", "1299C"];
 
 const REGISTRO_TARIFAS = {
@@ -888,6 +888,14 @@ const REGISTRO_TARIFAS = {
     modelos: [
       {cod:"COMEDORES", nombre:"2108-COMEDORES-G6", script:"tarifas_2108/catalogo_2108_comedores.js", variable:"CATALOGO_2108_COMEDORES", carpeta:"tarifas_2108/img", color:"#8a5a3a", precioPunto:7, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/2108/Catalogo_2108_SEYS_comprimido.pdf"},
       {cod:"DORMITORIOS", nombre:"2108-Dormitorios-G6", script:"tarifas_2108/catalogo_2108_dormitorios.js", variable:"CATALOGO_2108_DORMITORIOS", carpeta:"tarifas_2108/img", color:"#5a3a6a", precioPunto:7, dto:25, guiaTab:3, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/2108/Catalogo_2108_Dormitorios_G6_comprimido.pdf"}
+    ]
+  },
+  "3085": {
+    nombre: "3085-Stain Mobel",
+    /* Stain Mobel (fábrica de dormitorios): tarifa por PUNTOS: valor punto 2,80 · dto. máx. vendedores 25 %. Cada catálogo = un modelo; "Ver catálogo" abre el PDF del catálogo en otra pestaña. */
+    precioPunto: 2.80, dtoMax: 25,
+    modelos: [
+      {cod:"BOHEME", nombre:"Boheme Dormitorios", script:"tarifas_3085/catalogo_3085_boheme.js", variable:"CATALOGO_3085_BOHEME", carpeta:"tarifas_3085/img", color:"#a8472a", precioPunto:2.80, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/3085/Catalogo%20Boheme%20Dormitorios_3085.pdf"}
     ]
   },
   "508": {
