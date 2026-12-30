@@ -2051,6 +2051,13 @@ async function imprimirCoste(){
           +"<td style='"+td+"text-align:right;font-weight:700'>"+(ct===null?"—":eurES(ct))+"</td>"
           +"<td style='"+td+"text-align:right;color:#555'>"+eurES(venta,0)+"</td></tr>";
       }).join("");
+      let trLinea = "";
+      const tcf = (!man && reg) ? reg.transporteCoste : null;   /* gastos de transporte de fábrica (solo en el coste) */
+      if(tcf && cosPv > 0){
+        const trImp = cosPv < tcf.bajoPedido ? tcf.min : cosPv * tcf.pct / 100;
+        trLinea = "<div style='text-align:right;font-size:11.5px;margin-top:2px'>Gastos de transporte ("+(cosPv < tcf.bajoPedido ? "pedido < "+eurES(tcf.bajoPedido,0)+" €: "+eurES(tcf.min,0)+" € fijos" : eurES(tcf.pct,0)+" % del importe")+"): <b>"+eurES(trImp)+" €</b></div>";
+        cosPv += trImp;
+      }
       cosOp += cosPv; venOp += venPv;
       return "<div style='margin-top:12px;font-size:12px;font-weight:800'>Proveedor "+esc(man?"Líneas manuales":pv)+"</div>"
         +"<div style='font-size:11px;color:#555;margin:2px 0 6px'>"+nota+"</div>"
@@ -2059,7 +2066,8 @@ async function imprimirCoste(){
         +"<th style='"+th+"width:45px'>Cant.</th><th style='"+th+"text-align:right;width:55px'>Pts</th>"
         +"<th style='"+th+"text-align:right;width:75px'>Coste ud.</th><th style='"+th+"text-align:right;width:85px'>Coste total</th>"
         +"<th style='"+th+"text-align:right;width:80px'>Venta (€)</th></tr></thead><tbody>"+filas+"</tbody></table>"
-        +"<div style='text-align:right;font-size:11.5px;margin-top:4px'>Subtotal coste: <b>"+eurES(cosPv)+" €</b></div>";
+        +trLinea
+        +"<div style='text-align:right;font-size:11.5px;margin-top:4px'>Subtotal coste"+(trLinea?" (con transporte)":"")+": <b>"+eurES(cosPv)+" €</b></div>";
     }).join("");
     costeTotal += cosOp; ventaTotal += venOp;
     return "<div style='"+(oi < ops.length-1 ? "page-break-after:always;" : "")+"'>"

@@ -9,7 +9,7 @@
 /* PROVEEDORES DE MUEBLES: los que se ven en la primera casilla de la cabecera.
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
-const GRUPO_MUEBLES = ["3085", "508", "330", "419", "678", "684", "689", "779", "818", "827", "907", "985", "1010", "1299", "2108", "8194", "9076"];
+const GRUPO_MUEBLES = ["8158", "3085", "508", "330", "419", "678", "684", "689", "779", "818", "827", "907", "985", "1010", "1299", "2108", "8194", "9076"];
 const GRUPO_DESCANSO = ["772", "918", "5014", "8119", "8122", "8175", "985D", "1032", "3069", "1299C"];
 
 const REGISTRO_TARIFAS = {
@@ -927,6 +927,16 @@ const REGISTRO_TARIFAS = {
       {cod:"UCINE", nombre:"MODELO INÉS 2026", script:"tarifas_508/catalogo_508_ucine.js", variable:"CATALOGO_508_UCINE", carpeta:"tarifas_508/img", color:"#3f5a7a", precioPunto:387, dto:25, grupo:"uc"},
       {cod:"UCULL", nombre:"MODELO ULLA 2026 (chapa de roble)", script:"tarifas_508/catalogo_508_ucull.js", variable:"CATALOGO_508_UCULL", carpeta:"tarifas_508/img", color:"#3f5a7a", precioPunto:387, dto:25, grupo:"uc"},
       {cod:"UCVER", nombre:"MODELO VERONA 2026", script:"tarifas_508/catalogo_508_ucver.js", variable:"CATALOGO_508_UCVER", carpeta:"tarifas_508/img", color:"#3f5a7a", precioPunto:387, dto:25, grupo:"uc"}
+    ]
+  },
+  "8158": {
+    nombre: "8158-Agora (Forme d'Arredo)",
+    /* Mobiliario de Italia. Tarifa en € PVP con IVA incluido (columna LST de la lista de precios 2027): 1 punto = 1 €. Dto. máx. vendedores 10 %.
+       Coste (solo José Ángel, botón 💰): en Proveedores P.Coste 0,5 y Dto. comercial 20 (= columna 50.20). Transporte de fábrica: 3 % del pedido; pedidos < 1.300 € → 100 €. */
+    precioPunto: 1.00, dtoMax: 10,
+    transporteCoste: {pct: 3, min: 100, bajoPedido: 1300},
+    modelos: [
+      {cod:"CAT2027", nombre:"Catálogo 2027 (índice fotográfico, PVP €)", script:"tarifas_8158/catalogo_8158_cat2027.js", variable:"CATALOGO_8158_CAT2027", carpeta:"tarifas_8158/img", color:"#7a5a3a", precioPunto:1.00, dto:10, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/8158/CATALOGO%20ARORA%202027.pdf"}
     ]
   },
   "9076": {
