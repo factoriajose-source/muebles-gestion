@@ -465,6 +465,7 @@
     <button class="btn btn-primary" onclick="mostrarTexto()">📋 Ver líneas para el presupuesto</button>
     <div class="btn-fila">
       <button class="btn btn-secondary" style="background:#1a1714;color:#fff;" onclick="imprimirPresupuesto()">🖨️ Imprimir</button>
+      <button id="btnCoste" class="btn btn-secondary" style="display:none;background:#1a6b2a;color:#fff;" onclick="imprimirCoste()" title="Solo José Ángel: imprime este presupuesto a precio de coste">💰 Coste</button>
       <button class="btn btn-secondary" onclick="vaciarCarrito()">🗑️ Vaciar</button>
     </div>
     <textarea id="salida" readonly></textarea>
@@ -1953,6 +1954,132 @@ function imprimirPresupuesto(){
   if(PRES_ALCANCE === "activa" && ids.length === 0){ alert("La opción que estás viendo está vacía."); return; }
   TIPO_IMPRESION_ACTUAL = "cliente";
   abrirModalImpresion();
+}
+
+/* ============================================================
+   💰 PRESUPUESTO A PRECIO DE COSTE — SOLO JOSÉ ÁNGEL (uso interno)
+   Punto neto = P.Coste (€/punto) × (1 − Dto. Comercial %), datos de la
+   tabla Proveedores (campos P_COSTE y DC_PCT). Usa la MISMA caché de 4 h
+   que proveedores.html (meres_proveedores_lista): normalmente 0 lecturas.
+   El botón solo aparece con ?usuario=Jose Angel y los costes NUNCA se
+   guardan en la caché que usan los vendedores.
+   ============================================================ */
+function esJoseAngel(){ return /jose\s*angel/i.test(String(new URLSearchParams(window.location.search).get("usuario") || "").replace(/[_+]/g," ")); }
+function cargarCostesProv(){
+  try{
+    const r = localStorage.getItem("meres_proveedores_lista");
+    if(r){ const o = JSON.parse(r); if(o && o.data && Date.now() - o.ts < CACHE_TTL) return Promise.resolve(o.data); }
+  }catch(e){}
+  if(!FIREBASE_AUTH_OK) return Promise.reject(new Error("sin sesión"));
+  return db8194.collection("proveedores").get().then(function(snap){
+    const arr = snap.docs.map(function(d){ return Object.assign({_id: d.id}, d.data()); });
+    try{ localStorage.setItem("meres_proveedores_lista", JSON.stringify({ts: Date.now(), data: arr})); }catch(e){}
+    return arr;
+  });
+}
+document.addEventListener("DOMContentLoaded", function(){ try{ if(esJoseAngel()){ const bc = document.getElementById("btnCoste"); if(bc) bc.style.display = ""; } }catch(e){} });
+function numES(v){ return parseFloat(String(v == null ? "" : v).replace(",", ".").replace("%", "").trim()) || 0; }
+function eurES(v, d){ return Number(v).toLocaleString("es-ES", {minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d}); }
+async function imprimirCoste(){
+  if(!esJoseAngel()){ return; }
+  const ops = opsConArticulos();
+  if(!ops.length){ alert("No hay artículos en la lista todavía."); return; }
+  let lista;
+  try{ lista = await cargarCostesProv(); }
+  catch(e){ alert("No he podido leer los costes de Proveedores. Abre esta página desde el menú (con tu sesión) y prueba otra vez."); return; }
+  /* Un proveedor puede tener VARIAS filas en Proveedores (una por modelo de fábrica, campo "Modelo"), cada una con su P.Coste y su Dto. comercial.
+     Se elige la fila cuyo Modelo coincide con el modelo de la tarifa; si el proveedor solo tiene una fila, se usa esa. */
+  function datosProv(cod, modelo){
+    const c = String(cod).trim(), n = /^\d+$/.test(c) ? parseInt(c, 10) : null;
+    const filas = lista.filter(function(x){ const k = String(x.Codigo || x.codigo || x._id || "").trim(); return k === c || (n !== null && /^\d+$/.test(k) && parseInt(k, 10) === n); });
+    if(!filas.length) return null;
+    let p = null, amb = false;
+    if(filas.length === 1) p = filas[0];
+    else{
+      const m = getModelo(cod, modelo) || {};
+      const claves = [normNom(m.nombre), normNom(modelo)].filter(function(x){ return x; });
+      p = filas.find(function(x){ const f = normNom(x.Modelo); return f && claves.some(function(k){ return f === k || f.indexOf(k) >= 0 || k.indexOf(f) >= 0; }); })
+          || filas.find(function(x){ return !normNom(x.Modelo); }) || null;
+      if(!p){ amb = true; }
+    }
+    if(!p) return {amb: true, nombre: String(cod), pc: 0, dc: 0, neto: 0, modeloFila: ""};
+    const pc = numES(p.P_COSTE), dc = numES(p.DC_PCT);
+    return {nombre: p.Nombre || p.nombre || c, pc: pc, dc: dc, neto: pc * (1 - dc / 100), modeloFila: p.Modelo || "", amb: false};
+  }
+  const th = "background:#7a1f1f;color:white;padding:7px;font-size:10px;text-transform:uppercase;";
+  const td = "padding:6px 8px;border-bottom:1px solid #f0ece6;font-size:11.5px;";
+  let costeTotal = 0, ventaTotal = 0, incompleto = false;
+  const fecha = new Date().toLocaleDateString("es-ES", {day:"2-digit", month:"2-digit", year:"numeric"});
+  const bloques = ops.map(function(op, oi){
+    const ids = Object.keys(op.carrito).filter(function(u){ return !op.carrito[u].caract; });
+    const provs = [];
+    ids.forEach(function(u){ const p = op.carrito[u].prov; if(provs.indexOf(p) < 0) provs.push(p); });
+    let cosOp = 0, venOp = 0;
+    const tablas = provs.map(function(pv){
+      const man = (pv === "MANUAL");
+      const reg = REGISTRO_TARIFAS[pv];
+      const ocul = !man && reg && reg.ocultaPts;
+      const idsPv = ids.filter(function(u){ return op.carrito[u].prov === pv; });
+      const cacheDp = {};
+      function dpDe(en){ if(man) return null; const k = en.modelo; if(!(k in cacheDp)) cacheDp[k] = datosProv(pv, k); return cacheDp[k]; }
+      let nota = "";
+      if(man) nota = "Líneas manuales: no tienen coste conocido (solo se muestra la venta).";
+      else if(ocul) nota = "Proveedor en € de coste: los puntos de la tarifa son ya el coste en €.";
+      else{
+        const mods = []; idsPv.forEach(function(u){ if(mods.indexOf(op.carrito[u].modelo) < 0) mods.push(op.carrito[u].modelo); });
+        nota = mods.map(function(mo){
+          const d = dpDe({modelo: mo});
+          if(!d || d.amb || !(d.pc > 0)){ incompleto = true; return "⚠️ <b>"+esc(mo)+"</b>: "+(d && d.amb ? "el proveedor tiene varias filas en Proveedores y ninguna coincide con este modelo" : "sin P.Coste en Proveedores")+" — no se puede calcular su coste."; }
+          return "<b>"+esc(mo)+"</b>"+(d.modeloFila?" (fila «"+esc(d.modeloFila)+"»)":"")+": P.Coste "+eurES(d.pc,3)+" € − Dto. comercial "+eurES(d.dc,2)+" % = <b>punto neto "+eurES(d.neto,5)+" €</b>";
+        }).join("<br>");
+      }
+      let cosPv = 0, venPv = 0;
+      const filas = idsPv.map(function(u){
+        const en = op.carrito[u];
+        const venta = precioUnidad(en) * en.cantidad;
+        let pts = "—", cu = null;
+        if(!man){
+          const pt = en.item.puntos + (en.extraPts || 0); pts = pt;
+          const dl = dpDe(en); if(ocul) cu = pt; else if(dl && !dl.amb && dl.pc > 0) cu = pt * dl.neto;
+        }
+        const ct = cu === null ? null : cu * en.cantidad;
+        if(ct !== null) cosPv += ct;
+        venPv += venta;
+        return "<tr><td style='"+td+"'>"+(man?"Manual":esc(en.modelo))+"</td><td style='"+td+"'>"+esc(en.descripcion)+"</td>"
+          +"<td style='"+td+"text-align:center'>"+en.cantidad+"</td><td style='"+td+"text-align:right'>"+pts+"</td>"
+          +"<td style='"+td+"text-align:right'>"+(cu===null?"—":eurES(cu))+"</td>"
+          +"<td style='"+td+"text-align:right;font-weight:700'>"+(ct===null?"—":eurES(ct))+"</td>"
+          +"<td style='"+td+"text-align:right;color:#555'>"+eurES(venta,0)+"</td></tr>";
+      }).join("");
+      cosOp += cosPv; venOp += venPv;
+      return "<div style='margin-top:12px;font-size:12px;font-weight:800'>Proveedor "+esc(man?"Líneas manuales":pv)+"</div>"
+        +"<div style='font-size:11px;color:#555;margin:2px 0 6px'>"+nota+"</div>"
+        +"<table style='width:100%;border-collapse:collapse'><thead><tr>"
+        +"<th style='"+th+"text-align:left;width:70px'>Modelo</th><th style='"+th+"text-align:left'>Artículo</th>"
+        +"<th style='"+th+"width:45px'>Cant.</th><th style='"+th+"text-align:right;width:55px'>Pts</th>"
+        +"<th style='"+th+"text-align:right;width:75px'>Coste ud.</th><th style='"+th+"text-align:right;width:85px'>Coste total</th>"
+        +"<th style='"+th+"text-align:right;width:80px'>Venta (€)</th></tr></thead><tbody>"+filas+"</tbody></table>"
+        +"<div style='text-align:right;font-size:11.5px;margin-top:4px'>Subtotal coste: <b>"+eurES(cosPv)+" €</b></div>";
+    }).join("");
+    costeTotal += cosOp; ventaTotal += venOp;
+    return "<div style='"+(oi < ops.length-1 ? "page-break-after:always;" : "")+"'>"
+      +(ops.length > 1 ? "<div style='font-size:15px;font-weight:800;margin-top:14px;border-bottom:2px solid #7a1f1f'>Opción "+(OPS.indexOf(op)+1)+"</div>" : "")
+      +tablas
+      +"<div style='text-align:right;font-size:13px;margin-top:8px'>Coste de esta opción: <b>"+eurES(cosOp)+" €</b></div></div>";
+  }).join("");
+  const margen = ventaTotal - costeTotal;
+  const pagina = "<div style='padding:20px'>"
+    +"<div style='border:3px solid #7a1f1f;color:#7a1f1f;padding:10px 14px;display:flex;justify-content:space-between;align-items:center'>"
+      +"<div style='font-size:20px;font-weight:900'>💰 PRESUPUESTO A PRECIO DE COSTE</div>"
+      +"<div style='font-size:12px;text-align:right'>USO INTERNO — NO ENSEÑAR<br>"+fecha+"</div></div>"
+    +bloques
+    +"<div style='margin-top:18px;border-top:3px solid #1a1714;padding-top:10px;font-size:14px;text-align:right;line-height:1.9'>"
+      +"TOTAL COSTE: <b style='font-size:20px;color:#7a1f1f'>"+eurES(costeTotal)+" €</b><br>"
+      +"Total venta (con el descuento actual): <b>"+eurES(ventaTotal,0)+" €</b><br>"
+      +"Margen sobre venta: <b>"+eurES(margen,0)+" €"+(ventaTotal>0?" ("+eurES(margen/ventaTotal*100,1)+" %)":"")+"</b>"
+      +(incompleto ? "<br><span style='color:#b00020;font-size:12px'>⚠️ Hay proveedores sin coste: el total de coste está incompleto.</span>" : "")
+    +"</div></div>";
+  abrirVentanaImpresion(pagina);
 }
 
 function imprimirPedidoFabrica(){
