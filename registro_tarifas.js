@@ -935,6 +935,7 @@ const REGISTRO_TARIFAS = {
     precioPunto: 3.02, dtoMax: 25,
     modelos: [
       {cod:"MUEBLES", nombre:"VIVE 2026 Muebles", script:"tarifas_883/catalogo_883_muebles.js", variable:"CATALOGO_883_MUEBLES", carpeta:"tarifas_883/img", color:"#6b4e3a", precioPunto:3.02, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/883/VIVE%202026%20MUEBLES.pdf"},
+      {cod:"NOVEDADES", nombre:"VIVE Novedades Oct. 2026", script:"tarifas_883/catalogo_883_novedades.js", variable:"CATALOGO_883_NOVEDADES", carpeta:"tarifas_883/img", color:"#6b4e3a", precioPunto:3.02, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/883/VIVE%20Novedades%2004%202026%20Octubre.pdf"},
       {cod:"MESASYSILLAS", nombre:"VIVE 2026 Mesas y sillas", script:"tarifas_883/catalogo_883_mesasysillas.js", variable:"CATALOGO_883_MESASYSILLAS", carpeta:"tarifas_883/img", color:"#6b4e3a", precioPunto:3.02, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/883/VIVE%202026%20MESAS%20Y%20SILLAS.pdf"}
     ]
   },
