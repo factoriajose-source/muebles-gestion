@@ -934,7 +934,8 @@ const REGISTRO_TARIFAS = {
     /* Muebles auxiliares y decoración VIVE: tarifa por PUNTOS: valor punto 3.02 · dto. máx. vendedores 25 %. */
     precioPunto: 3.02, dtoMax: 25,
     modelos: [
-      {cod:"MUEBLES", nombre:"VIVE 2026 Muebles", script:"tarifas_883/catalogo_883_muebles.js", variable:"CATALOGO_883_MUEBLES", carpeta:"tarifas_883/img", color:"#6b4e3a", precioPunto:3.02, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/883/VIVE%202026%20MUEBLES.pdf"}
+      {cod:"MUEBLES", nombre:"VIVE 2026 Muebles", script:"tarifas_883/catalogo_883_muebles.js", variable:"CATALOGO_883_MUEBLES", carpeta:"tarifas_883/img", color:"#6b4e3a", precioPunto:3.02, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/883/VIVE%202026%20MUEBLES.pdf"},
+      {cod:"MESASYSILLAS", nombre:"VIVE 2026 Mesas y sillas", script:"tarifas_883/catalogo_883_mesasysillas.js", variable:"CATALOGO_883_MESASYSILLAS", carpeta:"tarifas_883/img", color:"#6b4e3a", precioPunto:3.02, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/883/VIVE%202026%20MESAS%20Y%20SILLAS.pdf"}
     ]
   },
   "8158": {
