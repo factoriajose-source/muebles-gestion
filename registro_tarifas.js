@@ -933,6 +933,7 @@ const REGISTRO_TARIFAS = {
     nombre: "883-Industrias Gabar (VIVE)",
     /* Muebles auxiliares y decoración VIVE: tarifa por PUNTOS: valor punto 3.02 · dto. máx. vendedores 25 %. */
     precioPunto: 3.02, dtoMax: 25,
+    aviso: "CONDICIONES 883 GABAR (valen para los 4 catálogos): pedido mínimo 300 € · si el pedido es inferior a 300 €, la fábrica cobra 24 € de portes · no sirven pedidos de menos de 200 € (se retienen hasta completarlos).",
     modelos: [
       {cod:"MUEBLES", nombre:"VIVE 2026 Muebles", script:"tarifas_883/catalogo_883_muebles.js", variable:"CATALOGO_883_MUEBLES", carpeta:"tarifas_883/img", color:"#6b4e3a", precioPunto:3.02, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/883/VIVE%202026%20MUEBLES.pdf"},
       {cod:"NOVEDADES", nombre:"VIVE Novedades Oct. 2026", script:"tarifas_883/catalogo_883_novedades.js", variable:"CATALOGO_883_NOVEDADES", carpeta:"tarifas_883/img", color:"#6b4e3a", precioPunto:3.02, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/883/VIVE%20Novedades%2004%202026%20Octubre.pdf"},
