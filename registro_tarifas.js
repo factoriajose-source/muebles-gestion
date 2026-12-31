@@ -933,8 +933,10 @@ const REGISTRO_TARIFAS = {
     nombre: "655-SOMA",
     /* Muebles de salón SOMA: tarifa por PUNTOS (todas las columnas numéricas son puntos): valor punto 2.64 · dto. máx. vendedores 25 %. */
     precioPunto: 2.64, dtoMax: 25,
+    guia: [{"t": "SOMA · Colores y acabados", "img": "tarifas_655/img/soma_guia_1.jpg"}, {"t": "SOMA · Acabados cristal, metal, tiradores e iluminación", "img": "tarifas_655/img/soma_guia_2.jpg"}, {"t": "SOMA · Características técnicas", "img": "tarifas_655/img/soma_guia_3.jpg"}, {"t": "SOMA · Características técnicas (tableros a medida, muebles especiales)", "img": "tarifas_655/img/soma_guia_4.jpg"}, {"t": "SOMA · Sistemas de apoyo (1)", "img": "tarifas_655/img/soma_guia_5.jpg"}, {"t": "SOMA · Sistemas de apoyo (2)", "img": "tarifas_655/img/soma_guia_6.jpg"}],
+    opciones: {"guiaTab": 0, "sets": {}},
     modelos: [
-      {cod:"SOMASALON", nombre:"SOMA-SALON", script:"tarifas_655/catalogo_655_soma_salon.js", variable:"CATALOGO_655_SOMA_SALON", carpeta:"tarifas_655/img", color:"#8a6a3a", precioPunto:2.64, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/655/SOMA-SALON.pdf"}
+      {cod:"SOMASALON", nombre:"SOMA-SALON", script:"tarifas_655/catalogo_655_soma_salon.js", variable:"CATALOGO_655_SOMA_SALON", carpeta:"tarifas_655/img", color:"#8a6a3a", precioPunto:2.64, dto:25, guiaTab:0, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/655/SOMA-SALON.pdf"}
     ]
   },
   "883": {
