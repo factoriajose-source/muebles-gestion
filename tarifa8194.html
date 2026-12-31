@@ -739,7 +739,7 @@ function urlCatalogo(){
   const m = modeloActual ? getModelo(PROV_ACTUAL, modeloActual) : null;
   return (m && m.catalogoPdf) || pr.catalogoPdf || "";
 }
-function verCatalogoDirecto(){ const pd = REGISTRO_TARIFAS[PROV_ACTUAL]; if(pd && pd.catalogoDirecto) window.open(pd.catalogoDirecto, "_blank"); }
+function verCatalogoDirecto(){ const pd = REGISTRO_TARIFAS[PROV_ACTUAL]; const m = modeloActual ? getModelo(PROV_ACTUAL, modeloActual) : null; const u = (m && m.catalogoDirecto) || (pd && pd.catalogoDirecto); if(u) window.open(u, "_blank"); }
 function verCatalogo(){
   const u = urlCatalogo();
   if(u) window.open(u, "_blank");
@@ -835,7 +835,7 @@ function vfCompleta(){ VF.completa = !VF.completa; vfPintar(); }
 function pintarBotonesModelo(){
   const bc = document.getElementById("btnCatalogo");
   if(bc) bc.style.display = (urlCatalogo() || visorFotosRuta()) ? "" : "none";
-  const bd = document.getElementById("btnCatalogoDirecto"); const pd = REGISTRO_TARIFAS[PROV_ACTUAL]; if(bd) bd.style.display = (pd && pd.catalogoDirecto) ? "" : "none";
+  const bd = document.getElementById("btnCatalogoDirecto"); const pd = REGISTRO_TARIFAS[PROV_ACTUAL]; const mdl = modeloActual ? getModelo(PROV_ACTUAL, modeloActual) : null; if(bd) bd.style.display = ((mdl && mdl.catalogoDirecto) || (pd && pd.catalogoDirecto)) ? "" : "none";
   const cont = document.getElementById("botonesModelo");
   cont.innerHTML = "";
   const vis = modelosVisibles(PROV_ACTUAL);
