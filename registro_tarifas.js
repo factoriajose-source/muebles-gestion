@@ -930,7 +930,7 @@ const REGISTRO_TARIFAS = {
     ]
   },
   "655": {
-    nombre: "655-SOMA",
+    nombre: "655-Marin Tendencias",
     /* Muebles de salón SOMA: tarifa por PUNTOS (todas las columnas numéricas son puntos): valor punto 2.64 · dto. máx. vendedores 25 %. */
     precioPunto: 2.64, dtoMax: 25,
     guia: [{"t": "SOMA · Colores y acabados", "img": "tarifas_655/img/soma_guia_1.jpg"}, {"t": "SOMA · Acabados cristal, metal, tiradores e iluminación", "img": "tarifas_655/img/soma_guia_2.jpg"}, {"t": "SOMA · Características técnicas", "img": "tarifas_655/img/soma_guia_3.jpg"}, {"t": "SOMA · Características técnicas (tableros a medida, muebles especiales)", "img": "tarifas_655/img/soma_guia_4.jpg"}, {"t": "SOMA · Sistemas de apoyo (1)", "img": "tarifas_655/img/soma_guia_5.jpg"}, {"t": "SOMA · Sistemas de apoyo (2)", "img": "tarifas_655/img/soma_guia_6.jpg"}],
