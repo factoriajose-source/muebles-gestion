@@ -9,7 +9,7 @@
 /* PROVEEDORES DE MUEBLES: los que se ven en la primera casilla de la cabecera.
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
-const GRUPO_MUEBLES = ["883", "8158", "3085", "508", "330", "419", "678", "684", "689", "779", "818", "827", "907", "985", "1010", "1299", "2108", "8194", "9076"];
+const GRUPO_MUEBLES = ["655", "883", "8158", "3085", "508", "330", "419", "678", "684", "689", "779", "818", "827", "907", "985", "1010", "1299", "2108", "8194", "9076"];
 const GRUPO_DESCANSO = ["772", "918", "5014", "8119", "8122", "8175", "985D", "1032", "3069", "1299C"];
 
 const REGISTRO_TARIFAS = {
@@ -927,6 +927,14 @@ const REGISTRO_TARIFAS = {
       {cod:"UCINE", nombre:"MODELO INÉS 2026", script:"tarifas_508/catalogo_508_ucine.js", variable:"CATALOGO_508_UCINE", carpeta:"tarifas_508/img", color:"#3f5a7a", precioPunto:387, dto:25, grupo:"uc"},
       {cod:"UCULL", nombre:"MODELO ULLA 2026 (chapa de roble)", script:"tarifas_508/catalogo_508_ucull.js", variable:"CATALOGO_508_UCULL", carpeta:"tarifas_508/img", color:"#3f5a7a", precioPunto:387, dto:25, grupo:"uc"},
       {cod:"UCVER", nombre:"MODELO VERONA 2026", script:"tarifas_508/catalogo_508_ucver.js", variable:"CATALOGO_508_UCVER", carpeta:"tarifas_508/img", color:"#3f5a7a", precioPunto:387, dto:25, grupo:"uc"}
+    ]
+  },
+  "655": {
+    nombre: "655-SOMA",
+    /* Muebles de salón SOMA: tarifa por PUNTOS (todas las columnas numéricas son puntos): valor punto 2.64 · dto. máx. vendedores 25 %. */
+    precioPunto: 2.64, dtoMax: 25,
+    modelos: [
+      {cod:"SOMASALON", nombre:"SOMA-SALON", script:"tarifas_655/catalogo_655_soma_salon.js", variable:"CATALOGO_655_SOMA_SALON", carpeta:"tarifas_655/img", color:"#8a6a3a", precioPunto:2.64, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/655/SOMA-SALON.pdf"}
     ]
   },
   "883": {
