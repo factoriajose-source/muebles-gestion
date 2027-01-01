@@ -10,7 +10,7 @@
    Todos los demás proveedores salen en "Proveedor: Tapicería y Descanso".
    Para pasar un proveedor a Muebles, añade su número a esta lista. */
 const GRUPO_MUEBLES = ["655", "883", "8158", "3085", "508", "330", "419", "678", "684", "689", "779", "818", "827", "907", "985", "1010", "1299", "2108", "8194", "9076"];
-const GRUPO_DESCANSO = ["772", "918", "5014", "8119", "8122", "8175", "985D", "1032", "3069", "1299C"];
+const GRUPO_DESCANSO = ["254", "772", "918", "5014", "8119", "8122", "8175", "985D", "1032", "3069", "1299C"];
 
 const REGISTRO_TARIFAS = {
   "8194": {
@@ -900,6 +900,16 @@ const REGISTRO_TARIFAS = {
       {cod:"BOHEME", nombre:"Boheme Dormitorios", script:"tarifas_3085/catalogo_3085_boheme.js", variable:"CATALOGO_3085_BOHEME", carpeta:"tarifas_3085/img", color:"#a8472a", precioPunto:2.80, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/3085/Catalogo%20Boheme%20Dormitorios_3085.pdf"},
       {cod:"WILD", nombre:"Wild Salón", script:"tarifas_3085/catalogo_3085_wild.js", variable:"CATALOGO_3085_WILD", carpeta:"tarifas_3085/img", color:"#7a6a52", precioPunto:2.80, dto:25, guiaTab:0, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/3085/Catalogo%20Wild_Stainmobel.pdf"},
       {cod:"BOHEMESAL", nombre:"Boheme Salones", script:"tarifas_3085/catalogo_3085_boheme_salones.js", variable:"CATALOGO_3085_BOHEME_SALONES", carpeta:"tarifas_3085/img", color:"#8a4f6a", precioPunto:2.80, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/3085/Catalogo%20Boheme%20Salones.pdf"}
+    ]
+  },
+  "254": {
+    nombre: "254-RUDECA",
+    /* Rudeca / Medical Salud 2026 (descanso y tapicería): tarifa por PUNTOS: valor punto 16,90 · dto. máx. vendedores 20 %. */
+    precioPunto: 16.90, dtoMax: 20,
+    guia: [{"t": "Colores y telas", "img": "tarifas_254/img/med_guia_1.jpg"}],
+    opciones: {"guiaTab": 0, "sets": {"CAN_COL": ["Nogal", "Roble", "Ártico", "Blanco nieve"], "CAN_P": ["Blanco nieve", "Roble cremona", "Ártico"], "CAB_LIBRA": ["Libra 5", "Libra 7", "Libra 15"], "CAB_PAL": ["Palermo 1", "Palermo 3", "Palermo 17"], "CAB_PAL1": ["Palermo 1", "Palermo 3", "Palermo 17"], "SOF_BG": ["Beige", "Gris"], "SOF_BG2": ["Beige", "Grafito"], "SOF_CH": ["Chaise derecha (VFD)", "Chaise izquierda (VFI)"], "SOF_LOT": ["Loto GO 4", "Loto GO 16"], "SOF_PAL": ["Palermo 3", "Palermo 17"], "SOF_CAL": ["Calabria 4", "Calabria 14"]}},
+    modelos: [
+      {cod:"MEDICAL", nombre:"Medical Salud (descanso y tapicería)", script:"tarifas_254/catalogo_254_medical.js", variable:"CATALOGO_254_MEDICAL", carpeta:"tarifas_254/img", color:"#0b5c5c", precioPunto:16.90, dto:20, guiaTab:0}
     ]
   },
   "508": {
