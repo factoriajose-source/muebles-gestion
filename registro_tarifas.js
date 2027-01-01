@@ -906,10 +906,11 @@ const REGISTRO_TARIFAS = {
     nombre: "254-RUDECA",
     /* Rudeca / Medical Salud 2026 (descanso y tapicería): tarifa por PUNTOS: valor punto 16,90 · dto. máx. vendedores 20 %. */
     precioPunto: 16.90, dtoMax: 20,
-    guia: [{"t": "Colores y telas", "img": "tarifas_254/img/med_guia_1.jpg"}],
-    opciones: {"guiaTab": 0, "sets": {"CAN_COL": ["Nogal", "Roble", "Ártico", "Blanco nieve"], "CAN_P": ["Blanco nieve", "Roble cremona", "Ártico"], "CAB_LIBRA": ["Libra 5", "Libra 7", "Libra 15"], "CAB_PAL": ["Palermo 1", "Palermo 3", "Palermo 17"], "CAB_PAL1": ["Palermo 1", "Palermo 3", "Palermo 17"], "SOF_BG": ["Beige", "Gris"], "SOF_BG2": ["Beige", "Grafito"], "SOF_CH": ["Chaise derecha (VFD)", "Chaise izquierda (VFI)"], "SOF_LOT": ["Loto GO 4", "Loto GO 16"], "SOF_PAL": ["Palermo 3", "Palermo 17"], "SOF_CAL": ["Calabria 4", "Calabria 14"]}},
+    guia: [{"t": "Colores y telas", "img": "tarifas_254/img/med_guia_1.jpg"}, {"t": "Nórdico · Acabados", "img": "tarifas_254/img/nord_guia_1.jpg"}],
+    opciones: {"guiaTab": 0, "sets": {"NORD_MOD": ["Blanco nieve", "Roble"], "NORD_DET": ["Blanco", "Roble", "Nogal"], "NORD_CAB": ["Blanco nieve", "Roble", "Tapizado lino beig"], "NORD_SUP": ["Blanco", "Roble"], "NORD_ARM": ["Roble", "Blanco nieve"], "NORD_TIR": ["Roble", "Blanco nieve", "Nogal"], "CAN_COL": ["Nogal", "Roble", "Ártico", "Blanco nieve"], "CAN_P": ["Blanco nieve", "Roble cremona", "Ártico"], "CAB_LIBRA": ["Libra 5", "Libra 7", "Libra 15"], "CAB_PAL": ["Palermo 1", "Palermo 3", "Palermo 17"], "CAB_PAL1": ["Palermo 1", "Palermo 3", "Palermo 17"], "SOF_BG": ["Beige", "Gris"], "SOF_BG2": ["Beige", "Grafito"], "SOF_CH": ["Chaise derecha (VFD)", "Chaise izquierda (VFI)"], "SOF_LOT": ["Loto GO 4", "Loto GO 16"], "SOF_PAL": ["Palermo 3", "Palermo 17"], "SOF_CAL": ["Calabria 4", "Calabria 14"]}},
     modelos: [
-      {cod:"MEDICAL", nombre:"Medical Salud (descanso y tapicería)", script:"tarifas_254/catalogo_254_medical.js", variable:"CATALOGO_254_MEDICAL", carpeta:"tarifas_254/img", color:"#0b5c5c", precioPunto:16.90, dto:20, guiaTab:0}
+      {cod:"MEDICAL", nombre:"Medical Salud (descanso y tapicería)", script:"tarifas_254/catalogo_254_medical.js", variable:"CATALOGO_254_MEDICAL", carpeta:"tarifas_254/img", color:"#0b5c5c", precioPunto:16.90, dto:20, guiaTab:0},
+      {cod:"NORDDORM", nombre:"Nórdico Dormitorio", script:"tarifas_254/catalogo_254_nordico_dorm.js", variable:"CATALOGO_254_NORDICO_DORM", carpeta:"tarifas_254/img", color:"#7a5a3a", precioPunto:17.47, dto:25, guiaTab:1}
     ]
   },
   "508": {
