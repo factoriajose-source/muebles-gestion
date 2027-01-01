@@ -894,8 +894,11 @@ const REGISTRO_TARIFAS = {
     nombre: "3085-Stain Mobel",
     /* Stain Mobel (fábrica de dormitorios): tarifa por PUNTOS: valor punto 2,80 · dto. máx. vendedores 25 %. Cada catálogo = un modelo; "Ver catálogo" abre el PDF del catálogo en otra pestaña. */
     precioPunto: 2.80, dtoMax: 25,
+    guia: [{"t": "WILD · Colores para mobiliario", "img": "tarifas_3085/img/wild_guia_1.jpg"}, {"t": "WILD · Colores y acabados", "img": "tarifas_3085/img/wild_guia_2.jpg"}],
+    opciones: {"guiaTab": 0, "sets": {"WILD_E": [{"grupo": "Colores base melamina", "items": ["Cedrón", "Epifanía", "Savage", "Roble Aquiles", "Neblina", "Mármol Negro", "Vainilla", "Grafito", "Blanco", "Mármol blanco"]}], "WILD_F": [{"grupo": "Frente melamina", "items": ["Cedrón", "Epifanía", "Savage", "Roble Aquiles", "Neblina", "Mármol Negro", "Vainilla", "Grafito", "Blanco", "Mármol blanco"]}, {"grupo": "Frente lacado (con incremento)", "items": ["Musgo", "Choco", "Bruma", "Champagne", "Cobalto", "Oro"]}]}},
     modelos: [
-      {cod:"BOHEME", nombre:"Boheme Dormitorios", script:"tarifas_3085/catalogo_3085_boheme.js", variable:"CATALOGO_3085_BOHEME", carpeta:"tarifas_3085/img", color:"#a8472a", precioPunto:2.80, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/3085/Catalogo%20Boheme%20Dormitorios_3085.pdf"}
+      {cod:"BOHEME", nombre:"Boheme Dormitorios", script:"tarifas_3085/catalogo_3085_boheme.js", variable:"CATALOGO_3085_BOHEME", carpeta:"tarifas_3085/img", color:"#a8472a", precioPunto:2.80, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/3085/Catalogo%20Boheme%20Dormitorios_3085.pdf"},
+      {cod:"WILD", nombre:"Wild Salón", script:"tarifas_3085/catalogo_3085_wild.js", variable:"CATALOGO_3085_WILD", carpeta:"tarifas_3085/img", color:"#7a6a52", precioPunto:2.80, dto:25, guiaTab:0, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/3085/Catalogo%20Wild_Stainmobel.pdf"}
     ]
   },
   "508": {
