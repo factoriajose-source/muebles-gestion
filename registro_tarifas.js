@@ -898,7 +898,8 @@ const REGISTRO_TARIFAS = {
     opciones: {"guiaTab": 0, "sets": {"WILD_E": [{"grupo": "Colores base melamina", "items": ["Cedrón", "Epifanía", "Savage", "Roble Aquiles", "Neblina", "Mármol Negro", "Vainilla", "Grafito", "Blanco", "Mármol blanco"]}], "WILD_F": [{"grupo": "Frente melamina", "items": ["Cedrón", "Epifanía", "Savage", "Roble Aquiles", "Neblina", "Mármol Negro", "Vainilla", "Grafito", "Blanco", "Mármol blanco"]}, {"grupo": "Frente lacado (con incremento)", "items": ["Musgo", "Choco", "Bruma", "Champagne", "Cobalto", "Oro"]}]}},
     modelos: [
       {cod:"BOHEME", nombre:"Boheme Dormitorios", script:"tarifas_3085/catalogo_3085_boheme.js", variable:"CATALOGO_3085_BOHEME", carpeta:"tarifas_3085/img", color:"#a8472a", precioPunto:2.80, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/3085/Catalogo%20Boheme%20Dormitorios_3085.pdf"},
-      {cod:"WILD", nombre:"Wild Salón", script:"tarifas_3085/catalogo_3085_wild.js", variable:"CATALOGO_3085_WILD", carpeta:"tarifas_3085/img", color:"#7a6a52", precioPunto:2.80, dto:25, guiaTab:0, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/3085/Catalogo%20Wild_Stainmobel.pdf"}
+      {cod:"WILD", nombre:"Wild Salón", script:"tarifas_3085/catalogo_3085_wild.js", variable:"CATALOGO_3085_WILD", carpeta:"tarifas_3085/img", color:"#7a6a52", precioPunto:2.80, dto:25, guiaTab:0, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/3085/Catalogo%20Wild_Stainmobel.pdf"},
+      {cod:"BOHEMESAL", nombre:"Boheme Salones", script:"tarifas_3085/catalogo_3085_boheme_salones.js", variable:"CATALOGO_3085_BOHEME_SALONES", carpeta:"tarifas_3085/img", color:"#8a4f6a", precioPunto:2.80, dto:25, catalogoPdf:"https://factoriajose-source.github.io/catalogos-factoria/catalogos/3085/Catalogo%20Boheme%20Dormitorios_3085.pdf"}
     ]
   },
   "508": {
