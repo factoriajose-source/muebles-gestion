@@ -625,7 +625,7 @@ function calcularPrecio(puntos, prov, modelo, sd){
   /* sd = artículo en oferta SIN descuento comercial (item.sd) */
   return Math.round(puntos * vpModelo(prov, modelo) * (sd ? 1 : (1 - dtoModelo(prov, modelo))));
 }
-function guiaTabDe(prov, modelo){ const m = getModelo(prov, modelo); const o = opcDe(prov); return (m && m.guiaTab != null) ? m.guiaTab : ((o && o.guiaTab) || 0); }
+function guiaTabDe(prov, modelo){ const m = getModelo(prov, modelo); const o = opcDe(prov, modelo); return (m && m.guiaTab != null) ? m.guiaTab : ((o && o.guiaTab) || 0); }
 function normNom(s){ return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
 function mayus1(t){ return t ? t.charAt(0).toUpperCase() + t.slice(1) : t; }
 /* El nombre del modelo NO debe salir en el presupuesto del cliente (la competencia podría pisarnos la venta).
@@ -859,6 +859,10 @@ function pintarBotonesModelo(){
       sg.onchange = function(){ if(sg.value) cambiarModelo(sg.value); };
       cont.appendChild(sg);
     });
+    if(REGISTRO_TARIFAS[PROV_ACTUAL].guia){
+      const bgg = document.createElement("button"); bgg.className = "btn-guia"; bgg.textContent = "🎨 Ver colores";
+      bgg.onclick = function(){ abrirGuia(guiaTabDe(PROV_ACTUAL, modeloActual)); }; cont.appendChild(bgg);
+    }
     return;
   }
   if(REGISTRO_TARIFAS[PROV_ACTUAL].desplegable){
@@ -1324,14 +1328,14 @@ function irAPaginaTarifa(g){
    Cada línea guarda lo elegido y suma los puntos del tirador cuando la tarifa los indica.
    Los datos van en el propio registro (cero lecturas de Firebase). */
 const OPC_ULT = {};   // última elección por proveedor: las líneas nuevas la heredan
-function opcDe(prov){ const r = REGISTRO_TARIFAS[prov]; return r && r.opciones ? r.opciones : null; }
+function opcDe(prov, mod){ const r = REGISTRO_TARIFAS[prov]; if(!r) return null; if(mod){ const mm = getModelo(prov, mod); if(mm && mm.opciones) return mm.opciones; } return r.opciones ? r.opciones : null; }   /* las opciones pueden ser del proveedor o de un modelo concreto (p. ej. 1010: Formas / Basic) */
 function tirDe(prov, n){ const o = opcDe(prov); return o && n ? (o.tiradores || []).find(function(t){ return t.n === n; }) : null; }
 function setLista(o, s){ let r = []; (Array.isArray(s) ? s : ((o.sets || {})[s] || [])).forEach(function(g){ if(g.grupo) r = r.concat(g.items); else r.push(g); }); return r; }
 function heredaGen(en, u){
-  ((en.item && en.item.oc) || []).forEach(function(c){ const v = u[c[0]]; if(v !== undefined && (v === "" || setLista(opcDe(en.prov), c[2]).indexOf(v) >= 0)) en[c[0]] = v; });
+  ((en.item && en.item.oc) || []).forEach(function(c){ const v = u[c[0]]; if(v !== undefined && (v === "" || setLista(opcDe(en.prov, en.modelo), c[2]).indexOf(v) >= 0)) en[c[0]] = v; });
 }
 function aplicarOpc(en){
-  const o = opcDe(en.prov); if(!o) return;
+  const o = opcDe(en.prov, en.modelo); if(!o) return;
   if(o.sets){
     const tg = []; let ex = 0;
     ((en.item && en.item.fj) || []).forEach(function(f){ tg.push(f[0] + ": " + f[1]); });   /* opciones FIJAS del modelo (no se pueden cambiar) */
@@ -1379,8 +1383,8 @@ function aplicarOpcATodos(uid){
   const en = carrito[uid]; if(!en) return;
   Object.keys(carrito).forEach(function(k){
     const x = carrito[k];
-    if(x === en || x.caract || x.prov !== en.prov || !opcDe(x.prov)) return;
-    if(opcDe(x.prov).sets) heredaGen(x, en); else ["tir","tirN","tirA","ct","cb","cc","tap"].forEach(function(c){ x[c] = en[c]; });
+    if(x === en || x.caract || x.prov !== en.prov || !opcDe(x.prov, x.modelo) || opcDe(x.prov, x.modelo) !== opcDe(en.prov, en.modelo)) return;
+    if(opcDe(x.prov, x.modelo).sets) heredaGen(x, en); else ["tir","tirN","tirA","ct","cb","cc","tap"].forEach(function(c){ x[c] = en[c]; });
     aplicarOpc(x);
   });
   pintarCarrito();
@@ -1399,7 +1403,7 @@ function cerrarGuia(){ const ov = document.getElementById("guiaOv"); if(ov) ov.c
 document.addEventListener("keydown", function(e){ if(e.key === "Escape") cerrarGuia(); });
 
 function opcHtml(en, uid){
-  const o = opcDe(en.prov); if(!o || en.caract || en.modelo === "MANUAL") return "";
+  const o = opcDe(en.prov, en.modelo); if(!o || en.caract || en.modelo === "MANUAL") return "";
   function sel(campo, lista, vacio, extraPrimero){
     let h = '<select onchange="cambiarOpc(\'' + uid + '\',\'' + campo + '\',this.value)"><option value="">' + vacio + '</option>';
     (extraPrimero || []).forEach(function(x){ h += '<option value="' + esc(x.v) + '"' + (en[campo] === x.v ? " selected" : "") + '>' + esc(x.t) + '</option>'; });
@@ -1450,7 +1454,7 @@ function anadirAlCarrito(item, modelo, prov){
       color: m ? m.color : "#555"
     };
     cargarDibujo(carrito[uid], item, prov, modelo, uid);
-    if(opcDe(prov) && OPC_ULT[prov]){ const u = OPC_ULT[prov]; if(opcDe(prov).sets) heredaGen(carrito[uid], u); else ["tir","tirN","tirA","ct","cb","cc","tap"].forEach(function(c){ if(u[c] !== undefined) carrito[uid][c] = u[c]; }); aplicarOpc(carrito[uid]); }
+    if(opcDe(prov, modelo) && OPC_ULT[prov]){ const u = OPC_ULT[prov]; if(opcDe(prov, modelo).sets) heredaGen(carrito[uid], u); else ["tir","tirN","tirA","ct","cb","cc","tap"].forEach(function(c){ if(u[c] !== undefined) carrito[uid][c] = u[c]; }); aplicarOpc(carrito[uid]); }
     // Características técnicas del modelo: UNA sola línea por modelo (aunque se pulse otra vez el mismo modelo)
     const cat = CATALOGOS[prov + "|" + modelo];
     const cu = "CARACT_" + prov + "_" + modelo + (item.cfk ? "_" + item.cfk : "");
